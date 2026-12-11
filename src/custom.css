@@ -19,7 +19,7 @@ body {
   background-color: var(--bg-obsidian);
   color: #0F172A;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Subtle Studio Grid Background */
@@ -280,61 +280,124 @@ select.form-input-studio option {
 
 /* Splide Carousel Custom Controls */
 .splide__arrow {
-  background: #4F46E5 !important;
-  border: 1px solid #4338CA !important;
+  background: #FF5E3A !important;
+  border: 1px solid #E84B27 !important;
   border-radius: 6px !important;
-  width: 2.35rem !important;
-  height: 2.35rem !important;
+  width: 1.85rem !important;
+  height: 1.85rem !important;
   opacity: 1 !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28) !important;
+  box-shadow: 0 6px 14px rgba(255, 94, 58, 0.28) !important;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease !important;
 }
 
 .splide__arrow--prev {
-  left: 0.5rem !important;
+  left: 0.45rem !important;
 }
 
 .splide__arrow--next {
-  right: 0.5rem !important;
+  right: 0.45rem !important;
 }
 
 .splide__arrow:hover {
-  background: #FF5E3A !important;
-  border-color: #FF5E3A !important;
+  background: #F59E0B !important;
+  border-color: #D97706 !important;
   transform: translateY(-50%) scale(1.06) !important;
 }
 
 .splide__arrow svg {
   fill: #FFFFFF !important;
-  width: 0.9rem !important;
-  height: 0.9rem !important;
+  width: 0.72rem !important;
+  height: 0.72rem !important;
 }
 
-#softwareSplide {
-  padding-inline: 3.1rem;
+.splide__pagination {
+  position: static !important;
+  margin-top: 1rem !important;
+  gap: 0.35rem;
 }
 
-#softwareSplide .splide__arrow--prev {
-  left: 0 !important;
+.splide__pagination__page {
+  background: #CBD5E1 !important;
+  opacity: 1 !important;
+  width: 0.45rem !important;
+  height: 0.45rem !important;
+  margin: 0 !important;
+  transition: width 0.2s ease, background-color 0.2s ease !important;
 }
 
-#softwareSplide .splide__arrow--next {
-  right: 0 !important;
+.splide__pagination__page.is-active {
+  background: #FF5E3A !important;
+  width: 1.25rem !important;
+  border-radius: 9999px !important;
+  transform: none !important;
+}
+
+#softwareSplide,
+#testimonialsSplide,
+#careerSplide,
+#facultiesSplide {
+  padding-inline: 0;
+}
+
+#softwareSplide .splide__arrow--prev,
+#testimonialsSplide .splide__arrow--prev,
+#careerSplide .splide__arrow--prev,
+#facultiesSplide .splide__arrow--prev {
+  left: 0.45rem !important;
+}
+
+#softwareSplide .splide__arrow--next,
+#testimonialsSplide .splide__arrow--next,
+#careerSplide .splide__arrow--next,
+#facultiesSplide .splide__arrow--next {
+  right: 0.45rem !important;
+}
+
+@media (min-width: 768px) {
+  #softwareSplide,
+  #testimonialsSplide,
+  #careerSplide,
+  #facultiesSplide {
+    padding-inline: 2.4rem;
+  }
+
+  #softwareSplide .splide__arrow--prev,
+  #testimonialsSplide .splide__arrow--prev,
+  #careerSplide .splide__arrow--prev,
+  #facultiesSplide .splide__arrow--prev {
+    left: 0 !important;
+  }
+
+  #softwareSplide .splide__arrow--next,
+  #testimonialsSplide .splide__arrow--next,
+  #careerSplide .splide__arrow--next,
+  #facultiesSplide .splide__arrow--next {
+    right: 0 !important;
+  }
 }
 
 @media (min-width: 1380px) {
-  #softwareSplide {
+  #softwareSplide,
+  #testimonialsSplide,
+  #careerSplide,
+  #facultiesSplide {
     padding-inline: 0;
   }
 
-  #softwareSplide .splide__arrow--prev {
-    left: -3.25rem !important;
+  #softwareSplide .splide__arrow--prev,
+  #testimonialsSplide .splide__arrow--prev,
+  #careerSplide .splide__arrow--prev,
+  #facultiesSplide .splide__arrow--prev {
+    left: -2.5rem !important;
   }
 
-  #softwareSplide .splide__arrow--next {
-    right: -3.25rem !important;
+  #softwareSplide .splide__arrow--next,
+  #testimonialsSplide .splide__arrow--next,
+  #careerSplide .splide__arrow--next,
+  #facultiesSplide .splide__arrow--next {
+    right: -2.5rem !important;
   }
 }
 

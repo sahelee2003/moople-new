@@ -16,8 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
       arrows: true,
       breakpoints: {
         1024: { perPage: 4 },
-        768: { perPage: 3 },
-        480: { perPage: 2 },
+        768: { perPage: 3, padding: { right: '14%' }, pagination: true },
+        480: { perPage: 2, padding: { right: '18%' }, pagination: true },
       },
     }).mount();
   }
@@ -33,8 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
       pagination: false,
       drag: true,
       breakpoints: {
-        1023: { perPage: 2 },
-        639: { perPage: 1 },
+        1023: { perPage: 2, padding: { right: '16%' } },
+        767: { pagination: true },
+        639: { perPage: 1, padding: { right: '24%' }, pagination: true },
       },
     }).mount();
   }
@@ -53,8 +54,29 @@ document.addEventListener('DOMContentLoaded', () => {
       pagination: false,
       breakpoints: {
         1024: { perPage: 3 },
-        768: { perPage: 2 },
-        480: { perPage: 1 },
+        768: { perPage: 2, padding: { right: '16%' }, pagination: true },
+        480: { perPage: 1, padding: { right: '24%' }, pagination: true },
+      },
+    }).mount();
+  }
+
+  const careerSplideEl = document.getElementById('careerSplide');
+  if (careerSplideEl && typeof Splide !== 'undefined') {
+    new Splide('#careerSplide', {
+      type: 'loop',
+      perPage: 4,
+      perMove: 1,
+      gap: '1.25rem',
+      autoplay: true,
+      interval: 3200,
+      pauseOnHover: true,
+      arrows: true,
+      pagination: false,
+      drag: true,
+      breakpoints: {
+        1023: { perPage: 2, padding: { right: '16%' } },
+        767: { pagination: true },
+        639: { perPage: 1, padding: { right: '24%' }, pagination: true },
       },
     }).mount();
   }
@@ -161,7 +183,8 @@ function trackLeadConversion(payload) {
 
 // Build personalized WhatsApp counselor deep link
 function buildWhatsAppUrl(data) {
-  const msg = `Hi Moople Counselor, I just booked a Free Demo Class.\nName: ${data.name}\nCourse: ${data.course}\nCampus: ${data.center}\nQualification: ${data.qualification}`;
+  const emailLine = data.email ? `\nEmail: ${data.email}` : '';
+  const msg = `Hi Moople Counselor, I just booked a Free Demo Class.\nName: ${data.name}${emailLine}\nCourse: ${data.course}\nQualification: ${data.qualification}\nBranch: ${data.center}`;
   return `https://wa.me/919830868989?text=${encodeURIComponent(msg)}`;
 }
 
@@ -187,12 +210,13 @@ function bindStudioFormHelpers(formEl, selectIds) {
   });
 }
 
-function validateLeadFields({ nameEl, phoneEl, courseEl, centerEl, qualEl, errBox, allInputs, formEl, formSource }) {
+function validateLeadFields({ nameEl, emailEl, phoneEl, courseEl, qualEl, centerEl, errBox, allInputs, formEl, formSource }) {
   const name = nameEl.value.trim();
+  const email = emailEl.value.trim();
   const phone = phoneEl.value.replace(/\D/g, '').trim();
   const course = courseEl.value;
-  const center = centerEl.value;
   const qual = qualEl.value;
+  const center = centerEl.value;
 
   allInputs.forEach((el) => el.classList.remove('input-invalid'));
 
@@ -201,6 +225,13 @@ function validateLeadFields({ nameEl, phoneEl, courseEl, centerEl, qualEl, errBo
     errBox.textContent = 'Please enter your full name.';
     errBox.classList.remove('hidden');
     nameEl.focus();
+    return null;
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    emailEl.classList.add('input-invalid');
+    errBox.textContent = 'Please enter a valid email address.';
+    errBox.classList.remove('hidden');
+    emailEl.focus();
     return null;
   }
   if (!/^[6-9]\d{9}$/.test(phone)) {
@@ -217,18 +248,18 @@ function validateLeadFields({ nameEl, phoneEl, courseEl, centerEl, qualEl, errBo
     courseEl.focus();
     return null;
   }
-  if (!center) {
-    centerEl.classList.add('input-invalid');
-    errBox.textContent = 'Please select your preferred campus.';
-    errBox.classList.remove('hidden');
-    centerEl.focus();
-    return null;
-  }
   if (!qual) {
     qualEl.classList.add('input-invalid');
     errBox.textContent = 'Please select your highest qualification.';
     errBox.classList.remove('hidden');
     qualEl.focus();
+    return null;
+  }
+  if (!center) {
+    centerEl.classList.add('input-invalid');
+    errBox.textContent = 'Please select your preferred branch.';
+    errBox.classList.remove('hidden');
+    centerEl.focus();
     return null;
   }
 
@@ -239,10 +270,11 @@ function validateLeadFields({ nameEl, phoneEl, courseEl, centerEl, qualEl, errBo
 
   return {
     name,
+    email,
     phone: '+91' + phone,
     course,
-    center,
     qualification: qual,
+    center,
     form_source: formSource,
     submitted_at: new Date().toISOString(),
     ...latestAttr,
@@ -260,10 +292,11 @@ if (heroFormEl) {
     e.preventDefault();
     const payload = validateLeadFields({
       nameEl: document.getElementById('heroName'),
+      emailEl: document.getElementById('heroEmail'),
       phoneEl: document.getElementById('heroPhone'),
       courseEl: document.getElementById('heroCourse'),
-      centerEl: document.getElementById('heroCenter'),
       qualEl: document.getElementById('heroQual'),
+      centerEl: document.getElementById('heroCenter'),
       errBox: document.getElementById('heroFormError'),
       allInputs: heroFormEl.querySelectorAll('.form-input-studio'),
       formEl: heroFormEl,
@@ -292,14 +325,14 @@ if (heroFormEl) {
 function resetHeroForm() {
   if (heroFormEl) heroFormEl.reset();
   populateAttributionInputs(heroFormEl, captureAdAttribution());
-  ['heroCenter', 'heroQual'].forEach((id) => {
+  ['heroCourse', 'heroCenter', 'heroQual'].forEach((id) => {
     const sel = document.getElementById(id);
     if (sel) sel.classList.add('is-placeholder');
   });
   const submitBtn = document.getElementById('heroSubmitBtn');
   if (submitBtn) {
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<span>Book Demo &amp; Get Brochure</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
+    submitBtn.innerHTML = '<span>Get Free Demo Class</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
   }
   document.getElementById('heroSuccessWrapper').classList.add('hidden');
   document.getElementById('heroFormWrapper').classList.remove('hidden');
@@ -312,11 +345,15 @@ const demoModalEl = document.getElementById('demoModal');
 const modalFormEl = document.getElementById('modalLeadForm');
 bindStudioFormHelpers(modalFormEl, ['modalCourse', 'modalCenter', 'modalQual']);
 
-function openDemoModal(options = {}) {
+function openDemoModal(options = {}, triggerEl = null) {
+  const activeBtn = triggerEl || (document.activeElement && document.activeElement.closest ? document.activeElement.closest('button') : null);
+  const buttonLabel = activeBtn ? activeBtn.textContent.replace(/\s+/g, ' ').trim() : '';
+
   const {
-    title = 'Get Free Demo Class',
+    title = buttonLabel || 'Get Free Demo Class',
     badge = 'FREE DEMO CLASS & BROCHURE',
     course = '',
+    cta = '',
   } = options;
 
   if (modalFormEl) modalFormEl.reset();
@@ -326,10 +363,11 @@ function openDemoModal(options = {}) {
   document.getElementById('demoModalSuccessWrapper').classList.add('hidden');
   document.getElementById('demoModalError').classList.add('hidden');
 
+  const submitLabel = cta || title || 'Get Free Demo Class';
   const submitBtn = document.getElementById('demoModalSubmitBtn');
   if (submitBtn) {
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<span>Book Demo &amp; Get Brochure</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
+    submitBtn.innerHTML = '<span>' + submitLabel + '</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
   }
 
   document.getElementById('demoModalBadge').textContent = badge;
@@ -345,7 +383,7 @@ function openDemoModal(options = {}) {
     }
     subtitleEl.innerHTML = 'Selected Program: <strong class="text-indigo-600">' + course + '</strong> • Instant brochure &amp; counselor callback.';
   } else {
-    if (courseSelect) courseSelect.classList.remove('is-placeholder');
+    if (courseSelect) courseSelect.classList.add('is-placeholder');
     subtitleEl.textContent = 'Fill in your details for instant syllabus & fee structure access plus a counselor callback.';
   }
 
@@ -379,10 +417,11 @@ if (modalFormEl) {
     e.preventDefault();
     const payload = validateLeadFields({
       nameEl: document.getElementById('modalName'),
+      emailEl: document.getElementById('modalEmail'),
       phoneEl: document.getElementById('modalPhone'),
       courseEl: document.getElementById('modalCourse'),
-      centerEl: document.getElementById('modalCenter'),
       qualEl: document.getElementById('modalQual'),
+      centerEl: document.getElementById('modalCenter'),
       errBox: document.getElementById('demoModalError'),
       allInputs: modalFormEl.querySelectorAll('.form-input-studio'),
       formEl: modalFormEl,
