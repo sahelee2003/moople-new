@@ -21,6 +21,21 @@ body {
   overflow-x: clip;
 }
 
+/* Thicken the Space Grotesk Bold glyphs without changing their spacing. */
+:is(h1, h2, h3, h4, h5, h6).font-display {
+  -webkit-text-stroke-width: 0.02em;
+}
+
+.body-copy {
+  font-size: 16px;
+}
+
+@media (min-width: 64rem) {
+  .body-copy {
+    font-size: 17px;
+  }
+}
+
 /* Subtle Studio Grid Background */
 .bg-studio-grid {
   background-size: 44px 44px;
@@ -230,6 +245,7 @@ select.form-input-studio option {
 
 #demoModalPanel {
   position: relative;
+  max-height: calc(100dvh - 2rem);
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
@@ -240,7 +256,8 @@ select.form-input-studio option {
     0 0 42px -15px rgba(99, 102, 241, 0.2);
   transform: translateY(14px) scale(0.97);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 #demoModal.is-open #demoModalPanel {
@@ -410,5 +427,110 @@ select.form-input-studio option {
 @media (min-width: 768px) {
   #paymentOptionsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 40rem) {
+  .course-title-accent {
+    background: linear-gradient(95deg, #c2410c, #be185d 62%, #5b21b6);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .course-card {
+    --course-accent: #b9381d;
+    --course-wash: #ffd6cc;
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 0.5rem 0.875rem 0.875rem;
+    background-image: radial-gradient(ellipse at 100% 72%, var(--course-wash), transparent 72%);
+  }
+
+  .course-card--orange {
+    --course-accent: #a53d0a;
+    --course-wash: #fed7aa;
+  }
+
+  .course-card--amber {
+    --course-accent: #8d4a0b;
+    --course-wash: #fde68a;
+  }
+
+  .course-card--burnt-orange {
+    --course-accent: #a12e0a;
+    --course-wash: #fdba74;
+  }
+
+  .course-art {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    aspect-ratio: 1;
+    background: transparent;
+  }
+
+  .course-art img {
+    object-fit: contain;
+  }
+
+  .course-card-content {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    justify-items: start;
+    gap: 0.625rem;
+    padding: 0;
+  }
+
+  .course-details,
+  .course-meta {
+    display: contents;
+  }
+
+  .course-type,
+  .course-duration,
+  .course-fees {
+    max-width: 100%;
+  }
+
+  .course-type {
+    order: 1;
+    color: var(--course-accent);
+    letter-spacing: 0.035em;
+  }
+
+  .course-card h3 {
+    order: 2;
+    min-height: 0;
+    font-size: clamp(1.125rem, 4.5vw, 1.625rem);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .course-award {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .course-duration {
+    order: 4;
+    color: var(--course-accent);
+  }
+
+  .course-fees {
+    order: 5;
+    width: auto;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    background-color: var(--course-accent);
+    border-color: var(--course-accent);
+    color: white;
+    font-weight: 700;
+  }
+
+  .course-fees svg {
+    flex-shrink: 0;
   }
 }

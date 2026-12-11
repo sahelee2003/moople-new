@@ -394,6 +394,7 @@ function openDemoModal(options = {}, triggerEl = null) {
 
   demoModalEl.classList.remove('hidden');
   demoModalEl.classList.add('flex');
+  document.getElementById('demoModalPanel').scrollTop = 0;
   requestAnimationFrame(() => {
     demoModalEl.classList.add('is-open');
   });
