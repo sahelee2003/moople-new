@@ -430,6 +430,26 @@ select.form-input-studio option {
   }
 }
 
+.course-card {
+  --course-accent: #b9381d;
+  --course-wash: #ffd6cc;
+}
+
+.course-card--orange {
+  --course-accent: #a53d0a;
+  --course-wash: #fed7aa;
+}
+
+.course-card--amber {
+  --course-accent: #8d4a0b;
+  --course-wash: #fde68a;
+}
+
+.course-card--burnt-orange {
+  --course-accent: #a12e0a;
+  --course-wash: #fdba74;
+}
+
 @media (width < 40rem) {
   .course-title-accent {
     background: linear-gradient(95deg, #c2410c, #be185d 62%, #5b21b6);
@@ -438,29 +458,12 @@ select.form-input-studio option {
   }
 
   .course-card {
-    --course-accent: #b9381d;
-    --course-wash: #ffd6cc;
     display: grid;
     grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
     align-items: center;
     gap: 0.5rem;
     padding: 0.875rem 0.5rem 0.875rem 0.875rem;
     background-image: radial-gradient(ellipse at 100% 72%, var(--course-wash), transparent 72%);
-  }
-
-  .course-card--orange {
-    --course-accent: #a53d0a;
-    --course-wash: #fed7aa;
-  }
-
-  .course-card--amber {
-    --course-accent: #8d4a0b;
-    --course-wash: #fde68a;
-  }
-
-  .course-card--burnt-orange {
-    --course-accent: #a12e0a;
-    --course-wash: #fdba74;
   }
 
   .course-art {
@@ -532,5 +535,44 @@ select.form-input-studio option {
 
   .course-fees svg {
     flex-shrink: 0;
+  }
+}
+
+@media (width >= 64rem) {
+  .course-art {
+    display: grid;
+    place-items: center;
+    height: clamp(12rem, 17vw, 16rem);
+    padding: 0.75rem;
+    background: radial-gradient(ellipse at 50% 80%, var(--course-wash), transparent 78%);
+    border-bottom: 1px solid var(--course-wash);
+  }
+
+  .course-art img {
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  .course-card-content {
+    padding: clamp(0.875rem, 1.5vw, 1.375rem);
+  }
+
+  .course-card h3 {
+    font-size: clamp(1.2rem, 1.65vw, 1.5rem);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .course-fees {
+    min-height: 2.75rem;
+    background-color: var(--course-accent);
+    border-color: var(--course-accent);
+    color: white;
+    font-weight: 700;
+  }
+
+  .course-fees:hover {
+    background-color: color-mix(in srgb, var(--course-accent) 86%, black);
+    border-color: currentColor;
   }
 }
