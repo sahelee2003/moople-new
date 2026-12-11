@@ -1,0 +1,463 @@
+// =========================================================================
+// 2. INITIALIZE SPLIDE.JS CAROUSELS (#softwareSplide & #testimonialsSplide)
+// =========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const splideEl = document.getElementById('softwareSplide');
+  if (splideEl && typeof Splide !== 'undefined') {
+    new Splide('#softwareSplide', {
+      type: 'loop',
+      perPage: 6,
+      perMove: 1,
+      gap: '1rem',
+      autoplay: true,
+      interval: 2600,
+      pauseOnHover: true,
+      pagination: false,
+      arrows: true,
+      breakpoints: {
+        1024: { perPage: 4 },
+        768: { perPage: 3 },
+        480: { perPage: 2 },
+      },
+    }).mount();
+  }
+
+  const testimonialsSplideEl = document.getElementById('testimonialsSplide');
+  if (testimonialsSplideEl && typeof Splide !== 'undefined') {
+    new Splide('#testimonialsSplide', {
+      type: 'slide',
+      perPage: 4,
+      perMove: 1,
+      gap: '1.25rem',
+      arrows: true,
+      pagination: false,
+      drag: true,
+      breakpoints: {
+        1023: { perPage: 2 },
+        639: { perPage: 1 },
+      },
+    }).mount();
+  }
+
+  const facultiesSplideEl = document.getElementById('facultiesSplide');
+  if (facultiesSplideEl && typeof Splide !== 'undefined') {
+    new Splide('#facultiesSplide', {
+      type: 'loop',
+      perPage: 4,
+      perMove: 1,
+      gap: '1.25rem',
+      autoplay: true,
+      interval: 3200,
+      pauseOnHover: true,
+      arrows: true,
+      pagination: false,
+      breakpoints: {
+        1024: { perPage: 3 },
+        768: { perPage: 2 },
+        480: { perPage: 1 },
+      },
+    }).mount();
+  }
+});
+
+// Interactive Inline Video Testimonial Playback (No Popup)
+function handleReelCardClick(cardEl) {
+  const videoEl = cardEl.querySelector('.reel-video');
+  if (!videoEl) return;
+
+  // Pause any other playing videos first
+  document.querySelectorAll('.reel-video').forEach((v) => {
+    if (v !== videoEl) {
+      v.pause();
+      v.controls = false;
+      const parent = v.closest('.reel-card');
+      if (parent) {
+        parent.querySelectorAll('.reel-ui').forEach((ui) => ui.classList.remove('hidden'));
+      }
+    }
+  });
+
+  if (videoEl.paused) {
+    videoEl.controls = true;
+    cardEl.querySelectorAll('.reel-ui').forEach((ui) => ui.classList.add('hidden'));
+    videoEl.play();
+  } else {
+    videoEl.pause();
+  }
+}
+
+// =========================================================================
+// 2B. GOOGLE ADS ATTRIBUTION CAPTURE (UTM_* & GCLID)
+// =========================================================================
+const ATTRIBUTION_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+
+function captureAdAttribution() {
+  const params = new URLSearchParams(window.location.search);
+  let stored = {};
+
+  try {
+    stored = JSON.parse(sessionStorage.getItem('moople_ad_attribution') || '{}');
+  } catch (e) {
+    stored = {};
+  }
+
+  ATTRIBUTION_KEYS.forEach((key) => {
+    const val = params.get(key);
+    if (val) {
+      stored[key] = val;
+    }
+  });
+
+  stored.landing_page_url = window.location.href;
+
+  try {
+    sessionStorage.setItem('moople_ad_attribution', JSON.stringify(stored));
+  } catch (e) {
+    // Ignore storage errors in private browsing
+  }
+
+  return stored;
+}
+
+function populateAttributionInputs(formEl, attribution) {
+  if (!formEl) return;
+  [...ATTRIBUTION_KEYS, 'landing_page_url'].forEach((key) => {
+    const input = formEl.querySelector(`input[name="${key}"]`);
+    if (input) {
+      input.value = attribution[key] || '';
+    }
+  });
+}
+
+const adAttribution = captureAdAttribution();
+populateAttributionInputs(document.getElementById('heroLeadForm'), adAttribution);
+populateAttributionInputs(document.getElementById('modalLeadForm'), adAttribution);
+
+// Fire Google Tag Manager / Google Ads Conversion Events
+function trackLeadConversion(payload) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'moople_lead_submit',
+    lead_source: payload.form_source,
+    course_selected: payload.course,
+    campus_selected: payload.center,
+    qualification: payload.qualification,
+    utm_source: payload.utm_source || '(direct)',
+    utm_medium: payload.utm_medium || '(none)',
+    utm_campaign: payload.utm_campaign || '(none)',
+    utm_term: payload.utm_term || '',
+    gclid: payload.gclid || '',
+  });
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', {
+      event_category: 'Lead',
+      event_label: payload.course + ' - ' + payload.center,
+      value: 1.0,
+      currency: 'INR',
+    });
+  }
+}
+
+// Build personalized WhatsApp counselor deep link
+function buildWhatsAppUrl(data) {
+  const msg = `Hi Moople Counselor, I just booked a Free Demo Class.\nName: ${data.name}\nCourse: ${data.course}\nCampus: ${data.center}\nQualification: ${data.qualification}`;
+  return `https://wa.me/919830868989?text=${encodeURIComponent(msg)}`;
+}
+
+// =========================================================================
+// 3. SHARED 5-FIELD CRO FORM VALIDATION & HELPERS
+// =========================================================================
+function bindStudioFormHelpers(formEl, selectIds) {
+  if (!formEl) return;
+  const inputs = formEl.querySelectorAll('.form-input-studio');
+  selectIds.forEach((id) => {
+    const sel = document.getElementById(id);
+    if (sel) {
+      sel.addEventListener('change', () => {
+        sel.classList.toggle('is-placeholder', !sel.value);
+        sel.classList.remove('input-invalid');
+      });
+    }
+  });
+  inputs.forEach((field) => {
+    field.addEventListener('input', () => {
+      field.classList.remove('input-invalid');
+    });
+  });
+}
+
+function validateLeadFields({ nameEl, phoneEl, courseEl, centerEl, qualEl, errBox, allInputs, formEl, formSource }) {
+  const name = nameEl.value.trim();
+  const phone = phoneEl.value.replace(/\D/g, '').trim();
+  const course = courseEl.value;
+  const center = centerEl.value;
+  const qual = qualEl.value;
+
+  allInputs.forEach((el) => el.classList.remove('input-invalid'));
+
+  if (name.length < 2) {
+    nameEl.classList.add('input-invalid');
+    errBox.textContent = 'Please enter your full name.';
+    errBox.classList.remove('hidden');
+    nameEl.focus();
+    return null;
+  }
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    phoneEl.classList.add('input-invalid');
+    errBox.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+    errBox.classList.remove('hidden');
+    phoneEl.focus();
+    return null;
+  }
+  if (!course) {
+    courseEl.classList.add('input-invalid');
+    errBox.textContent = 'Please select your preferred course.';
+    errBox.classList.remove('hidden');
+    courseEl.focus();
+    return null;
+  }
+  if (!center) {
+    centerEl.classList.add('input-invalid');
+    errBox.textContent = 'Please select your preferred campus.';
+    errBox.classList.remove('hidden');
+    centerEl.focus();
+    return null;
+  }
+  if (!qual) {
+    qualEl.classList.add('input-invalid');
+    errBox.textContent = 'Please select your highest qualification.';
+    errBox.classList.remove('hidden');
+    qualEl.focus();
+    return null;
+  }
+
+  errBox.classList.add('hidden');
+
+  const latestAttr = captureAdAttribution();
+  populateAttributionInputs(formEl, latestAttr);
+
+  return {
+    name,
+    phone: '+91' + phone,
+    course,
+    center,
+    qualification: qual,
+    form_source: formSource,
+    submitted_at: new Date().toISOString(),
+    ...latestAttr,
+  };
+}
+
+// =========================================================================
+// 4. INLINE HERO LEAD FORM (#heroLeadForm)
+// =========================================================================
+const heroFormEl = document.getElementById('heroLeadForm');
+bindStudioFormHelpers(heroFormEl, ['heroCourse', 'heroCenter', 'heroQual']);
+
+if (heroFormEl) {
+  heroFormEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const payload = validateLeadFields({
+      nameEl: document.getElementById('heroName'),
+      phoneEl: document.getElementById('heroPhone'),
+      courseEl: document.getElementById('heroCourse'),
+      centerEl: document.getElementById('heroCenter'),
+      qualEl: document.getElementById('heroQual'),
+      errBox: document.getElementById('heroFormError'),
+      allInputs: heroFormEl.querySelectorAll('.form-input-studio'),
+      formEl: heroFormEl,
+      formSource: 'hero_inline_form',
+    });
+    if (!payload) return;
+
+    const submitBtn = document.getElementById('heroSubmitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Reserving Demo Slot...</span>';
+
+    // Track conversion & prepare CRM webhook payload
+    trackLeadConversion(payload);
+
+    setTimeout(() => {
+      document.getElementById('heroSubmittedName').textContent = payload.name;
+      document.getElementById('heroSubmittedCenter').textContent = payload.center;
+      const waLink = document.getElementById('heroWhatsAppLink');
+      if (waLink) waLink.href = buildWhatsAppUrl(payload);
+      document.getElementById('heroFormWrapper').classList.add('hidden');
+      document.getElementById('heroSuccessWrapper').classList.remove('hidden');
+    }, 320);
+  });
+}
+
+function resetHeroForm() {
+  if (heroFormEl) heroFormEl.reset();
+  populateAttributionInputs(heroFormEl, captureAdAttribution());
+  ['heroCenter', 'heroQual'].forEach((id) => {
+    const sel = document.getElementById(id);
+    if (sel) sel.classList.add('is-placeholder');
+  });
+  const submitBtn = document.getElementById('heroSubmitBtn');
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<span>Book Demo &amp; Get Brochure</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
+  }
+  document.getElementById('heroSuccessWrapper').classList.add('hidden');
+  document.getElementById('heroFormWrapper').classList.remove('hidden');
+}
+
+// =========================================================================
+// 5. POPUP LEAD FORM MODAL (#demoModal + #modalLeadForm)
+// =========================================================================
+const demoModalEl = document.getElementById('demoModal');
+const modalFormEl = document.getElementById('modalLeadForm');
+bindStudioFormHelpers(modalFormEl, ['modalCourse', 'modalCenter', 'modalQual']);
+
+function openDemoModal(options = {}) {
+  const {
+    title = 'Get Free Demo Class',
+    badge = 'FREE DEMO CLASS & BROCHURE',
+    course = '',
+  } = options;
+
+  if (modalFormEl) modalFormEl.reset();
+  populateAttributionInputs(modalFormEl, captureAdAttribution());
+  modalFormEl.querySelectorAll('.form-input-studio').forEach((el) => el.classList.remove('input-invalid'));
+  document.getElementById('demoModalFormWrapper').classList.remove('hidden');
+  document.getElementById('demoModalSuccessWrapper').classList.add('hidden');
+  document.getElementById('demoModalError').classList.add('hidden');
+
+  const submitBtn = document.getElementById('demoModalSubmitBtn');
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<span>Book Demo &amp; Get Brochure</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
+  }
+
+  document.getElementById('demoModalBadge').textContent = badge;
+  document.getElementById('demoModalTitle').textContent = title;
+
+  const subtitleEl = document.getElementById('demoModalSubtitle');
+  const courseSelect = document.getElementById('modalCourse');
+  if (course && courseSelect) {
+    const match = Array.from(courseSelect.options).find((opt) => opt.value === course);
+    if (match) {
+      courseSelect.value = course;
+      courseSelect.classList.remove('is-placeholder');
+    }
+    subtitleEl.innerHTML = 'Selected Program: <strong class="text-indigo-600">' + course + '</strong> • Instant brochure &amp; counselor callback.';
+  } else {
+    if (courseSelect) courseSelect.classList.remove('is-placeholder');
+    subtitleEl.textContent = 'Fill in your details for instant syllabus & fee structure access plus a counselor callback.';
+  }
+
+  ['modalCenter', 'modalQual'].forEach((id) => {
+    const sel = document.getElementById(id);
+    if (sel) sel.classList.add('is-placeholder');
+  });
+
+  demoModalEl.classList.remove('hidden');
+  demoModalEl.classList.add('flex');
+  requestAnimationFrame(() => {
+    demoModalEl.classList.add('is-open');
+  });
+  document.body.style.overflow = 'hidden';
+
+  const modalNameEl = document.getElementById('modalName');
+  if (modalNameEl) setTimeout(() => modalNameEl.focus(), 120);
+}
+
+function closeDemoModal() {
+  demoModalEl.classList.remove('is-open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    demoModalEl.classList.add('hidden');
+    demoModalEl.classList.remove('flex');
+  }, 240);
+}
+
+if (modalFormEl) {
+  modalFormEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const payload = validateLeadFields({
+      nameEl: document.getElementById('modalName'),
+      phoneEl: document.getElementById('modalPhone'),
+      courseEl: document.getElementById('modalCourse'),
+      centerEl: document.getElementById('modalCenter'),
+      qualEl: document.getElementById('modalQual'),
+      errBox: document.getElementById('demoModalError'),
+      allInputs: modalFormEl.querySelectorAll('.form-input-studio'),
+      formEl: modalFormEl,
+      formSource: 'popup_modal_form',
+    });
+    if (!payload) return;
+
+    const submitBtn = document.getElementById('demoModalSubmitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Unlocking Demo &amp; Brochure...</span>';
+
+    // Track conversion & prepare CRM webhook payload
+    trackLeadConversion(payload);
+
+    setTimeout(() => {
+      document.getElementById('modalSubmittedName').textContent = payload.name;
+      document.getElementById('modalSubmittedCourse').textContent = payload.course;
+      document.getElementById('modalSubmittedCenter').textContent = payload.center;
+      const waLink = document.getElementById('modalWhatsAppLink');
+      if (waLink) waLink.href = buildWhatsAppUrl(payload);
+      document.getElementById('demoModalFormWrapper').classList.add('hidden');
+      document.getElementById('demoModalSuccessWrapper').classList.remove('hidden');
+    }, 320);
+  });
+}
+
+// Backdrop click & Escape key close for #demoModal
+window.addEventListener('click', (e) => {
+  if (e.target === demoModalEl) closeDemoModal();
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && demoModalEl && demoModalEl.classList.contains('is-open')) {
+    closeDemoModal();
+  }
+});
+
+// =========================================================================
+// 6. FAQ ACCORDION & BROCHURE DOWNLOAD
+// =========================================================================
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  if (!item) return;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('#faqAccordion .faq-item').forEach((el) => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+function triggerBrochureDownload() {
+  const content = [
+    'MOOPLE INSTITUTE OF ANIMATION AND DESIGN (A Unit of Hi-Tech Animation)',
+    'Certificate in Graphic Design — 6-Month Job-Oriented Course Brochure',
+    '========================================================================',
+    'Duration: 6 Months | Eligibility: 10+2 / Higher Secondary | 100% Placement Support',
+    '',
+    'PROGRAMS OFFERED:',
+    '- Certificate in Graphic Design (6 Months)',
+    '- Graphic & Web Design (GWD — 12 Months)',
+    '- B.Sc. in Graphic & Digital Media (3 Years)',
+    '- Advanced Digital & AI Graphic Design (4 Months)',
+    '',
+    'SOFTWARE COVERED:',
+    'Adobe Photoshop | Adobe Illustrator | Adobe InDesign | CorelDRAW | Figma | Adobe Firefly',
+    '',
+    'CAMPUSES:',
+    'Dunlop HO | Salt Lake | Chowringhee | Behala | Tollygunge | Ultadanga | Barasat | Howrah | Durgapur | Siliguri',
+  ].join('\n');
+
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Moople-Certificate-in-Graphic-Design-Brochure.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}

@@ -1,1 +1,13 @@
 @import "tailwindcss";
+@import "./custom.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --color-obsidian: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surfaceLight: #F1F5F9;
+  --color-indigoGlow: #6366F1;
+  --color-coralCta: #FF5E3A;
+  --color-amberAccent: #F59E0B;
+}
