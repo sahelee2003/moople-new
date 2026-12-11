@@ -1214,55 +1214,59 @@
   <section id="moople-placement" aria-labelledby="moople-placement-title"
     class="relative z-10 border-t border-orange-100 bg-orange-50/70 py-16 lg:py-20">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 max-w-3xl lg:mb-10">
+      <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <h2 id="moople-placement-title" class="font-display font-bold text-3xl leading-tight text-slate-900 sm:text-4xl">
           Moople’s Placement
         </h2>
-        <p class="body-copy mt-3 leading-relaxed text-slate-600">
+        <p class="body-copy max-w-xl leading-relaxed text-slate-600">
           Moople empowers students with real world opportunities ensuring that they can put to use the comprehensive
           training and industry exposure received in the classroom. Through these success stories we celebrate their
           achievements and look forward to seeing them thrive in their chosen careers.
         </p>
       </div>
 
-      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-        <li class="relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-          <img src="assets/tamasa-mistry.webp" alt="" loading="lazy" decoding="async"
-            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Tamasa Mistry</h3>
-            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Jr. Trainee Graphic Designer</p>
-            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Management and Computer Consultants</p>
-          </div>
-        </li>
-        <li class="relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-          <img src="assets/indira-mondal.webp" alt="" loading="lazy" decoding="async"
-            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Indira Mondal</h3>
-            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Jr. Graphic Designer</p>
-            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Empatia Design Studio Pvt. Ltd.</p>
-          </div>
-        </li>
-        <li class="relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-          <img src="assets/loknath-manna.webp" alt="" loading="lazy" decoding="async"
-            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Loknath Manna</h3>
-            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Junior Executive</p>
-            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Adnet Infosystems (India) Pvt. Ltd.</p>
-          </div>
-        </li>
-        <li class="relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-          <img src="assets/oyishi-das.webp" alt="" loading="lazy" decoding="async"
-            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Oyishi Das</h3>
-            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Design and Communication Executive</p>
-            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Slate of Swan</p>
-          </div>
-        </li>
-      </ul>
+      <div id="placementSplide" class="splide" aria-label="Placement stories">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+              <img src="assets/tamasa-mistry.webp" alt="" loading="lazy" decoding="async"
+                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Tamasa Mistry</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Jr. Trainee Graphic Designer</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Management and Computer Consultants</p>
+              </div>
+            </li>
+            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+              <img src="assets/indira-mondal.webp" alt="" loading="lazy" decoding="async"
+                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Indira Mondal</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Jr. Graphic Designer</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Empatia Design Studio Pvt. Ltd.</p>
+              </div>
+            </li>
+            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+              <img src="assets/loknath-manna.webp" alt="" loading="lazy" decoding="async"
+                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Loknath Manna</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Junior Executive</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Adnet Infosystems (India) Pvt. Ltd.</p>
+              </div>
+            </li>
+            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+              <img src="assets/oyishi-das.webp" alt="" loading="lazy" decoding="async"
+                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Oyishi Das</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Design and Communication Executive</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Slate of Swan</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 

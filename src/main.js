@@ -22,22 +22,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }).mount();
   }
 
-  const testimonialsSplideEl = document.getElementById('testimonialsSplide');
-  if (testimonialsSplideEl && typeof Splide !== 'undefined') {
-    new Splide('#testimonialsSplide', {
-      type: 'slide',
-      perPage: 4,
-      perMove: 1,
-      gap: '1.25rem',
-      arrows: true,
-      pagination: false,
-      drag: true,
-      breakpoints: {
-        1023: { perPage: 2, padding: { right: '16%' } },
-        767: { pagination: true },
-        639: { perPage: 1, padding: { right: '24%' }, pagination: true },
-      },
-    }).mount();
+  if (typeof Splide !== 'undefined') {
+    ['testimonialsSplide', 'placementSplide'].forEach((id) => {
+      const carousel = document.getElementById(id);
+      if (!carousel) return;
+
+      new Splide(carousel, {
+        type: 'slide',
+        perPage: 4,
+        perMove: 1,
+        gap: '1.25rem',
+        arrows: id === 'testimonialsSplide',
+        pagination: false,
+        drag: true,
+        breakpoints: {
+          1023: { perPage: 2, padding: { right: '16%' }, arrows: true },
+          767: { pagination: true },
+          639: { perPage: 1, padding: { right: '24%' }, pagination: true },
+        },
+      }).mount();
+    });
   }
 
   const facultiesSplideEl = document.getElementById('facultiesSplide');

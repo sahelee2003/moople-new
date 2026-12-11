@@ -358,14 +358,14 @@ select.form-input-studio option {
 }
 
 #softwareSplide .splide__arrow--prev,
-#testimonialsSplide .splide__arrow--prev,
+:is(#testimonialsSplide, #placementSplide) .splide__arrow--prev,
 #careerSplide .splide__arrow--prev,
 #facultiesSplide .splide__arrow--prev {
   left: 0.45rem !important;
 }
 
 #softwareSplide .splide__arrow--next,
-#testimonialsSplide .splide__arrow--next,
+:is(#testimonialsSplide, #placementSplide) .splide__arrow--next,
 #careerSplide .splide__arrow--next,
 #facultiesSplide .splide__arrow--next {
   right: 0.45rem !important;
@@ -380,14 +380,14 @@ select.form-input-studio option {
   }
 
   #softwareSplide .splide__arrow--prev,
-  #testimonialsSplide .splide__arrow--prev,
+  :is(#testimonialsSplide, #placementSplide) .splide__arrow--prev,
   #careerSplide .splide__arrow--prev,
   #facultiesSplide .splide__arrow--prev {
     left: 0 !important;
   }
 
   #softwareSplide .splide__arrow--next,
-  #testimonialsSplide .splide__arrow--next,
+  :is(#testimonialsSplide, #placementSplide) .splide__arrow--next,
   #careerSplide .splide__arrow--next,
   #facultiesSplide .splide__arrow--next {
     right: 0 !important;
@@ -403,14 +403,14 @@ select.form-input-studio option {
   }
 
   #softwareSplide .splide__arrow--prev,
-  #testimonialsSplide .splide__arrow--prev,
+  :is(#testimonialsSplide, #placementSplide) .splide__arrow--prev,
   #careerSplide .splide__arrow--prev,
   #facultiesSplide .splide__arrow--prev {
     left: -2.5rem !important;
   }
 
   #softwareSplide .splide__arrow--next,
-  #testimonialsSplide .splide__arrow--next,
+  :is(#testimonialsSplide, #placementSplide) .splide__arrow--next,
   #careerSplide .splide__arrow--next,
   #facultiesSplide .splide__arrow--next {
     right: -2.5rem !important;
