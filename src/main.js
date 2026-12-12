@@ -2,6 +2,7 @@
 // 2. INITIALIZE SPLIDE.JS CAROUSELS (#softwareSplide & #testimonialsSplide)
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+  const autoplay = !document.body.hasAttribute('data-manual-carousels');
   const splideEl = document.getElementById('softwareSplide');
   if (splideEl && typeof Splide !== 'undefined') {
     new Splide('#softwareSplide', {
@@ -9,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
       perPage: 6,
       perMove: 1,
       gap: '1rem',
-      autoplay: true,
+      autoplay,
       interval: 2600,
       pauseOnHover: true,
       pagination: false,
@@ -51,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       perPage: 4,
       perMove: 1,
       gap: '1.25rem',
-      autoplay: true,
+      autoplay,
       interval: 3200,
       pauseOnHover: true,
       arrows: true,
@@ -71,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
       perPage: 4,
       perMove: 1,
       gap: '1.25rem',
-      autoplay: true,
+      autoplay,
       interval: 3200,
       pauseOnHover: true,
       arrows: true,
@@ -317,6 +318,11 @@ function validateLeadFields({ nameEl, emailEl, phoneEl, courseEl, qualEl, center
 // =========================================================================
 // 4. INLINE HERO LEAD FORM (#heroLeadForm)
 // =========================================================================
+function setSubmitLabel(button, label, loading = false) {
+  button.querySelector('span').textContent = label;
+  button.querySelector('svg').classList.toggle('hidden', loading);
+}
+
 const heroFormEl = document.getElementById('heroLeadForm');
 bindStudioFormHelpers(heroFormEl, ['heroCourse', 'heroCenter', 'heroQual']);
 
@@ -340,7 +346,7 @@ if (heroFormEl) {
     const preparesEnquiry = heroFormEl.hasAttribute('data-prepare-demo-enquiry');
     const submitBtn = document.getElementById('heroSubmitBtn');
     submitBtn.disabled = true;
-    submitBtn.textContent = preparesEnquiry ? 'Preparing Your Enquiry…' : 'Reserving Demo Slot...';
+    setSubmitLabel(submitBtn, preparesEnquiry ? 'Preparing Your Enquiry…' : 'Reserving Demo Slot...', true);
 
     // Track conversion & prepare CRM webhook payload
     trackLeadConversion(payload);
@@ -370,7 +376,7 @@ function resetHeroForm() {
   const submitBtn = document.getElementById('heroSubmitBtn');
   if (submitBtn) {
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<span>Get Free Demo Class</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
+    setSubmitLabel(submitBtn, 'Get Free Demo Class');
   }
   document.getElementById('heroSuccessWrapper').classList.add('hidden');
   document.getElementById('heroFormWrapper').classList.remove('hidden');
@@ -383,7 +389,16 @@ const demoModalEl = document.getElementById('demoModal');
 const modalFormEl = document.getElementById('modalLeadForm');
 bindStudioFormHelpers(modalFormEl, ['modalCourse', 'modalCenter', 'modalQual']);
 
+let demoPopupTimer;
+if (demoModalEl && document.body.hasAttribute('data-auto-demo-popup')) {
+  heroFormEl?.addEventListener('focusin', () => clearTimeout(demoPopupTimer), { once: true });
+  demoPopupTimer = setTimeout(() => {
+    openDemoModal({ title: 'Get Free Demo Class', badge: 'FREE STUDIO DEMO' });
+  }, 5000);
+}
+
 function openDemoModal(options = {}, triggerEl = null) {
+  clearTimeout(demoPopupTimer);
   const activeBtn = triggerEl || (document.activeElement && document.activeElement.closest ? document.activeElement.closest('button') : null);
   const buttonLabel = activeBtn ? activeBtn.textContent.replace(/\s+/g, ' ').trim() : '';
 
@@ -405,7 +420,7 @@ function openDemoModal(options = {}, triggerEl = null) {
   const submitBtn = document.getElementById('demoModalSubmitBtn');
   if (submitBtn) {
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<span>' + submitLabel + '</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>';
+    setSubmitLabel(submitBtn, submitLabel);
   }
 
   document.getElementById('demoModalBadge').textContent = badge;
@@ -423,7 +438,10 @@ function openDemoModal(options = {}, triggerEl = null) {
       courseSelect.value = course;
       courseSelect.classList.remove('is-placeholder');
     }
-    subtitleEl.innerHTML = 'Program of interest: <strong class="text-indigo-600">' + course + '</strong> • Instant brochure &amp; counselor callback.';
+    const programName = document.createElement('strong');
+    programName.className = 'text-indigo-600';
+    programName.textContent = course;
+    subtitleEl.replaceChildren('Program of interest: ', programName, ' • Instant brochure & counselor callback.');
   } else {
     if (courseSelect) courseSelect.classList.add('is-placeholder');
     subtitleEl.textContent = 'Fill in your details for instant syllabus & fee structure access plus a counselor callback.';
@@ -474,7 +492,7 @@ if (modalFormEl) {
 
     const submitBtn = document.getElementById('demoModalSubmitBtn');
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span>Unlocking Demo &amp; Brochure...</span>';
+    setSubmitLabel(submitBtn, 'Unlocking Demo & Brochure...', true);
 
     // Track conversion & prepare CRM webhook payload
     trackLeadConversion(payload);

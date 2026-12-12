@@ -16,11 +16,11 @@
     rel="stylesheet" />
   <link href="./src/output.css" rel="stylesheet">
   <!-- Splide.js CSS (Software Logo Slider) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" />
+  <link rel="stylesheet" href="src/vendor/splide/splide.min.css" />
 
 </head>
 
-<body id="top" class="antialiased bg-white text-slate-900 pt-[68px] sm:pt-[72px] pb-20 md:pb-0">
+<body id="top" data-manual-carousels data-auto-demo-popup class="antialiased bg-white text-slate-900 pt-[68px] sm:pt-[72px] pb-20 md:pb-0">
 
   <!-- Ambient Background Studio Lighting -->
   <div class="fixed inset-0 bg-studio-grid pointer-events-none z-0 opacity-70"></div>
@@ -59,7 +59,7 @@
     <!-- Overflow-Clipped Ken Burns Background Layer -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
       <img fetchpriority="high" src="assets/hero-bg.webp" alt="Graphic Design Studio Workstation"
-        class="hero-bg-zoom w-full h-full object-cover object-center opacity-75" />
+        class="w-full h-full object-cover object-center opacity-75" />
       <!-- High-Contrast White Directional Gradient Overlay -->
       <div class="absolute inset-0"
         style="background: linear-gradient(105deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.80) 48%, rgba(255, 255, 255, 0.10) 100%);">
@@ -1977,9 +1977,9 @@
   </div>
 
   <!-- =====================================================================
-       SPLIDE.JS CDN + CRO ATTRIBUTION, VALIDATION & MODAL LOGIC
+       LOCAL SPLIDE.JS + CRO ATTRIBUTION, VALIDATION & MODAL LOGIC
   ====================================================================== -->
-  <script defer src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+  <script defer src="src/vendor/splide/splide.min.js"></script>
   <script defer src="./src/main.js"></script>
 </body>
 
