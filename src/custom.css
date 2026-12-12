@@ -1014,7 +1014,7 @@ body.graphic-modal-open {
   left: 0;
   width: min(100%, 46rem);
   aspect-ratio: 3 / 2;
-  background: url("../new-assets/animation-hero-background.webp") center / contain no-repeat;
+  background: var(--course-hero-art, url("../new-assets/animation-hero-background.webp")) center / contain no-repeat;
   mask-image:
     linear-gradient(to right, black 70%, transparent),
     linear-gradient(to bottom, transparent, black 24%, black 86%, transparent);
@@ -1024,6 +1024,10 @@ body.graphic-modal-open {
 .animation-hero::after {
   inset: 0;
   background: linear-gradient(to bottom, rgb(255 255 255 / 0.92), transparent 23rem);
+}
+
+.vfx-hero {
+  --course-hero-art: url("../new-assets/vfx-hero-background.webp");
 }
 
 @media (width >= 64rem) {
