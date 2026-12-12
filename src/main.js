@@ -159,9 +159,11 @@ function populateAttributionInputs(formEl, attribution) {
   });
 }
 
+const heroFormEl = document.querySelector('[data-legacy-lead="hero"]') || document.getElementById('heroLeadForm');
+const modalFormEl = document.querySelector('[data-legacy-lead="modal"]') || document.getElementById('modalLeadForm');
 const adAttribution = captureAdAttribution();
-populateAttributionInputs(document.getElementById('heroLeadForm'), adAttribution);
-populateAttributionInputs(document.getElementById('modalLeadForm'), adAttribution);
+populateAttributionInputs(heroFormEl, adAttribution);
+populateAttributionInputs(modalFormEl, adAttribution);
 
 // Fire Google Tag Manager / Google Ads Conversion Events
 function trackLeadConversion(payload) {
@@ -199,11 +201,26 @@ function buildWhatsAppUrl(data, opening = 'I just booked a Free Demo Class.') {
 // =========================================================================
 // 3. SHARED 5-FIELD CRO FORM VALIDATION & HELPERS
 // =========================================================================
+function qualificationField(formEl) {
+  return formEl.elements.namedItem('educational_qualification') || formEl.elements.namedItem('qualification');
+}
+
+function leadFields(formEl) {
+  return {
+    nameEl: formEl.elements.namedItem('name'),
+    emailEl: formEl.elements.namedItem('email'),
+    phoneEl: formEl.elements.namedItem('phone'),
+    courseEl: formEl.elements.namedItem('course'),
+    qualEl: qualificationField(formEl),
+    centerEl: formEl.elements.namedItem('location') || formEl.elements.namedItem('center'),
+  };
+}
+
 function syncQualificationCourses(formEl) {
   const course = formEl?.elements.namedItem('course');
   if (!course?.querySelector('[data-requires-hs]')) return;
 
-  const qualification = formEl.elements.namedItem('qualification').value;
+  const qualification = qualificationField(formEl).value;
   const preferred = course.value || course.dataset.preferredCourse;
   course.disabled = !qualification;
   for (const option of course.querySelectorAll('[data-requires-hs]')) {
@@ -221,21 +238,18 @@ function syncQualificationCourses(formEl) {
   course.classList.toggle('is-placeholder', !course.value);
 }
 
-function bindStudioFormHelpers(formEl, selectIds) {
+function bindStudioFormHelpers(formEl) {
   if (!formEl) return;
   syncQualificationCourses(formEl);
-  formEl.elements.namedItem('qualification')?.addEventListener('change', () => {
+  qualificationField(formEl)?.addEventListener('change', () => {
     syncQualificationCourses(formEl);
   });
   const inputs = formEl.querySelectorAll('.form-input-studio');
-  selectIds.forEach((id) => {
-    const sel = document.getElementById(id);
-    if (sel) {
-      sel.addEventListener('change', () => {
-        sel.classList.toggle('is-placeholder', !sel.value);
-        sel.classList.remove('input-invalid');
-      });
-    }
+  formEl.querySelectorAll('select.form-input-studio').forEach((select) => {
+    select.addEventListener('change', () => {
+      select.classList.toggle('is-placeholder', !select.value);
+      select.classList.remove('input-invalid');
+    });
   });
   inputs.forEach((field) => {
     field.addEventListener('input', () => {
@@ -323,24 +337,21 @@ function setSubmitLabel(button, label, loading = false) {
   button.querySelector('svg').classList.toggle('hidden', loading);
 }
 
-const heroFormEl = document.getElementById('heroLeadForm');
-bindStudioFormHelpers(heroFormEl, ['heroCourse', 'heroCenter', 'heroQual']);
+bindStudioFormHelpers(heroFormEl);
 
 if (heroFormEl) {
   heroFormEl.addEventListener('submit', (e) => {
-    e.preventDefault();
     const payload = validateLeadFields({
-      nameEl: document.getElementById('heroName'),
-      emailEl: document.getElementById('heroEmail'),
-      phoneEl: document.getElementById('heroPhone'),
-      courseEl: document.getElementById('heroCourse'),
-      qualEl: document.getElementById('heroQual'),
-      centerEl: document.getElementById('heroCenter'),
+      ...leadFields(heroFormEl),
       errBox: document.getElementById('heroFormError'),
       allInputs: heroFormEl.querySelectorAll('.form-input-studio'),
       formEl: heroFormEl,
       formSource: 'hero_inline_form',
     });
+    if (payload && heroFormEl.hasAttribute('data-legacy-lead')) {
+      return;
+    }
+    e.preventDefault();
     if (!payload) return;
 
     const preparesEnquiry = heroFormEl.hasAttribute('data-prepare-demo-enquiry');
@@ -369,10 +380,7 @@ function resetHeroForm() {
   if (heroFormEl) heroFormEl.reset();
   syncQualificationCourses(heroFormEl);
   populateAttributionInputs(heroFormEl, captureAdAttribution());
-  ['heroCourse', 'heroCenter', 'heroQual'].forEach((id) => {
-    const sel = document.getElementById(id);
-    if (sel) sel.classList.add('is-placeholder');
-  });
+  heroFormEl?.querySelectorAll('select').forEach((select) => select.classList.add('is-placeholder'));
   const submitBtn = document.getElementById('heroSubmitBtn');
   if (submitBtn) {
     submitBtn.disabled = false;
@@ -386,8 +394,7 @@ function resetHeroForm() {
 // 5. POPUP LEAD FORM MODAL (#demoModal + #modalLeadForm)
 // =========================================================================
 const demoModalEl = document.getElementById('demoModal');
-const modalFormEl = document.getElementById('modalLeadForm');
-bindStudioFormHelpers(modalFormEl, ['modalCourse', 'modalCenter', 'modalQual']);
+bindStudioFormHelpers(modalFormEl);
 
 let demoPopupTimer;
 if (demoModalEl && document.body.hasAttribute('data-auto-demo-popup')) {
@@ -427,7 +434,7 @@ function openDemoModal(options = {}, triggerEl = null) {
   document.getElementById('demoModalTitle').textContent = title;
 
   const subtitleEl = document.getElementById('demoModalSubtitle');
-  const courseSelect = document.getElementById('modalCourse');
+  const courseSelect = modalFormEl.elements.namedItem('course');
   if (courseSelect?.querySelector('[data-requires-hs]')) {
     courseSelect.dataset.preferredCourse = course;
     syncQualificationCourses(modalFormEl);
@@ -447,9 +454,8 @@ function openDemoModal(options = {}, triggerEl = null) {
     subtitleEl.textContent = 'Fill in your details for instant syllabus & fee structure access plus a counselor callback.';
   }
 
-  ['modalCenter', 'modalQual'].forEach((id) => {
-    const sel = document.getElementById(id);
-    if (sel) sel.classList.add('is-placeholder');
+  modalFormEl.querySelectorAll('select').forEach((select) => {
+    select.classList.toggle('is-placeholder', !select.value);
   });
 
   demoModalEl.classList.remove('hidden');
@@ -475,19 +481,17 @@ function closeDemoModal() {
 
 if (modalFormEl) {
   modalFormEl.addEventListener('submit', (e) => {
-    e.preventDefault();
     const payload = validateLeadFields({
-      nameEl: document.getElementById('modalName'),
-      emailEl: document.getElementById('modalEmail'),
-      phoneEl: document.getElementById('modalPhone'),
-      courseEl: document.getElementById('modalCourse'),
-      qualEl: document.getElementById('modalQual'),
-      centerEl: document.getElementById('modalCenter'),
+      ...leadFields(modalFormEl),
       errBox: document.getElementById('demoModalError'),
       allInputs: modalFormEl.querySelectorAll('.form-input-studio'),
       formEl: modalFormEl,
       formSource: 'popup_modal_form',
     });
+    if (payload && modalFormEl.hasAttribute('data-legacy-lead')) {
+      return;
+    }
+    e.preventDefault();
     if (!payload) return;
 
     const submitBtn = document.getElementById('demoModalSubmitBtn');
