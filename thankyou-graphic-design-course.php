@@ -98,7 +98,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
     <header class="border-b border-orange-100 bg-white">
         <div class="container mx-auto px-4 py-4 sm:px-6 lg:px-8">
-            <img src="img/moople-brand-logo.png" alt="Moople Institute of Animation and Design"
+            <img src="new-image/moople-brand-logo.png" alt="Moople Institute of Animation and Design"
                 class="h-6 w-auto invert sm:h-8">
         </div>
     </header>
@@ -117,7 +117,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     about course fees and the next steps.
                 </p>
             </div>
-            <img src="img/hi-five.png" alt="" width="500" height="415" decoding="async"
+            <img src="new-image/hi-five.png" alt="" width="500" height="415" decoding="async"
                 class="mx-auto h-auto w-full max-w-72 sm:max-w-80">
         </section>
     </main>

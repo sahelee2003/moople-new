@@ -160,10 +160,8 @@ function populateAttributionInputs(formEl, attribution) {
 }
 
 const heroFormEl = document.querySelector('[data-legacy-lead="hero"]') || document.getElementById('heroLeadForm');
-const modalFormEl = document.querySelector('[data-legacy-lead="modal"]') || document.getElementById('modalLeadForm');
 const adAttribution = captureAdAttribution();
 populateAttributionInputs(heroFormEl, adAttribution);
-populateAttributionInputs(modalFormEl, adAttribution);
 
 // Fire Google Tag Manager / Google Ads Conversion Events
 function trackLeadConversion(payload) {
@@ -391,141 +389,61 @@ function resetHeroForm() {
 }
 
 // =========================================================================
-// 5. POPUP LEAD FORM MODAL (#demoModal + #modalLeadForm)
-// =========================================================================
-const demoModalEl = document.getElementById('demoModal');
-bindStudioFormHelpers(modalFormEl);
-
+// 5. Graphic Design enquiry and brochure modals.
 let demoPopupTimer;
-if (demoModalEl && document.body.hasAttribute('data-auto-demo-popup')) {
-  heroFormEl?.addEventListener('focusin', () => clearTimeout(demoPopupTimer), { once: true });
-  demoPopupTimer = setTimeout(() => {
-    openDemoModal({ title: 'Get Free Demo Class', badge: 'FREE STUDIO DEMO' });
-  }, 5000);
-}
+const enquiryModal = document.getElementById('modal1');
 
-function openDemoModal(options = {}, triggerEl = null) {
+function showGraphicModal(dialog, trigger) {
   clearTimeout(demoPopupTimer);
-  const activeBtn = triggerEl || (document.activeElement && document.activeElement.closest ? document.activeElement.closest('button') : null);
-  const buttonLabel = activeBtn ? activeBtn.textContent.replace(/\s+/g, ' ').trim() : '';
-
-  const {
-    title = buttonLabel || 'Get Free Demo Class',
-    badge = 'FREE DEMO CLASS & BROCHURE',
-    course = '',
-    cta = '',
-  } = options;
-
-  if (modalFormEl) modalFormEl.reset();
-  populateAttributionInputs(modalFormEl, captureAdAttribution());
-  modalFormEl.querySelectorAll('.form-input-studio').forEach((el) => el.classList.remove('input-invalid'));
-  document.getElementById('demoModalFormWrapper').classList.remove('hidden');
-  document.getElementById('demoModalSuccessWrapper').classList.add('hidden');
-  document.getElementById('demoModalError').classList.add('hidden');
-
-  const submitLabel = cta || title || 'Get Free Demo Class';
-  const submitBtn = document.getElementById('demoModalSubmitBtn');
-  if (submitBtn) {
-    submitBtn.disabled = false;
-    setSubmitLabel(submitBtn, submitLabel);
-  }
-
-  document.getElementById('demoModalBadge').textContent = badge;
-  document.getElementById('demoModalTitle').textContent = title;
-
-  const subtitleEl = document.getElementById('demoModalSubtitle');
-  const courseSelect = modalFormEl.elements.namedItem('course');
-  if (courseSelect?.querySelector('[data-requires-hs]')) {
-    courseSelect.dataset.preferredCourse = course;
-    syncQualificationCourses(modalFormEl);
-  }
-  if (course && courseSelect) {
-    const match = Array.from(courseSelect.options).find((opt) => opt.value === course);
-    if (match && !courseSelect.disabled) {
-      courseSelect.value = course;
-      courseSelect.classList.remove('is-placeholder');
-    }
-    const programName = document.createElement('strong');
-    programName.className = 'text-indigo-600';
-    programName.textContent = course;
-    subtitleEl.replaceChildren('Program of interest: ', programName, ' • Instant brochure & counselor callback.');
-  } else {
-    if (courseSelect) courseSelect.classList.add('is-placeholder');
-    subtitleEl.textContent = 'Fill in your details for instant syllabus & fee structure access plus a counselor callback.';
-  }
-
-  modalFormEl.querySelectorAll('select').forEach((select) => {
-    select.classList.toggle('is-placeholder', !select.value);
-  });
-
-  demoModalEl.classList.remove('hidden');
-  demoModalEl.classList.add('flex');
-  document.getElementById('demoModalPanel').scrollTop = 0;
-  requestAnimationFrame(() => {
-    demoModalEl.classList.add('is-open');
-  });
-  document.body.style.overflow = 'hidden';
-
-  const modalNameEl = document.getElementById('modalName');
-  if (modalNameEl) setTimeout(() => modalNameEl.focus(), 120);
+  if (!dialog || dialog.open) return;
+  const form = dialog.querySelector('[data-modal-lead]');
+  const { courseEl } = leadFields(form);
+  form.reset();
+  form.querySelectorAll('.input-invalid').forEach(field => field.classList.remove('input-invalid'));
+  form.querySelectorAll('select').forEach(select => select.classList.add('is-placeholder'));
+  form.querySelector('[data-modal-error]').classList.add('hidden');
+  courseEl.dataset.preferredCourse = trigger?.dataset.demoCourse || '';
+  syncQualificationCourses(form);
+  populateAttributionInputs(form, captureAdAttribution());
+  dialog.querySelector('h2').textContent = trigger?.dataset.demoTitle || 'Get Free Demo Class';
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  document.body.classList.add('graphic-modal-open');
 }
 
-function closeDemoModal() {
-  demoModalEl.classList.remove('is-open');
-  document.body.style.overflow = '';
-  setTimeout(() => {
-    demoModalEl.classList.add('hidden');
-    demoModalEl.classList.remove('flex');
-  }, 240);
+if (enquiryModal && document.body.hasAttribute('data-auto-demo-popup')) {
+  heroFormEl?.addEventListener('focusin', () => clearTimeout(demoPopupTimer), { once: true });
+  demoPopupTimer = setTimeout(() => showGraphicModal(enquiryModal), 5000);
 }
 
-if (modalFormEl) {
-  modalFormEl.addEventListener('submit', (e) => {
+document.querySelectorAll('[data-modal-lead]').forEach((form) => {
+  bindStudioFormHelpers(form);
+  populateAttributionInputs(form, adAttribution);
+  form.addEventListener('submit', (event) => {
     const payload = validateLeadFields({
-      ...leadFields(modalFormEl),
-      errBox: document.getElementById('demoModalError'),
-      allInputs: modalFormEl.querySelectorAll('.form-input-studio'),
-      formEl: modalFormEl,
+      ...leadFields(form),
+      errBox: form.querySelector('[data-modal-error]'),
+      allInputs: form.querySelectorAll('.form-input-studio'),
+      formEl: form,
       formSource: 'popup_modal_form',
     });
-    if (payload && modalFormEl.hasAttribute('data-legacy-lead')) {
-      return;
-    }
-    e.preventDefault();
-    if (!payload) return;
-
-    const submitBtn = document.getElementById('demoModalSubmitBtn');
-    submitBtn.disabled = true;
-    setSubmitLabel(submitBtn, 'Unlocking Demo & Brochure...', true);
-
-    // Track conversion & prepare CRM webhook payload
-    trackLeadConversion(payload);
-
-    setTimeout(() => {
-      document.getElementById('modalSubmittedName').textContent = payload.name;
-      document.getElementById('modalSubmittedCourse').textContent = payload.course;
-      document.getElementById('modalSubmittedCenter').textContent = payload.center;
-      const waLink = document.getElementById('modalWhatsAppLink');
-      if (waLink) waLink.href = buildWhatsAppUrl(payload);
-      document.getElementById('demoModalFormWrapper').classList.add('hidden');
-      document.getElementById('demoModalSuccessWrapper').classList.remove('hidden');
-    }, 320);
+    if (!payload) event.preventDefault();
   });
-}
 
-// Backdrop click & Escape key close for #demoModal
-window.addEventListener('click', (e) => {
-  if (e.target === demoModalEl) closeDemoModal();
+  const dialog = form.closest('dialog');
+  dialog.querySelector('[data-close-modal]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => document.body.classList.remove('graphic-modal-open'));
 });
 
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && demoModalEl && demoModalEl.classList.contains('is-open')) {
-    closeDemoModal();
-  }
+document.querySelectorAll('[data-modal-target]').forEach((trigger) => {
+  trigger.addEventListener('click', () => showGraphicModal(document.getElementById(trigger.dataset.modalTarget), trigger));
 });
 
 // =========================================================================
-// 6. FAQ ACCORDION & BROCHURE DOWNLOAD
+// 6. FAQ ACCORDION
 // =========================================================================
 function toggleFaq(btn) {
   const item = btn.closest('.faq-item');
@@ -535,49 +453,9 @@ function toggleFaq(btn) {
   if (!isOpen) item.classList.add('open');
 }
 
-function triggerBrochureDownload() {
-  const content = [
-    'MOOPLE INSTITUTE OF ANIMATION AND DESIGN (A Unit of Hi-Tech Animation)',
-    'Certificate in Graphic Design — 6-Month Job-Oriented Course Brochure',
-    '========================================================================',
-    'Duration: 6 Months | Eligibility: 10+2 / Higher Secondary | 100% Placement Support',
-    '',
-    'PROGRAMS OFFERED:',
-    '- Certificate in Graphic Design (6 Months)',
-    '- Graphic & Web Design (GWD — 12 Months)',
-    '- B.Sc. in Graphic & Digital Media (3 Years)',
-    '- Advanced Digital & AI Graphic Design (4 Months)',
-    '',
-    'SOFTWARE COVERED:',
-    'Adobe Photoshop | Adobe Illustrator | Adobe InDesign | CorelDRAW | Figma | Adobe Firefly',
-    '',
-    'CAMPUSES:',
-    'Dunlop HO | Salt Lake | Chowringhee | Behala | Tollygunge | Ultadanga | Barasat | Howrah | Durgapur | Siliguri',
-  ].join('\n');
-
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Moople-Certificate-in-Graphic-Design-Brochure.txt';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
 // Declarative controls on the Graphic Design landing page.
-document.querySelectorAll('[data-demo-modal]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const { demoTitle: title, demoBadge: badge, demoCourse: course } = button.dataset;
-    openDemoModal({ title, badge, course }, button);
-  });
-});
-
 [
-  ['[data-download-brochure]', triggerBrochureDownload],
   ['[data-reset-hero-form]', resetHeroForm],
-  ['[data-close-demo-modal]', closeDemoModal],
   ['[data-toggle-faq]', toggleFaq],
   ['[data-reel-play]', handleReelCardClick],
 ].forEach(([selector, handler]) => {
