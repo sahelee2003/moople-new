@@ -260,7 +260,7 @@ body.graphic-modal-open {
 }
 
 .graphic-modal-art {
-  display: block;
+  display: none;
   background: #fff1e6;
 }
 
@@ -268,31 +268,6 @@ body.graphic-modal-open {
   display: none;
   width: 100%;
   object-fit: cover;
-}
-
-.graphic-modal-mobile-banner {
-  padding: 1rem;
-  border-bottom: 1px solid #fed7aa;
-  background: linear-gradient(120deg, #fff5ec, #ffe1bf);
-  color: #7c2d12;
-  text-align: center;
-}
-
-.graphic-modal-mobile-banner p {
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.graphic-modal-mobile-banner a {
-  display: inline-block;
-  margin-top: 0.3rem;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
 }
 
 .graphic-modal-content {
@@ -340,10 +315,6 @@ body.graphic-modal-open {
     border-radius: var(--radius-md);
     box-shadow: 0 8px 22px rgb(124 45 18 / 0.16);
     filter: brightness(1.06) saturate(1.04);
-  }
-
-  .graphic-modal-mobile-banner {
-    display: none;
   }
 
   .graphic-modal-content {
@@ -606,7 +577,8 @@ body.graphic-modal-open {
     overflow-wrap: break-word;
   }
 
-  .course-award {
+  .course-award,
+  .course-tagline {
     order: 3;
     margin-top: 0;
   }
@@ -1023,5 +995,52 @@ body.graphic-modal-open {
 @media (width >= 64rem) {
   .catalog-placement-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.animation-hero-copy {
+  padding-bottom: clamp(9.5rem, 36vw, 18rem);
+}
+
+.animation-hero::before,
+.animation-hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.animation-hero::before {
+  top: 10rem;
+  left: 0;
+  width: min(100%, 46rem);
+  aspect-ratio: 3 / 2;
+  background: url("../new-assets/animation-hero-background.webp") center / contain no-repeat;
+  mask-image:
+    linear-gradient(to right, black 70%, transparent),
+    linear-gradient(to bottom, transparent, black 24%, black 86%, transparent);
+  mask-composite: intersect;
+}
+
+.animation-hero::after {
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.92), transparent 23rem);
+}
+
+@media (width >= 64rem) {
+  .animation-hero::before {
+    top: auto;
+    bottom: 0;
+    width: min(68vw, 66rem);
+    mask-image:
+      linear-gradient(to right, black 68%, transparent),
+      linear-gradient(to bottom, transparent, black 23%, black 94%, transparent);
+  }
+
+  .animation-hero::after {
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.88), rgb(255 255 255 / 0.48) 34%, transparent 67%);
+  }
+
+  .animation-hero-copy {
+    padding-bottom: clamp(12rem, 17vw, 17rem);
   }
 }

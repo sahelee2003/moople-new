@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         perPage: 4,
         perMove: 1,
         gap: '1.25rem',
-        arrows: id === 'testimonialsSplide',
+        arrows: id === 'testimonialsSplide' || carousel.querySelectorAll('.splide__slide').length > 4,
         pagination: false,
         drag: true,
         breakpoints: {
@@ -402,8 +402,14 @@ function showGraphicModal(dialog, trigger) {
   form.querySelectorAll('.input-invalid').forEach(field => field.classList.remove('input-invalid'));
   form.querySelectorAll('select').forEach(select => select.classList.add('is-placeholder'));
   form.querySelector('[data-modal-error]').classList.add('hidden');
-  courseEl.dataset.preferredCourse = trigger?.dataset.demoCourse || '';
-  syncQualificationCourses(form);
+  const preferredCourse = trigger?.dataset.demoCourse || '';
+  if (courseEl.querySelector('[data-requires-hs]')) {
+    courseEl.dataset.preferredCourse = preferredCourse;
+    syncQualificationCourses(form);
+  } else if ([...courseEl.options].some(option => option.value === preferredCourse)) {
+    courseEl.value = preferredCourse;
+    courseEl.classList.toggle('is-placeholder', !courseEl.value);
+  }
   populateAttributionInputs(form, captureAdAttribution());
   dialog.querySelector('h2').textContent = trigger?.dataset.demoTitle || 'Get Free Demo Class';
   dialog.showModal();
@@ -449,8 +455,11 @@ function toggleFaq(btn) {
   const item = btn.closest('.faq-item');
   if (!item) return;
   const isOpen = item.classList.contains('open');
-  document.querySelectorAll('#faqAccordion .faq-item').forEach((el) => el.classList.remove('open'));
-  if (!isOpen) item.classList.add('open');
+  item.closest('#faqAccordion').querySelectorAll('.faq-item').forEach((entry) => {
+    const expanded = entry === item && !isOpen;
+    entry.classList.toggle('open', expanded);
+    entry.querySelector('[data-toggle-faq]').setAttribute('aria-expanded', String(expanded));
+  });
 }
 
 // Declarative controls on the Graphic Design landing page.
