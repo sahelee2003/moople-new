@@ -106,7 +106,10 @@ function handleReelCardClick(cardEl) {
   if (videoEl.paused) {
     videoEl.controls = true;
     cardEl.querySelectorAll('.reel-ui').forEach((ui) => ui.classList.add('hidden'));
-    videoEl.play();
+    videoEl.play().catch(() => {
+      videoEl.controls = false;
+      cardEl.querySelectorAll('.reel-ui').forEach((ui) => ui.classList.remove('hidden'));
+    });
   } else {
     videoEl.pause();
   }
@@ -186,17 +189,43 @@ function trackLeadConversion(payload) {
 }
 
 // Build personalized WhatsApp counselor deep link
-function buildWhatsAppUrl(data) {
+function buildWhatsAppUrl(data, opening = 'I just booked a Free Demo Class.') {
   const emailLine = data.email ? `\nEmail: ${data.email}` : '';
-  const msg = `Hi Moople Counselor, I just booked a Free Demo Class.\nName: ${data.name}${emailLine}\nCourse: ${data.course}\nQualification: ${data.qualification}\nBranch: ${data.center}`;
+  const msg = `Hi Moople Counselor, ${opening}\nName: ${data.name}${emailLine}\nCourse: ${data.course}\nQualification: ${data.qualification}\nBranch: ${data.center}`;
   return `https://wa.me/919830868989?text=${encodeURIComponent(msg)}`;
 }
 
 // =========================================================================
 // 3. SHARED 5-FIELD CRO FORM VALIDATION & HELPERS
 // =========================================================================
+function syncQualificationCourses(formEl) {
+  const course = formEl?.elements.namedItem('course');
+  if (!course?.querySelector('[data-requires-hs]')) return;
+
+  const qualification = formEl.elements.namedItem('qualification').value;
+  const preferred = course.value || course.dataset.preferredCourse;
+  course.disabled = !qualification;
+  for (const option of course.querySelectorAll('[data-requires-hs]')) {
+    option.disabled = qualification === 'Completed Class 10';
+    option.hidden = option.disabled;
+  }
+
+  if (qualification) {
+    const eligible = [...course.options].find(option => option.value === preferred && !option.disabled);
+    course.value = eligible?.value ?? '';
+    delete course.dataset.preferredCourse;
+  } else {
+    course.value = '';
+  }
+  course.classList.toggle('is-placeholder', !course.value);
+}
+
 function bindStudioFormHelpers(formEl, selectIds) {
   if (!formEl) return;
+  syncQualificationCourses(formEl);
+  formEl.elements.namedItem('qualification')?.addEventListener('change', () => {
+    syncQualificationCourses(formEl);
+  });
   const inputs = formEl.querySelectorAll('.form-input-studio');
   selectIds.forEach((id) => {
     const sel = document.getElementById(id);
@@ -245,18 +274,18 @@ function validateLeadFields({ nameEl, emailEl, phoneEl, courseEl, qualEl, center
     phoneEl.focus();
     return null;
   }
-  if (!course) {
-    courseEl.classList.add('input-invalid');
-    errBox.textContent = 'Please select your preferred course.';
-    errBox.classList.remove('hidden');
-    courseEl.focus();
-    return null;
-  }
   if (!qual) {
     qualEl.classList.add('input-invalid');
     errBox.textContent = 'Please select your highest qualification.';
     errBox.classList.remove('hidden');
     qualEl.focus();
+    return null;
+  }
+  if (!course || courseEl.selectedOptions[0]?.disabled) {
+    courseEl.classList.add('input-invalid');
+    errBox.textContent = 'Please select your preferred course.';
+    errBox.classList.remove('hidden');
+    courseEl.focus();
     return null;
   }
   if (!center) {
@@ -308,9 +337,10 @@ if (heroFormEl) {
     });
     if (!payload) return;
 
+    const preparesEnquiry = heroFormEl.hasAttribute('data-prepare-demo-enquiry');
     const submitBtn = document.getElementById('heroSubmitBtn');
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span>Reserving Demo Slot...</span>';
+    submitBtn.textContent = preparesEnquiry ? 'Preparing Your Enquiry…' : 'Reserving Demo Slot...';
 
     // Track conversion & prepare CRM webhook payload
     trackLeadConversion(payload);
@@ -319,7 +349,10 @@ if (heroFormEl) {
       document.getElementById('heroSubmittedName').textContent = payload.name;
       document.getElementById('heroSubmittedCenter').textContent = payload.center;
       const waLink = document.getElementById('heroWhatsAppLink');
-      if (waLink) waLink.href = buildWhatsAppUrl(payload);
+      if (waLink) {
+        const opening = preparesEnquiry ? 'I’d like to request a free demo class.' : undefined;
+        waLink.href = buildWhatsAppUrl(payload, opening);
+      }
       document.getElementById('heroFormWrapper').classList.add('hidden');
       document.getElementById('heroSuccessWrapper').classList.remove('hidden');
     }, 320);
@@ -328,6 +361,7 @@ if (heroFormEl) {
 
 function resetHeroForm() {
   if (heroFormEl) heroFormEl.reset();
+  syncQualificationCourses(heroFormEl);
   populateAttributionInputs(heroFormEl, captureAdAttribution());
   ['heroCourse', 'heroCenter', 'heroQual'].forEach((id) => {
     const sel = document.getElementById(id);
@@ -379,13 +413,17 @@ function openDemoModal(options = {}, triggerEl = null) {
 
   const subtitleEl = document.getElementById('demoModalSubtitle');
   const courseSelect = document.getElementById('modalCourse');
+  if (courseSelect?.querySelector('[data-requires-hs]')) {
+    courseSelect.dataset.preferredCourse = course;
+    syncQualificationCourses(modalFormEl);
+  }
   if (course && courseSelect) {
     const match = Array.from(courseSelect.options).find((opt) => opt.value === course);
-    if (match) {
+    if (match && !courseSelect.disabled) {
       courseSelect.value = course;
       courseSelect.classList.remove('is-placeholder');
     }
-    subtitleEl.innerHTML = 'Selected Program: <strong class="text-indigo-600">' + course + '</strong> • Instant brochure &amp; counselor callback.';
+    subtitleEl.innerHTML = 'Program of interest: <strong class="text-indigo-600">' + course + '</strong> • Instant brochure &amp; counselor callback.';
   } else {
     if (courseSelect) courseSelect.classList.add('is-placeholder');
     subtitleEl.textContent = 'Fill in your details for instant syllabus & fee structure access plus a counselor callback.';
@@ -505,3 +543,43 @@ function triggerBrochureDownload() {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+// Declarative controls on the Graphic Design landing page.
+document.querySelectorAll('[data-demo-modal]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const { demoTitle: title, demoBadge: badge, demoCourse: course } = button.dataset;
+    openDemoModal({ title, badge, course }, button);
+  });
+});
+
+[
+  ['[data-download-brochure]', triggerBrochureDownload],
+  ['[data-reset-hero-form]', resetHeroForm],
+  ['[data-close-demo-modal]', closeDemoModal],
+  ['[data-toggle-faq]', toggleFaq],
+  ['[data-reel-play]', handleReelCardClick],
+].forEach(([selector, handler]) => {
+  document.querySelectorAll(selector).forEach((control) => {
+    control.addEventListener('click', (event) => {
+      if (control.hasAttribute('data-reel-play') && event.target.closest('video[controls]')) return;
+      handler(control);
+    });
+  });
+});
+
+document.querySelectorAll('[data-reel-play]').forEach((card) => {
+  card.addEventListener('keydown', (event) => {
+    if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    handleReelCardClick(card);
+  });
+});
+
+document.querySelectorAll('img[data-fallback-src]').forEach((image) => {
+  const useFallback = () => {
+    image.removeEventListener('error', useFallback);
+    image.src = image.dataset.fallbackSrc;
+  };
+  image.addEventListener('error', useFallback);
+  if (image.complete && !image.naturalWidth) useFallback();
+});

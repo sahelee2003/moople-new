@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Courses | Moople Institute of Animation and Design</title>
+  <meta name="description" content="Explore Moople’s Animation, VFX, Graphic Design, Web Design and Digital Marketing courses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/output.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js" defer></script>
+  <script src="src/main.js" defer></script>
+  <script src="src/catalog.js" defer></script>
+</head>
+<body id="top" class="antialiased bg-white text-slate-900 pt-[68px] sm:pt-[72px] pb-20 md:pb-0">
+
+  <!-- Ambient Background Studio Lighting -->
+  <div class="fixed inset-0 bg-studio-grid pointer-events-none z-0 opacity-70"></div>
+  <div class="ambient-orb fixed -top-32 -left-24 w-96 h-96 rounded-md bg-indigoGlow/10 z-0"></div>
+  <div class="ambient-orb fixed top-1/3 -right-32 w-[28rem] h-[28rem] rounded-md bg-coralCta/10 z-0"></div>
+
+  <!-- =====================================================================
+       1. STICKY DISTRACTION-FREE AD HEADER (LOGO LEFT + CTA RIGHT ONLY)
+  ====================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+        <img src="img/moople-brand-logo.png" alt="Moople Institute of Animation and Design"
+          class="h-6 sm:h-8 w-auto object-contain" style="filter: invert(1);" />
+      </a>
+
+      <!-- Right Side High-Contrast CTA Button -->
+      <a href="#leadFormCard"
+        class="cta-primary px-4 sm:px-5 py-2.5 rounded-md text-xs sm:text-sm tracking-tight flex items-center gap-2 cursor-pointer">
+        <span>Get Free Demo Class</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+  <section id="heroSection"
+    class="relative z-10 min-h-[70vh] py-8 sm:py-12 lg:py-16 flex items-center overflow-hidden border-b border-slate-200 bg-white">
+    <!-- Overflow-Clipped Ken Burns Background Layer -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      <img src="assets/hero-bg.webp" alt=""
+        class="hero-bg-zoom w-full h-full object-cover object-center opacity-75" />
+      <!-- High-Contrast White Directional Gradient Overlay -->
+      <div class="absolute inset-0"
+        style="background: linear-gradient(105deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.80) 48%, rgba(255, 255, 255, 0.10) 100%);">
+      </div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left 7 Columns: Course Value Proposition & Aligned CTA -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1
+            class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] text-slate-900 leading-[1.12] tracking-tight">Explore <span class="section-title-accent">Moople Courses</span></h1>
+
+          <p class="body-copy text-slate-600 max-w-2xl leading-relaxed">Compare certificates, diplomas and degrees in Animation, VFX, Graphic Design, Web Design and Digital Marketing.</p>
+
+          <!-- Aligned Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="#course-families"
+              class="cta-primary px-7 py-4 rounded-md text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Explore Courses</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Elevated Glassmorphic Lead Form Card (#leadFormCard) -->
+        <div class="lg:col-span-5">
+          <div id="leadFormCard" class="p-6 sm:p-7">
+            <div id="heroFormWrapper">
+              <div class="mb-4">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+                  Get Free Demo Class
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                  Select a course and branch to prepare a demo enquiry for admissions.
+                </p>
+              </div>
+
+              <!-- 6 High-Converting Label-Free Fields + Google Ads Attribution -->
+              <form id="heroLeadForm" class="space-y-3" data-prepare-demo-enquiry novalidate>
+                <input type="hidden" name="utm_source" value="" />
+                <input type="hidden" name="utm_medium" value="" />
+                <input type="hidden" name="utm_campaign" value="" />
+                <input type="hidden" name="utm_term" value="" />
+                <input type="hidden" name="utm_content" value="" />
+                <input type="hidden" name="gclid" value="" />
+                <input type="hidden" name="landing_page_url" value="" />
+
+                <!-- 1. Full Name -->
+                <div class="form-field-wrap">
+                  <input id="heroName" name="name" type="text" required aria-label="Full Name"
+                    placeholder="Enter Your Full Name *" class="form-input-studio px-3.5" />
+                </div>
+
+                <!-- 2. Email Address (Optional) -->
+                <div class="form-field-wrap">
+                  <input id="heroEmail" name="email" type="email" aria-label="Email Address"
+                    placeholder="Enter Your Email Address" class="form-input-studio px-3.5" />
+                </div>
+
+                <!-- 3. 10-Digit Mobile Number -->
+                <div class="form-field-wrap">
+                  <input id="heroPhone" name="phone" type="tel" inputmode="numeric" maxlength="10" required
+                    aria-label="10-Digit Mobile Number" placeholder="10-Digit Mobile Number *"
+                    class="form-input-studio px-3.5" />
+                </div>
+
+                <!-- 4. Select Course -->
+                <div class="form-field-wrap">
+                  <select id="heroCourse" name="course" required aria-label="Select Course"
+                    class="form-input-studio is-placeholder pl-3.5">
+                    <option value="" disabled selected>Select Course *</option>
+                    <option value="Advanced Diploma in 3D Animation with AI">Advanced Diploma in 3D Animation with AI</option>
+                    <option value="Advanced Diploma in 2D Animation with AI">Advanced Diploma in 2D Animation with AI</option>
+                    <option value="Diploma in 3D Modeling &amp; Design with AI">Diploma in 3D Modeling &amp; Design with AI</option>
+                    <option value="Advanced Diploma in Game Design &amp; Development with AI">Advanced Diploma in Game Design &amp; Development with AI</option>
+                    <option value="BSc in Animation Film Making">BSc in Animation Film Making</option>
+                    <option value="BSc in VFX Film Making">BSc in VFX Film Making</option>
+                    <option value="Diploma in Motion Graphics &amp; Video Editing with AI">Diploma in Motion Graphics &amp; Video Editing with AI</option>
+                    <option value="Diploma in VFX with AI">Diploma in VFX with AI</option>
+                    <option value="Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI">Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI</option>
+                    <option value="Diploma in Graphic Design with AI">Diploma in Graphic Design with AI</option>
+                    <option value="Certificate in UI/UX Design with AI">Certificate in UI/UX Design with AI</option>
+                    <option value="Advanced Diploma in Graphic Design &amp; Motion Graphics with AI">Advanced Diploma in Graphic Design &amp; Motion Graphics with AI</option>
+                    <option value="BSc in Multimedia Design &amp; Web Development">BSc in Multimedia Design &amp; Web Development</option>
+                    <option value="Advanced Diploma in Web Design &amp; Development with AI">Advanced Diploma in Web Design &amp; Development with AI</option>
+                    <option value="Diploma in Digital Marketing">Diploma in Digital Marketing</option>
+                    <option value="BBA in Digital Marketing">BBA in Digital Marketing</option>
+                  </select>
+                </div>
+
+                <!-- 5. Select Qualification -->
+                <div class="form-field-wrap">
+                  <select id="heroQual" name="qualification" required aria-label="Select Qualification"
+                    class="form-input-studio is-placeholder pl-3.5">
+                    <option value="" disabled selected>Select Qualification *</option>
+                    <option value="10+2 / Higher Secondary (Appearing / Passed)">10+2 / Higher Secondary (Appearing /
+                      Passed)</option>
+                    <option value="Undergraduate / Graduate">Undergraduate / Graduate</option>
+                    <option value="Post Graduate">Post Graduate</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <!-- 6. Select Branch -->
+                <div class="form-field-wrap">
+                  <select id="heroCenter" name="center" required aria-label="Select Branch"
+                    class="form-input-studio is-placeholder pl-3.5">
+                    <option value="" disabled selected>Select Branch *</option>
+                    <option value="Dunlop HO">Dunlop HO</option>
+                    <option value="Salt Lake">Salt Lake</option>
+                    <option value="Chowringhee">Chowringhee</option>
+                    <option value="Behala">Behala</option>
+                    <option value="Tollygunge">Tollygunge</option>
+                    <option value="Ultadanga">Ultadanga</option>
+                    <option value="Barasat">Barasat</option>
+                    <option value="Howrah">Howrah</option>
+                    <option value="Durgapur">Durgapur</option>
+                    <option value="Siliguri">Siliguri</option>
+                  </select>
+                </div>
+
+                <!-- Inline Validation Error -->
+                <div id="heroFormError"
+                  class="hidden rounded-md bg-rose-50 border border-rose-200 px-3 py-1.5 text-xs text-rose-700"></div>
+
+                <!-- Submit CTA -->
+                <button id="heroSubmitBtn" type="submit"
+                  class="form-cta-btn w-full py-3.5 px-5 rounded-md text-sm tracking-tight flex items-center justify-center gap-2 mt-1 cursor-pointer">
+                  <span>Get Free Demo Class</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Inline Hero Form Success State -->
+            <div id="heroSuccessWrapper" class="hidden text-center py-6 space-y-3.5">
+              <div
+                class="w-12 h-12 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-slate-900">Your Demo Enquiry Is Ready</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Thank you, <span id="heroSubmittedName" class="text-slate-900 font-semibold">Student</span>! Send your demo enquiry to the
+                <span id="heroSubmittedCenter" class="text-amber-600 font-semibold">Moople</span> team on WhatsApp.
+              </p>
+              <div class="pt-1 flex flex-col sm:flex-row gap-2 justify-center">
+                <a id="heroWhatsAppLink" href="https://wa.me/919830868989" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2.5 rounded-md bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition-colors inline-flex items-center justify-center">
+                  WhatsApp Counselor
+                </a>
+              </div>
+              <div>
+                <button type="button" onclick="resetHeroForm()"
+                  class="text-[11px] text-slate-500 hover:text-slate-900 underline cursor-pointer">
+                  Submit another enquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Course and institute highlights" class="relative z-10 border-y border-slate-200 bg-slate-50/90 backdrop-blur-md">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3.5">
+          <div
+            class="w-11 h-11 rounded-md bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-none">5 Fields</div>
+            <div class="text-xs text-slate-500 mt-1">Areas of Study</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div
+            class="w-11 h-11 rounded-md bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-none">4 Levels</div>
+            <div class="text-xs text-slate-500 mt-1">Certificate to Degree</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div
+            class="w-11 h-11 rounded-md bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-none">Placement Support</div>
+            <div class="text-xs text-slate-500 mt-1">Career Guidance</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div
+            class="w-11 h-11 rounded-md bg-pink-50 border border-pink-200 flex items-center justify-center text-pink-600 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-none">Hi-Tech Animation</div>
+            <div class="text-xs text-slate-500 mt-1">Production Studio Unit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <nav id="course-families" class="catalog-nav pt-8 pb-6" aria-label="Course categories">
+          <a href="#animation">Animation</a>
+          <a href="#vfx">VFX</a>
+          <a href="#graphic-design">Graphic Design</a>
+          <a href="#web-design">Web Design</a>
+          <a href="#digital-marketing">Digital Marketing</a>
+      </nav>
+
+      <section id="animation" class="catalog-family" aria-labelledby="animation-title">
+        <header>
+          <h2 id="animation-title" class="font-display font-bold">Animation <span class="section-title-accent">Courses</span></h2>
+          <p class="body-copy">Master animation, game design and visual storytelling with industry tools and AI.</p>
+        </header>
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/3d-modelling-%26-ai.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Animation Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Advanced Diploma in <span>3D Animation with AI</span></h3>
+              <p class="catalog-duration">Duration: 15 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Advanced%20Diploma%20in%203D%20Animation%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Advanced Diploma in 3D Animation with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Explore 3D animation and digital storytelling." data-source="https://www.moople.in/mp/certificate-animation-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/animation-2d-academy.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Animation Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Advanced Diploma in <span>2D Animation with AI</span></h3>
+              <p class="catalog-duration">Duration: 15 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Advanced%20Diploma%20in%202D%20Animation%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Advanced Diploma in 2D Animation with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Develop 2D animation and visual storytelling skills." data-source="https://www.moople.in/mp/certificate-animation-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/animation-3d-academy.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Animation Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Diploma in <span>3D Modeling &amp; Design with AI</span></h3>
+              <p class="catalog-duration">Duration: 7 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Diploma%20in%203D%20Modeling%20%26%20Design%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Diploma in 3D Modeling &amp; Design with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Learn to build and design 3D assets." data-source="https://www.moople.in/mp/certificate-animation-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/game-module.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Animation Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Advanced Diploma in <span>Game Design &amp; Development with AI</span></h3>
+              <p class="catalog-duration">Duration: 18 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Advanced%20Diploma%20in%20Game%20Design%20%26%20Development%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Advanced Diploma in Game Design &amp; Development with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Explore game design and development workflows." data-source="https://www.moople.in/mp/certificate-animation-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/animation-academy.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Animation Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">BSc in <span>Animation Film Making</span></h3>
+              <p class="catalog-duration">Duration: 4 years</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20BSc%20in%20Animation%20Film%20Making.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for BSc in Animation Film Making on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Study animation in the context of film production." data-source="https://www.moople.in/mp/certificate-animation-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/vfx-academy.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Animation Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">BSc in <span>VFX Film Making</span></h3>
+              <p class="catalog-duration">Duration: 4 years</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20BSc%20in%20VFX%20Film%20Making.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for BSc in VFX Film Making on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Study visual effects for film production." data-source="https://www.moople.in/mp/certificate-animation-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="vfx" class="catalog-family" aria-labelledby="vfx-title">
+        <header>
+          <h2 id="vfx-title" class="font-display font-bold">VFX <span class="section-title-accent">Courses</span></h2>
+          <p class="body-copy">Create visual effects, motion graphics and edits for film and digital media.</p>
+        </header>
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/vxf-certificate-academy.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">VFX Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Diploma in <span>Motion Graphics &amp; Video Editing with AI</span></h3>
+              <p class="catalog-duration">Duration: 8 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Diploma%20in%20Motion%20Graphics%20%26%20Video%20Editing%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Diploma in Motion Graphics &amp; Video Editing with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Explore motion design and video editing workflows." data-source="https://www.moople.in/mp/certificate-vfx-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/motion-graphics-video-editing-%26-ai.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">VFX Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Diploma in <span>VFX with AI</span></h3>
+              <p class="catalog-duration">Duration: 10 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Diploma%20in%20VFX%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Diploma in VFX with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Build practical skills in visual effects." data-source="https://www.moople.in/mp/certificate-vfx-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/motions.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">VFX Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Advanced Diploma in <span>VFX, Motion Graphics &amp; Video Editing with AI</span></h3>
+              <p class="catalog-duration">Duration: 18 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Advanced%20Diploma%20in%20VFX%2C%20Motion%20Graphics%20%26%20Video%20Editing%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Bring visual effects, motion graphics and editing together." data-source="https://www.moople.in/mp/certificate-vfx-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/vfx-academy.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">VFX Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">BSc in <span>VFX Film Making</span></h3>
+              <p class="catalog-duration">Duration: 4 years</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20BSc%20in%20VFX%20Film%20Making.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for BSc in VFX Film Making on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Study visual effects for film production." data-source="https://www.moople.in/mp/certificate-vfx-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="graphic-design" class="catalog-family" aria-labelledby="graphic-design-title">
+        <header>
+          <h2 id="graphic-design-title" class="font-display font-bold">Graphic Design <span class="section-title-accent">Courses</span></h2>
+          <p class="body-copy">Build skills in visual communication, branding and digital design.</p>
+        </header>
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <img class="catalog-art" src="assets/graphics-d.jpg" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Graphic Design Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Diploma in <span>Graphic Design with AI</span></h3>
+              <p class="catalog-duration">Duration: 7 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Diploma%20in%20Graphic%20Design%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Diploma in Graphic Design with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Explore graphic design and visual communication with AI." data-source="index.html#graphic-courses">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/ui-ux-design-%26-ai.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Graphic Design Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Certificate in <span>UI/UX Design with AI</span></h3>
+              <p class="catalog-duration">Duration: 5 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Certificate%20in%20UI/UX%20Design%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Certificate in UI/UX Design with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Build skills in digital interface and experience design." data-source="index.html#graphic-courses">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="assets/graphics.jpg" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Graphic Design Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Advanced Diploma in <span>Graphic Design &amp; Motion Graphics with AI</span></h3>
+              <p class="catalog-duration">Duration: 12 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Advanced%20Diploma%20in%20Graphic%20Design%20%26%20Motion%20Graphics%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Advanced Diploma in Graphic Design &amp; Motion Graphics with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Develop visual design skills for static and motion work." data-source="index.html#graphic-courses">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="assets/multi.jpg" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Graphic Design Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">BSc in <span>Multimedia Design &amp; Web Development</span></h3>
+              <p class="catalog-duration">Duration: 4 years</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20BSc%20in%20Multimedia%20Design%20%26%20Web%20Development.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for BSc in Multimedia Design &amp; Web Development on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Explore multimedia design and web development." data-source="index.html#graphic-courses">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="web-design" class="catalog-family" aria-labelledby="web-design-title">
+        <header>
+          <h2 id="web-design-title" class="font-display font-bold">Web Design <span class="section-title-accent">Courses</span></h2>
+          <p class="body-copy">Learn to design and develop responsive, user-friendly websites.</p>
+        </header>
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/web-designing-pro.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Web Design Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Advanced Diploma in <span>Web Design &amp; Development with AI</span></h3>
+              <p class="catalog-duration">Duration: 10 months</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Advanced%20Diploma%20in%20Web%20Design%20%26%20Development%20with%20AI.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Advanced Diploma in Web Design &amp; Development with AI on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Explore web design and development with AI." data-source="https://www.moople.in/mp/certificate-web-design-course.html">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="digital-marketing" class="catalog-family" aria-labelledby="digital-marketing-title">
+        <header>
+          <h2 id="digital-marketing-title" class="font-display font-bold">Digital Marketing <span class="section-title-accent">Courses</span></h2>
+          <p class="body-copy">Learn how to reach audiences, promote brands and grow businesses online.</p>
+        </header>
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/abt-digital.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Digital Marketing Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">Diploma in <span>Digital Marketing</span></h3>
+              
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20Diploma%20in%20Digital%20Marketing.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for Diploma in Digital Marketing on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Learn how brands plan digital campaigns and reach online audiences." data-source="https://www.moople.in/digital-marketing-course">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="catalog-card">
+            <img class="catalog-art" src="img/digital-banner.webp" alt="" loading="lazy" decoding="async">
+            <span class="catalog-label">Digital Marketing Course</span>
+            <div class="catalog-card-body">
+              <h3 class="font-display font-bold">BBA in <span>Digital Marketing</span></h3>
+              <p class="catalog-duration">Duration: 4 years</p>
+              <div class="catalog-actions">
+                <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%E2%80%99m%20interested%20in%20applying%20for%20BBA%20in%20Digital%20Marketing.%20Could%20you%20share%20the%20admission%20requirements%20and%20next%20steps%3F" class="catalog-apply" aria-label="Apply for BBA in Digital Marketing on WhatsApp">Apply Now</a>
+                <button type="button" class="catalog-details" data-description="Study business and marketing in the context of digital channels." data-source="https://www.moople.in/bba-in-digital-marketing">Get Free Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+  <section id="software" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-slate-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span
+            class="inline-block px-3 py-1 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
+            Industry Toolstack
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+            <span class="section-title-accent">Software</span> taught by us
+          </h2>
+        </div>
+        <p class="body-copy text-slate-600">
+          Tools vary by course, from animation and VFX software to design, web development and marketing platforms.
+        </p>
+      </div>
+
+      <div id="softwareSplide" class="splide" aria-label="Software Taught By Us">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/autodesk-maya.jpg" alt="Autodesk Maya" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/unreal-engine.jpg" alt="Unreal Engine" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/ae.webp" alt="Adobe After Effects" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/premier-pro.jpg" alt="Adobe Premiere Pro" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/ps.webp" alt="Adobe Photoshop" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/ai2.webp" alt="Adobe Illustrator" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/figmaq.webp" alt="Figma" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/word.webp" alt="WordPress" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/re1.webp" alt="React" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/semrush.jpg" alt="Semrush" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/fb-ads.jpg" alt="Meta Ads Manager" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
+                <img src="img/canva.jpg" alt="Canva" loading="lazy" class="rounded-md object-contain shrink-0"
+                  style="width: 100px; height: 100px;" />
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="placements" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Placement Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span
+            class="inline-block px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">
+            Student's Speak
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+            Student's Speak &amp; <span class="section-title-accent">Placement Videos</span>
+          </h2>
+        </div>
+        <p class="body-copy text-slate-600 max-w-md">
+          Hear from Moople students across Animation, VFX, Graphic Design, Web Design and Digital Marketing.
+        </p>
+      </div>
+
+      <!-- Student Video Testimonials Carousel (#testimonialsSplide) -->
+      <div id="testimonialsSplide" class="splide" aria-label="Student Video Testimonials">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide">
+              <div class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all select-none">
+                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
+                  preload="none" poster="https://www.moople.in/mp/assets/videos/chumki-jana.webp">
+                  <source src="https://www.moople.in/mp/assets/videos/chumki-jana.mp4" type="video/mp4" />
+                </video>
+                <button type="button" aria-label="Play Chumki Jana’s testimonial" onclick="handleReelCardClick(this.closest('.reel-card'))"
+                  class="reel-ui absolute inset-0 z-20 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+                  <div
+                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
+                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </button>
+                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pt-10 pb-4">
+                  <h3 class="font-display font-bold text-lg text-white">Chumki Jana</h3>
+                  <p class="text-xs font-semibold text-orange-200">3D Animation</p>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all select-none">
+                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
+                  preload="none" poster="https://www.moople.in/mp/assets/videos/tanisha.webp">
+                  <source src="https://www.moople.in/mp/assets/videos/tanisha.mp4" type="video/mp4" />
+                </video>
+                <button type="button" aria-label="Play Tanisha Biswas’s testimonial" onclick="handleReelCardClick(this.closest('.reel-card'))"
+                  class="reel-ui absolute inset-0 z-20 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+                  <div
+                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
+                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </button>
+                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pt-10 pb-4">
+                  <h3 class="font-display font-bold text-lg text-white">Tanisha Biswas</h3>
+                  <p class="text-xs font-semibold text-orange-200">VFX</p>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all select-none">
+                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
+                  preload="none" poster="assets/ankana-basak-poster.jpg">
+                  <source src="assets/ankana-basak.mp4" type="video/mp4" />
+                </video>
+                <button type="button" aria-label="Play Ankana Basak’s testimonial" onclick="handleReelCardClick(this.closest('.reel-card'))"
+                  class="reel-ui absolute inset-0 z-20 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+                  <div
+                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
+                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </button>
+                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pt-10 pb-4">
+                  <h3 class="font-display font-bold text-lg text-white">Ankana Basak</h3>
+                  <p class="text-xs font-semibold text-orange-200">Graphic Design</p>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all select-none">
+                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
+                  preload="none" poster="assets/surojit-poster.jpg">
+                  <source src="assets/surojit.mp4" type="video/mp4" />
+                </video>
+                <button type="button" aria-label="Play Surojit Mukherjee’s testimonial" onclick="handleReelCardClick(this.closest('.reel-card'))"
+                  class="reel-ui absolute inset-0 z-20 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+                  <div
+                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
+                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </button>
+                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pt-10 pb-4">
+                  <h3 class="font-display font-bold text-lg text-white">Surojit Mukherjee</h3>
+                  <p class="text-xs font-semibold text-orange-200">Web Design</p>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all select-none">
+                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
+                  preload="none" poster="https://www.moople.in/assets/videos/taskin.png">
+                  <source src="https://www.moople.in/assets/videos/taskin.mp4" type="video/mp4" />
+                </video>
+                <button type="button" aria-label="Play Taskin’s testimonial" onclick="handleReelCardClick(this.closest('.reel-card'))"
+                  class="reel-ui absolute inset-0 z-20 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+                  <div
+                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
+                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </button>
+                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/90 to-transparent px-4 pt-10 pb-4">
+                  <h3 class="font-display font-bold text-lg text-white">Taskin</h3>
+                  <p class="text-xs font-semibold text-orange-200">Digital Marketing</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career-opportunity" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span
+          class="inline-block px-3 py-1 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
+          Career Paths
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
+          Career <span class="section-title-accent">Opportunity</span>
+        </h2>
+        <p class="body-copy text-slate-600 mt-3 leading-relaxed">
+          Explore roles connected to each area of study, from studio production and design to web development and marketing.
+        </p>
+      </div>
+
+      <div id="careerSplide" class="splide" aria-label="Career Opportunities">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide flex">
+              <article class="group flex w-full flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
+                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
+                  <img src="assets/career-film.webp" alt="" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="flex-1 space-y-3 p-3 pt-4">
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Animation and Game Design</h3>
+                  <ul class="flex flex-wrap gap-2">
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Animator</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">2D Animator</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Modeler</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Game Designer</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="splide__slide flex">
+              <article class="group flex w-full flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
+                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
+                  <img src="img/film-vfx.webp" alt="" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="flex-1 space-y-3 p-3 pt-4">
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">VFX, Motion and Editing</h3>
+                  <ul class="flex flex-wrap gap-2">
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Compositing Artist</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">VFX Artist</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Motion Graphics Designer</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Video Editor</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="splide__slide flex">
+              <article class="group flex w-full flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
+                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
+                  <img src="assets/career-publishing.webp" alt="" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="flex-1 space-y-3 p-3 pt-4">
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Graphic and UI/UX Design</h3>
+                  <ul class="flex flex-wrap gap-2">
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Graphic Designer</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Brand Designer</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">UI/UX Designer</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Editorial Designer</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="splide__slide flex">
+              <article class="group flex w-full flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
+                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
+                  <img src="assets/career-technology.webp" alt="" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="flex-1 space-y-3 p-3 pt-4">
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Web Design and Development</h3>
+                  <ul class="flex flex-wrap gap-2">
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Web Designer</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Front-End Developer</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">WordPress Developer</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="splide__slide flex">
+              <article class="group flex w-full flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
+                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
+                  <img src="assets/career-advertising.webp" alt="" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="flex-1 space-y-3 p-3 pt-4">
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Digital Marketing</h3>
+                  <ul class="flex flex-wrap gap-2">
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Digital Marketing Executive</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">SEO Specialist</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Social Media Executive</li>
+                  <li class="rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Performance Marketer</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recruiters" class="relative z-10 py-14 lg:py-16 border-t border-slate-200 bg-slate-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span
+            class="inline-block px-3 py-1 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
+            Industry Network
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+            Our <span class="section-title-accent">Recruitment Partners</span>
+          </h2>
+        </div>
+        <p class="body-copy text-slate-600 max-w-md md:text-right leading-relaxed">
+          Meet recruitment partners across animation, visual effects, design, technology and digital marketing.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/digital-wolf.webp" alt="Digital Wolf"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/hih7.webp" alt="HIH7" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/astamev.webp" alt="Astamev" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/patels.webp" alt="Patels" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/clickipedia.webp" alt="Clickipedia"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/esolz.webp" alt="Esolz" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/adnet.webp" alt="Adnet Infosystems"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/netscribes.webp" alt="Netscribes"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/alteus.webp" alt="Alteus" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/thynx-labs.webp" alt="Thynx Labs"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/skynet.webp" alt="Skynet" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/vf.webp" alt="VF" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/turain.webp" alt="Turain" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/lead-height.webp" alt="Lead Height"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/megalodon.webp" alt="Megalodon" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/prime-focus.webp" alt="Prime Focus" loading="lazy"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/technicolor.webp" alt="Technicolor" loading="lazy"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/digi-toonz.webp" alt="DigiToonz" loading="lazy"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/after-z.webp" alt="After Z" loading="lazy"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+        <div
+          class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
+          <img src="img/brands/digital-storm.webp" alt="Digital Storm" loading="lazy"
+            class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-moople"
+    class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-gradient-to-br from-indigo-50 via-purple-50/70 to-amber-50/80">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span
+            class="inline-block px-3 py-1 rounded-md bg-white/90 border border-indigo-200 text-indigo-700 text-xs font-bold uppercase tracking-wider shadow-2xs">
+            The Institute
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
+            About <span class="section-title-accent">Moople</span>
+          </h2>
+          <p class="body-copy text-slate-600 leading-relaxed">
+            Moople Institute of Animation &amp; Design has trained students since 2000. Its programs cover animation,
+            VFX, graphic design, web design and digital marketing.
+          </p>
+          <p class="body-copy text-slate-600 leading-relaxed">
+            Compare qualifications and course lengths, then speak to admissions about entry requirements, studio
+            training, placement guidance and availability at your preferred campus.
+          </p>
+          <a href="#course-families" class="cta-primary inline-flex rounded-md px-6 py-3.5 text-sm">
+            Compare Courses
+          </a>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="h-72 sm:h-80 rounded-md overflow-hidden border border-slate-200 bg-white shadow-sm">
+            <img src="img/about-us.webp" alt="" loading="lazy" class="w-full h-full object-cover object-center" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div
+              class="rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-4 transition-all">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-600">15,000+</div>
+              <div class="text-xs text-slate-600 mt-1 font-medium">Students Trained</div>
+            </div>
+            <div
+              class="rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-4 transition-all">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-amber-600">17+</div>
+              <div class="text-xs text-slate-600 mt-1 font-medium">Training Centres</div>
+            </div>
+            <div
+              class="rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-4 transition-all">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-600">2000</div>
+              <div class="text-xs text-slate-600 mt-1 font-medium">Founded</div>
+            </div>
+            <div
+              class="rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-4 transition-all">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-pink-600">5</div>
+              <div class="text-xs text-slate-600 mt-1 font-medium">Course Categories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="catalog-support" aria-labelledby="catalog-placement">
+      <h2 id="catalog-placement" class="font-display font-bold">Moople’s <span class="section-title-accent">Placement Stories</span></h2>
+      <p class="body-copy">Meet Moople graduates working in design and communication.</p>
+      <ul class="catalog-placement-grid">
+        <li class="relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+          <img src="assets/tamasa-mistry.webp" alt="" loading="lazy" decoding="async"
+            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Tamasa Mistry</h3>
+            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Jr. Trainee Graphic Designer</p>
+            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Management and Computer Consultants</p>
+          </div>
+        </li>
+        <li class="relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+          <img src="assets/indira-mondal.webp" alt="" loading="lazy" decoding="async"
+            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Indira Mondal</h3>
+            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Jr. Graphic Designer</p>
+            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Empatia Design Studio Pvt. Ltd.</p>
+          </div>
+        </li>
+        <li class="relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+          <img src="assets/loknath-manna.webp" alt="" loading="lazy" decoding="async"
+            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Loknath Manna</h3>
+            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Junior Executive</p>
+            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Adnet Infosystems (India) Pvt. Ltd.</p>
+          </div>
+        </li>
+        <li class="relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
+          <img src="assets/oyishi-das.webp" alt="" loading="lazy" decoding="async"
+            class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
+          <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
+            <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Oyishi Das</h3>
+            <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Design and Communication Executive</p>
+            <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Slate of Swan</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    </div>
+
+  <section id="faculties" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span
+            class="inline-block px-3 py-1 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-3">
+            Learn From Mentors
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+            Industry Experience <span class="section-title-accent">Faculties</span>
+          </h2>
+        </div>
+        <p class="body-copy text-slate-600 max-w-md">
+          Meet Moople’s faculty across animation, visual effects, graphic design, web design and digital marketing.
+        </p>
+      </div>
+
+      <div id="facultiesSplide" class="splide" aria-label="Industry Experience Faculties">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/anup-bera.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Anup Bera</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">3D Animation</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 7 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/koushik.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Koushik Pal</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">Motion Graphics &amp; VFX</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 15 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/mousumi-ghosh.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Mousumi Ghosh</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">Graphic Design</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 6 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/bejetesh-sir.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Bejetesh Kundu</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">Web &amp; Design</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 3.5 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/prasun-roy.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Prasun Roy</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">Digital Marketing</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 13 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/Puspak%20Laha.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Puspak Laha</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">3D Modeling</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 4 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/dwip.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Dwip Dutta</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">Motion Graphics &amp; VFX</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 17 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/gopal.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Gopal Barman</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">Web &amp; Design</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 19 Years</span>
+                </div>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div
+                class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
+                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/tanmoy-paul.webp"
+                    alt="" loading="lazy" class="w-full h-full object-cover object-top" /></div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Tanmoy Paul</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">Digital Marketing</p>
+                  </div>
+                  <span
+                    class="inline-block w-fit px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">Experience
+                    - 6 Years</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="payment-options" class="relative z-10 py-16 border-t border-slate-200 bg-slate-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-md bg-white border border-slate-200 p-6 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <span
+            class="inline-block px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
+            Fees &amp; Installments
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+            Payment <span class="section-title-accent">options</span>
+          </h2>
+          <p class="body-copy text-slate-600 mt-2">
+            Ask admissions which payment plans, installment options and financing arrangements are available for your course and campus.
+          </p>
+        </div>
+
+        <div id="paymentOptionsGrid"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-dashed border-slate-200">
+          <div
+            class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
+            <div
+              class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
+              <img src="img/pay1.png" alt="Full upfront Payment Plan" class="max-h-full w-auto object-contain" />
+            </div>
+            <div class="font-display text-sm sm:text-base font-bold text-slate-900">
+              Full upfront Payment Plan
+            </div>
+          </div>
+
+          <div
+            class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
+            <div
+              class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
+              <img src="img/pay2.png" alt="Pay as you learn Plan" class="max-h-full w-auto object-contain" />
+            </div>
+            <div class="font-display text-sm sm:text-base font-bold text-slate-900">
+              Pay as you learn Plan
+            </div>
+          </div>
+
+          <div
+            class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
+            <div
+              class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
+              <img src="img/pay3.png" alt="First 3 months Installment Plan" class="max-h-full w-auto object-contain" />
+            </div>
+            <div class="font-display text-sm sm:text-base font-bold text-slate-900">
+              First 3 months Installment Plan
+            </div>
+          </div>
+
+          <div
+            class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
+            <div
+              class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
+              <img src="img/pay4.png" alt="Easy Financing with Neev & NuCash"
+                class="max-h-full w-auto object-contain" />
+            </div>
+            <div class="font-display text-sm sm:text-base font-bold text-slate-900">
+              Easy Financing with Neev &amp; NuCash
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-md px-5 py-3.5 text-center text-white font-semibold text-xs sm:text-sm shadow-sm"
+          style="background: linear-gradient(135deg, #FF5E3A 0%, #F59E0B 100%);">
+          Confirm payment methods and installment terms with admissions before paying.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="placement-newsletter" class="relative z-10 py-14 border-t border-slate-200 bg-slate-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="rounded-md bg-white border border-indigo-200 shadow-sm p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 max-w-3xl">
+          <div
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-md overflow-hidden shrink-0 shadow-sm p-4 flex items-center justify-center"
+            style="background: linear-gradient(135deg, #FF5E3A 0%, #F59E0B 100%);">
+            <img src="img/download.png"
+              onerror="this.onerror=null;this.src='https://placehold.co/320x420/EEF2FF/4F46E5?text=Placement+Newsletter';"
+              alt="Moople Placement Newsletter" class="w-full h-full object-contain" />
+          </div>
+          <div class="space-y-2.5">
+            <span
+              class="inline-block px-3 py-1 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+              Annual Placement Edition
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+              Download Moople <span class="section-title-accent">Placement Newsletter</span>
+            </h2>
+            <p class="body-copy text-slate-600 leading-relaxed">
+                Read Moople’s placement updates and student success stories in the annual newsletter.
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0 w-full md:w-auto">
+          <a href="https://www.moople.in/mp/assets/pdf/Moople-Placement-Newsletter.pdf" target="_blank" rel="noopener noreferrer"
+            class="cta-primary w-full md:w-auto px-7 py-3.5 rounded-md text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="catalog-support" aria-labelledby="catalog-faq">
+      <h2 id="catalog-faq" class="font-display font-bold">Frequently Asked <span class="section-title-accent">Questions</span></h2>
+      <div class="catalog-faq">
+        <details>
+          <summary>How do I get the fees and syllabus for a course?</summary>
+          <p>Open Get Free Details on the course card. Then choose Ask on WhatsApp to send a prefilled request for the course fees and syllabus.</p>
+        </details>
+        <details>
+          <summary>What qualifications do I need to enrol?</summary>
+          <p>Entry requirements depend on the program. Contact admissions with the course you’re interested in and your current qualification.</p>
+        </details>
+        <details>
+          <summary>How do I find a campus that offers my course?</summary>
+          <p>Tell admissions which course and campus you’re interested in. They can confirm current availability and upcoming batches.</p>
+        </details>
+        <details>
+          <summary>How do I start an application?</summary>
+          <p>Choose Apply Now on the course card to open a WhatsApp enquiry. The admissions team can explain the next steps and documents needed.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="admissions" class="catalog-admissions" aria-labelledby="catalog-admissions-title">
+      <div>
+        <h2 id="catalog-admissions-title" class="font-display font-bold">Talk to <span class="section-title-accent">Moople Admissions</span></h2>
+        <p class="body-copy">Ask about course fees, entry requirements, campuses or upcoming batches.</p>
+      </div>
+      <div class="catalog-hero-actions">
+        <a href="https://wa.me/919830868989?text=Hi%20Moople%2C%20I%27d%20like%20help%20choosing%20a%20course." class="cta-primary catalog-header-cta">Chat on WhatsApp</a>
+        <a href="tel:+919830868989" class="catalog-contact-link">Call Admissions</a>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-200 bg-white py-4 sm:py-7 text-[11px] sm:text-xs text-slate-500">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5">
+        <span class="font-display font-bold text-sm sm:text-base text-slate-900">MOOPLE</span>
+        <span>• Institute of Animation &amp; Design (Hi-Tech Animation)</span>
+      </div>
+      <div class="text-center sm:text-right leading-relaxed">
+        Dunlop • Salt Lake • Chowringhee • Behala • Tollygunge • Ultadanga • Barasat • Howrah • Durgapur • Siliguri
+      </div>
+    </div>
+  </footer>
+
+  <div
+    class="fixed bottom-3 inset-x-3 z-40 md:hidden bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-xl px-2.5 py-2 flex items-center gap-2 shadow-[0_12px_32px_rgba(15,23,42,0.16)]">
+    <a href="tel:+919830868989"
+      class="flex-1 py-2.5 px-3 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 font-semibold text-xs flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"
+        viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      </svg>
+      <span>Call Now</span>
+    </a>
+    <a href="#leadFormCard"
+      class="cta-primary flex-[1.5] py-2.5 px-4 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+      <span>Get Free Demo Class</span>
+      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
+        aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg>
+    </a>
+  </div>
+
+  <dialog id="catalog-dialog" aria-labelledby="catalog-dialog-title">
+    <form method="dialog"><button type="submit" class="catalog-close" aria-label="Close course details">×</button></form>
+    <h2 id="catalog-dialog-title" class="font-display font-bold"></h2>
+    <p id="catalog-dialog-duration"></p>
+    <p id="catalog-dialog-description"></p>
+    <div class="catalog-dialog-actions">
+      <a class="catalog-details" id="catalog-dialog-enquire">Ask on WhatsApp <span aria-hidden="true">→</span></a>
+      <a class="catalog-source" id="catalog-dialog-source">View program page</a>
+    </div>
+  </dialog>
+</body>
+</html>

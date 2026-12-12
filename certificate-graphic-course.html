@@ -40,7 +40,7 @@
 
       <!-- Right Side High-Contrast CTA Button -->
       <button type="button"
-        onclick="openDemoModal({ title: 'Get Fee Structure & Syllabus', badge: 'INSTANT CALLBACK' })"
+        data-demo-modal data-demo-title="Get Fee Structure & Syllabus" data-demo-badge="INSTANT CALLBACK"
         class="cta-primary px-4 sm:px-5 py-2.5 rounded-md text-xs sm:text-sm tracking-tight flex items-center gap-2 cursor-pointer">
         <span>Get Fee Structure</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
@@ -58,7 +58,7 @@
     class="relative z-10 min-h-[70vh] py-8 sm:py-12 lg:py-16 flex items-center overflow-hidden border-b border-slate-200 bg-white">
     <!-- Overflow-Clipped Ken Burns Background Layer -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      <img src="assets/hero-bg.webp" alt="Graphic Design Studio Workstation"
+      <img fetchpriority="high" src="assets/hero-bg.webp" alt="Graphic Design Studio Workstation"
         class="hero-bg-zoom w-full h-full object-cover object-center opacity-75" />
       <!-- High-Contrast White Directional Gradient Overlay -->
       <div class="absolute inset-0"
@@ -86,7 +86,7 @@
           <!-- Aligned Hero CTAs -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
             <button type="button"
-              onclick="openDemoModal({ title: 'Get Fees Details & Brochure', badge: 'FEE STRUCTURE & BROCHURE' })"
+              data-demo-modal data-demo-title="Get Fees Details & Brochure" data-demo-badge="FEE STRUCTURE & BROCHURE"
               class="cta-primary px-7 py-4 rounded-md text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer">
               <span>Get Fees Details</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
@@ -139,33 +139,27 @@
                     class="form-input-studio px-3.5" />
                 </div>
 
-                <!-- 4. Select Course -->
-                <div class="form-field-wrap">
-                  <select id="heroCourse" name="course" required aria-label="Select Course"
-                    class="form-input-studio is-placeholder pl-3.5">
-                    <option value="" disabled selected>Select Course *</option>
-                    <option value="Certificate in Graphic Design (6 Months)">Certificate in Graphic Design (6
-                      Months)</option>
-                    <option value="Graphic & Web Design (12 Months)">Graphic &amp; Web Design (GWD — 12 Months)</option>
-                    <option value="B.Sc. in Graphic & Digital Media (3 Years)">B.Sc. in Graphic &amp; Digital Media (3
-                      Years)</option>
-                    <option value="Advanced Digital & AI Graphic Design (4 Months)">Advanced Digital &amp; AI Graphic
-                      Design (4 Months)</option>
-                    <option value="3D Animation & VFX Specialization">3D Animation &amp; VFX Specialization</option>
-                    <option value="UI/UX & Digital Media Design">UI/UX &amp; Digital Media Design</option>
-                  </select>
-                </div>
-
-                <!-- 5. Select Qualification -->
+                <!-- 4. Select Qualification -->
                 <div class="form-field-wrap">
                   <select id="heroQual" name="qualification" required aria-label="Select Qualification"
                     class="form-input-studio is-placeholder pl-3.5">
-                    <option value="" disabled selected>Select Qualification *</option>
-                    <option value="10+2 / Higher Secondary (Appearing / Passed)">10+2 / Higher Secondary (Appearing /
-                      Passed)</option>
-                    <option value="Undergraduate / Graduate">Undergraduate / Graduate</option>
-                    <option value="Post Graduate">Post Graduate</option>
-                    <option value="Other">Other</option>
+                    <option value="" disabled selected>Qualification</option>
+                    <option value="Completed Class 10">Completed Class 10</option>
+                    <option value="Completed Higher Secondary (Class 12)">Completed Higher Secondary (Class 12)</option>
+                    <option value="Pursuing Graduation / Graduate">Pursuing Graduation / Graduate</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                <!-- 5. Select Course -->
+                <div class="form-field-wrap">
+                  <select id="heroCourse" name="course" required aria-label="Select Course"
+                    class="form-input-studio is-placeholder pl-3.5">
+                    <option value="" disabled selected>Select Course</option>
+                    <option value="Advanced Diploma in Graphic Design &amp; Motion Graphics with AI">Advanced Diploma in Graphic Design &amp; Motion Graphics with AI</option>
+                    <option value="Diploma in Graphic Design with AI">Diploma in Graphic Design with AI</option>
+                    <option value="Certificate in UI/UX Design with AI">Certificate in UI/UX Design with AI</option>
+                    <option value="BSC in Multimedia, Design and Web Development" data-requires-hs>BSC in Multimedia, Design and Web Development</option>
                   </select>
                 </div>
 
@@ -219,7 +213,7 @@
                 call you shortly to confirm your free demo class.
               </p>
               <div class="pt-1 flex flex-col sm:flex-row gap-2 justify-center">
-                <button type="button" onclick="triggerBrochureDownload()"
+                <button type="button" data-download-brochure
                   class="px-4 py-2.5 rounded-md bg-indigoGlow hover:bg-indigo-600 text-white text-xs font-bold transition-colors cursor-pointer">
                   Download Brochure
                 </button>
@@ -229,7 +223,7 @@
                 </a>
               </div>
               <div>
-                <button type="button" onclick="resetHeroForm()"
+                <button type="button" data-reset-hero-form
                   class="text-[11px] text-slate-500 hover:text-slate-900 underline cursor-pointer">
                   Submit another enquiry
                 </button>
@@ -334,7 +328,7 @@
           class="course-card course-card--orange bg-orange-50 border border-orange-200 rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-orange-100/80 hover:border-orange-500 hover:shadow-md transition-all group">
           <picture class="block course-art h-60 sm:h-64 overflow-hidden bg-orange-100/50">
             <source media="(width < 40rem), (width >= 64rem)" srcset="assets/course-graphic-tablet.webp" />
-            <img src="assets/graphics-d.jpg"
+            <img loading="lazy" decoding="async" src="assets/graphics-d.jpg"
               alt="Diploma in Graphic Design with AI"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </picture>
@@ -356,7 +350,7 @@
               <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Diploma in <span class="course-keyword">Graphic</span> Design <span class="course-title-phrase">with AI</span></h3>
             </div>
             <button type="button"
-              onclick="openDemoModal({ course: 'Diploma in Graphic Design with AI (7 Months)', title: 'Get Fees Details & Brochure', badge: 'FEE STRUCTURE & BROCHURE' })"
+              data-demo-modal data-demo-course="Diploma in Graphic Design with AI" data-demo-title="Get Fees Details & Brochure" data-demo-badge="FEE STRUCTURE & BROCHURE"
               class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-orange-500 text-slate-800 hover:text-white text-xs font-semibold border border-orange-200 hover:border-orange-500 transition-all flex items-center justify-center gap-2 cursor-pointer">
               <span>Get Fees Details</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
@@ -372,7 +366,7 @@
           class="course-card course-card--amber bg-amber-50 border border-amber-200 rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-amber-100/80 hover:border-amberAccent hover:shadow-md transition-all group">
           <picture class="block course-art h-60 sm:h-64 overflow-hidden bg-amber-100/50">
             <source media="(width < 40rem), (width >= 64rem)" srcset="assets/course-uiux-phone.webp" />
-            <img src="assets/ui-ux.jpg"
+            <img loading="lazy" decoding="async" src="assets/ui-ux.jpg"
               alt="Certificate in UI/UX Design with AI"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </picture>
@@ -394,7 +388,7 @@
               <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Certificate in <span class="course-keyword">UI/UX</span> Design <span class="course-title-phrase">with AI</span></h3>
             </div>
             <button type="button"
-              onclick="openDemoModal({ course: 'Certificate in UI/UX Design with AI (5 Months)', title: 'Get Fees Details & Brochure', badge: 'FEE STRUCTURE & BROCHURE' })"
+              data-demo-modal data-demo-course="Certificate in UI/UX Design with AI" data-demo-title="Get Fees Details & Brochure" data-demo-badge="FEE STRUCTURE & BROCHURE"
               class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-amberAccent text-slate-800 hover:text-white text-xs font-semibold border border-amber-200 hover:border-amberAccent transition-all flex items-center justify-center gap-2 cursor-pointer">
               <span>Get Fees Details</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
@@ -410,7 +404,7 @@
           class="course-card bg-[#FFF5F2] border border-[#FFD6CC] rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-[#FFEAE4] hover:border-coralCta hover:shadow-md transition-all group">
           <picture class="block course-art h-60 sm:h-64 overflow-hidden bg-orange-100/50">
             <source media="(width < 40rem), (width >= 64rem)" srcset="assets/course-motion-laptop.webp" />
-            <img src="assets/graphics.jpg"
+            <img loading="lazy" decoding="async" src="assets/graphics.jpg"
               alt="Advanced Diploma in Graphic Design &amp; Motion Graphics with AI"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </picture>
@@ -432,7 +426,7 @@
               <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Advanced Diploma in Graphic Design &amp; <span class="course-keyword course-title-phrase">Motion Graphics</span> <span class="course-title-phrase">with AI</span></h3>
             </div>
             <button type="button"
-              onclick="openDemoModal({ course: 'Advanced Diploma in Graphic Design & Motion Graphics with AI (12 Months)', title: 'Get Fees Details & Brochure', badge: 'FEE STRUCTURE & BROCHURE' })"
+              data-demo-modal data-demo-course="Advanced Diploma in Graphic Design &amp; Motion Graphics with AI" data-demo-title="Get Fees Details & Brochure" data-demo-badge="FEE STRUCTURE & BROCHURE"
               class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-coralCta text-slate-800 hover:text-white text-xs font-semibold border border-[#FFD6CC] hover:border-coralCta transition-all flex items-center justify-center gap-2 cursor-pointer">
               <span>Get Fees Details</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
@@ -448,7 +442,7 @@
           class="course-card course-card--burnt-orange bg-[#FFF0E6] border border-orange-300/80 rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-orange-100 hover:border-orange-600 hover:shadow-md transition-all group">
           <picture class="block course-art h-60 sm:h-64 overflow-hidden bg-orange-100/60">
             <source media="(width < 40rem), (width >= 64rem)" srcset="assets/course-multimedia-laptop.webp" />
-            <img src="assets/multi.jpg"
+            <img loading="lazy" decoding="async" src="assets/multi.jpg"
               alt="BSc in Multimedia Design &amp; Web Development"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </picture>
@@ -471,7 +465,7 @@
               <p class="course-award text-xs font-semibold text-orange-700 mt-1.5">Awarded by Calcutta University</p>
             </div>
             <button type="button"
-              onclick="openDemoModal({ course: 'BSc in Multimedia Design & Web Development (4 Years)', title: 'Get Fees Details & Brochure', badge: 'FEE STRUCTURE & BROCHURE' })"
+              data-demo-modal data-demo-course="BSC in Multimedia, Design and Web Development" data-demo-title="Get Fees Details & Brochure" data-demo-badge="FEE STRUCTURE & BROCHURE"
               class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-orange-600 text-slate-800 hover:text-white text-xs font-semibold border border-orange-300/80 hover:border-orange-600 transition-all flex items-center justify-center gap-2 cursor-pointer">
               <span>Get Fees Details</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
@@ -511,56 +505,56 @@
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/ps.webp" alt="Adobe Photoshop" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/ps.webp" alt="Adobe Photoshop" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/ai2.webp" alt="Adobe Illustrator" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/ai2.webp" alt="Adobe Illustrator" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/id.webp" alt="Adobe InDesign" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/id.webp" alt="Adobe InDesign" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/coreldraw.jpg" alt="CorelDRAW" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/coreldraw.jpg" alt="CorelDRAW" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/figma.jpg" alt="Figma" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/figma.jpg" alt="Figma" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/ae.webp" alt="After Effects" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/ae.webp" alt="After Effects" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/pr.webp" alt="Premiere Pro" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/pr.webp" alt="Premiere Pro" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
             <li class="splide__slide">
               <div
                 class="h-36 w-full rounded-md bg-white border border-slate-200 hover:border-coralCta hover:bg-orange-50/40 shadow-sm p-4 flex items-center justify-center transition-all">
-                <img src="img/au.webp" alt="Adobe Audition" class="rounded-md object-contain shrink-0"
+                <img loading="lazy" decoding="async" src="img/au.webp" alt="Adobe Audition" class="rounded-md object-contain shrink-0"
                   style="width: 100px; height: 100px;" />
               </div>
             </li>
@@ -597,8 +591,7 @@
         <div class="splide__track">
           <ul class="splide__list">
             <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Surojit Mukherjee’s testimonial" onclick="handleReelCardClick(this)"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleReelCardClick(this);}"
+              <div role="button" tabindex="0" aria-label="Play Surojit Mukherjee’s testimonial" data-reel-play
                 class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
                 <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
                   preload="none" poster="assets/surojit-poster.jpg">
@@ -616,8 +609,7 @@
             </li>
 
             <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Mahi Banka’s testimonial" onclick="handleReelCardClick(this)"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleReelCardClick(this);}"
+              <div role="button" tabindex="0" aria-label="Play Mahi Banka’s testimonial" data-reel-play
                 class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
                 <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
                   preload="none" poster="assets/mahi-banka-poster.jpg">
@@ -635,8 +627,7 @@
             </li>
 
             <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Ankana Basak’s testimonial" onclick="handleReelCardClick(this)"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleReelCardClick(this);}"
+              <div role="button" tabindex="0" aria-label="Play Ankana Basak’s testimonial" data-reel-play
                 class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
                 <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
                   preload="none" poster="assets/ankana-basak-poster.jpg">
@@ -654,8 +645,7 @@
             </li>
 
             <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Rishita Pal’s testimonial" onclick="handleReelCardClick(this)"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleReelCardClick(this);}"
+              <div role="button" tabindex="0" aria-label="Play Rishita Pal’s testimonial" data-reel-play
                 class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
                 <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
                   preload="none" poster="assets/rishita-pal-poster.jpg">
@@ -702,8 +692,8 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-[#FFF5F2] border border-[#FFD6CC] hover:border-coralCta hover:bg-[#FFEAE4] shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img src="assets/career1.jpg"
-              alt="Film and Television"
+          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-film.webp"
+              alt="Film crew shooting a scene with a clapperboard and boom microphone"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
@@ -738,7 +728,7 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-orange-50 border border-orange-200 hover:border-orange-500 hover:bg-orange-100/80 shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img src="assets/career2.jpg" alt="Healthcare"
+          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-healthcare.webp" alt="Medical professional holding a tablet during a patient consultation"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
@@ -772,9 +762,9 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-amber-50 border border-amber-200 hover:border-amberAccent hover:bg-amber-100/80 shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-amber-100/50 overflow-hidden"><img src="assets/career1.jpg"
-              alt="Advertising and Marketing"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+          <div class="h-40 rounded-lg bg-amber-100/50 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-advertising.webp"
+              alt="Creative team reviewing a marketing presentation on a laptop"
+              class="w-full h-full object-cover object-[50%_60%] group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
             <h3 class="font-display font-bold text-lg text-slate-900 pb-2 border-b border-amber-200">Advertising and
@@ -812,8 +802,8 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-[#FFF0E6] border border-orange-300/80 hover:border-orange-600 hover:bg-orange-100 shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-orange-100/60 overflow-hidden"><img src="assets/career2.jpg" alt="Publishing"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+          <div class="h-40 rounded-lg bg-orange-100/60 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-publishing.webp" alt="Printing press surrounded by printed posters and stacked books"
+              class="w-full h-full object-cover object-[50%_53%] group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
             <h3 class="font-display font-bold text-lg text-slate-900 pb-2 border-b border-orange-300/70">Publishing</h3>
@@ -850,7 +840,7 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-[#FFF5F2] border border-[#FFD6CC] hover:border-coralCta hover:bg-[#FFEAE4] shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img src="assets/career1.jpg" alt="Education"
+          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-education.webp" alt="Teacher using visual learning materials with students in a classroom"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
@@ -884,8 +874,8 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-orange-50 border border-orange-200 hover:border-orange-500 hover:bg-orange-100/80 shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img src="assets/career2.jpg" alt="Fashion"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-fashion.webp" alt="Fashion designer working with fabric in a garment studio"
+              class="w-full h-full object-cover object-[50%_52%] group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
             <h3 class="font-display font-bold text-lg text-slate-900 pb-2 border-b border-orange-200">Fashion</h3>
@@ -918,9 +908,9 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-amber-50 border border-amber-200 hover:border-amberAccent hover:bg-amber-100/80 shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-amber-100/50 overflow-hidden"><img src="assets/career1.jpg"
-              alt="Food and Beverage"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+          <div class="h-40 rounded-lg bg-amber-100/50 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-food.webp"
+              alt="Printed restaurant menu beside a plated dish"
+              class="w-full h-full object-cover object-[50%_37%] group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
             <h3 class="font-display font-bold text-lg text-slate-900 pb-2 border-b border-amber-200">Food and Beverage
@@ -954,8 +944,8 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-[#FFF0E6] border border-orange-300/80 hover:border-orange-600 hover:bg-orange-100 shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-orange-100/60 overflow-hidden"><img src="assets/career2.jpg"
-              alt="Retail and E-commerce"
+          <div class="h-40 rounded-lg bg-orange-100/60 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-retail.webp"
+              alt="Small-business team packing products next to a laptop"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
@@ -986,8 +976,8 @@
             <li class="splide__slide flex">
         <div
           class="w-full group rounded-xl bg-[#FFF5F2] border border-[#FFD6CC] hover:border-coralCta hover:bg-[#FFEAE4] shadow-sm transition-all p-2.5 flex flex-col">
-          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img src="assets/career1.jpg"
-              alt="Technology and Software"
+          <div class="h-40 rounded-lg bg-orange-100/50 overflow-hidden"><img loading="lazy" decoding="async" src="assets/career-technology.webp"
+              alt="Laptop displaying software code and an analytics interface"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="p-3 pt-4 space-y-3 flex-1">
@@ -1044,69 +1034,69 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/digital-wolf.webp" alt="Digital Wolf"
+          <img loading="lazy" decoding="async" src="img/brands/digital-wolf.webp" alt="Digital Wolf"
             class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/hih7.webp" alt="HIH7" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/hih7.webp" alt="HIH7" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/astamev.webp" alt="Astamev" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/astamev.webp" alt="Astamev" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/patels.webp" alt="Patels" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/patels.webp" alt="Patels" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/clickipedia.webp" alt="Clickipedia"
+          <img loading="lazy" decoding="async" src="img/brands/clickipedia.webp" alt="Clickipedia"
             class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/esolz.webp" alt="Esolz" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/esolz.webp" alt="Esolz" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/adnet.webp" alt="Adnet Infosystems"
+          <img loading="lazy" decoding="async" src="img/brands/adnet.webp" alt="Adnet Infosystems"
             class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/netscribes.webp" alt="Netscribes"
+          <img loading="lazy" decoding="async" src="img/brands/netscribes.webp" alt="Netscribes"
             class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/alteus.webp" alt="Alteus" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/alteus.webp" alt="Alteus" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/thynx-labs.webp" alt="Thynx Labs"
+          <img loading="lazy" decoding="async" src="img/brands/thynx-labs.webp" alt="Thynx Labs"
             class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/skynet.webp" alt="Skynet" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/skynet.webp" alt="Skynet" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/vf.webp" alt="VF" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/vf.webp" alt="VF" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/turain.webp" alt="Turain" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/turain.webp" alt="Turain" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/lead-height.webp" alt="Lead Height"
+          <img loading="lazy" decoding="async" src="img/brands/lead-height.webp" alt="Lead Height"
             class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
         <div
           class="h-28 w-full overflow-hidden rounded-md bg-white border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm p-3 flex items-center justify-center transition-all">
-          <img src="img/brands/megalodon.webp" alt="Megalodon" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
+          <img loading="lazy" decoding="async" src="img/brands/megalodon.webp" alt="Megalodon" class="h-16 sm:h-20 max-w-full w-auto object-contain" />
         </div>
       </div>
     </div>
@@ -1162,7 +1152,7 @@
           </p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
             <button type="button"
-              onclick="openDemoModal({ title: 'Get Fee Structure & Syllabus', badge: 'FEE STRUCTURE' })"
+              data-demo-modal data-demo-title="Get Fee Structure & Syllabus" data-demo-badge="FEE STRUCTURE"
               class="cta-primary px-6 py-3.5 rounded-md text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
               <span>Get Fee Structure</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
@@ -1171,7 +1161,7 @@
               </svg>
             </button>
             <button type="button"
-              onclick="openDemoModal({ title: 'Download Official Prospectus', badge: '2026–27 PROSPECTUS' })"
+              data-demo-modal data-demo-title="Download Official Prospectus" data-demo-badge="2026–27 PROSPECTUS"
               class="px-6 py-3.5 rounded-md bg-white hover:bg-indigoGlow border border-slate-200 hover:border-indigoGlow text-slate-800 hover:text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
               Download Prospectus
             </button>
@@ -1180,8 +1170,8 @@
 
         <div class="lg:col-span-5 space-y-5">
           <div class="h-72 sm:h-80 rounded-md overflow-hidden border border-slate-200 bg-white shadow-sm">
-            <img src="img/image.webp"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x520/F1F5F9/4F46E5?text=Moople+Design+Studio';"
+            <img loading="lazy" decoding="async" src="img/image.webp"
+              data-fallback-src="https://placehold.co/900x520/F1F5F9/4F46E5?text=Moople+Design+Studio"
               alt="Moople Graphic Design Studio" class="w-full h-full object-cover object-center" />
           </div>
           <div class="grid grid-cols-2 gap-4">
@@ -1229,7 +1219,7 @@
         <div class="splide__track">
           <ul class="splide__list">
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img src="assets/tamasa-mistry.webp" alt="" loading="lazy" decoding="async"
+              <img loading="lazy" decoding="async" src="assets/tamasa-mistry.webp" alt="" loading="lazy" decoding="async"
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
                 <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Tamasa Mistry</h3>
@@ -1238,7 +1228,7 @@
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img src="assets/indira-mondal.webp" alt="" loading="lazy" decoding="async"
+              <img loading="lazy" decoding="async" src="assets/indira-mondal.webp" alt="" loading="lazy" decoding="async"
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
                 <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Indira Mondal</h3>
@@ -1247,7 +1237,7 @@
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img src="assets/loknath-manna.webp" alt="" loading="lazy" decoding="async"
+              <img loading="lazy" decoding="async" src="assets/loknath-manna.webp" alt="" loading="lazy" decoding="async"
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
                 <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Loknath Manna</h3>
@@ -1256,7 +1246,7 @@
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img src="assets/oyishi-das.webp" alt="" loading="lazy" decoding="async"
+              <img loading="lazy" decoding="async" src="assets/oyishi-das.webp" alt="" loading="lazy" decoding="async"
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
                 <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Oyishi Das</h3>
@@ -1296,7 +1286,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/mousumi-ghosh.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/mousumi-ghosh.webp"
                     alt="Mousumi Ghosh" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1312,7 +1302,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/suprabhat-gayen.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/suprabhat-gayen.webp"
                     alt="Suprabhat Gayen" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1328,7 +1318,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/biswadeep-paul.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/biswadeep-paul.webp"
                     alt="Biswadeep Paul" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1344,7 +1334,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/bejetesh-sir.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/bejetesh-sir.webp"
                     alt="Bejetesh Kundu" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1360,7 +1350,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/sovan-sir.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/sovan-sir.webp"
                     alt="Sovan Halder" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1376,7 +1366,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/joravar-sir.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/joravar-sir.webp"
                     alt="Jorabar Singh" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1392,7 +1382,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/soumyajit-dutta.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/soumyajit-dutta.webp"
                     alt="Soumyajit Dutta" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1408,7 +1398,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/parijat-sarkar.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/parijat-sarkar.webp"
                     alt="Parijat Sarkar" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1424,7 +1414,7 @@
             <li class="splide__slide">
               <div
                 class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow shadow-sm overflow-hidden h-full flex flex-col transition-all">
-                <div class="h-56 bg-slate-100 overflow-hidden"><img src="img/faculties/deepayan-malakar.webp"
+                <div class="h-56 bg-slate-100 overflow-hidden"><img loading="lazy" decoding="async" src="img/faculties/deepayan-malakar.webp"
                     alt="Deepayan Malakar" class="w-full h-full object-cover object-top" /></div>
                 <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -1469,7 +1459,7 @@
             class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
             <div
               class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
-              <img src="img/pay1.png" alt="Full upfront Payment Plan" class="max-h-full w-auto object-contain" />
+              <img loading="lazy" decoding="async" src="img/pay1.png" alt="Full upfront Payment Plan" class="max-h-full w-auto object-contain" />
             </div>
             <div class="font-display text-sm sm:text-base font-bold text-slate-900">
               Full upfront Payment Plan <span class="text-amber-600">(10% Discount)</span>
@@ -1480,7 +1470,7 @@
             class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
             <div
               class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
-              <img src="img/pay2.png" alt="Pay as you learn Plan" class="max-h-full w-auto object-contain" />
+              <img loading="lazy" decoding="async" src="img/pay2.png" alt="Pay as you learn Plan" class="max-h-full w-auto object-contain" />
             </div>
             <div class="font-display text-sm sm:text-base font-bold text-slate-900">
               Pay as you learn Plan <span class="text-slate-500 font-semibold">(No Discount)</span>
@@ -1491,7 +1481,7 @@
             class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
             <div
               class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
-              <img src="img/pay3.png" alt="First 3 months Installment Plan" class="max-h-full w-auto object-contain" />
+              <img loading="lazy" decoding="async" src="img/pay3.png" alt="First 3 months Installment Plan" class="max-h-full w-auto object-contain" />
             </div>
             <div class="font-display text-sm sm:text-base font-bold text-slate-900">
               First 3 months Installment Plan <span class="text-amber-600">(5% Discount)</span>
@@ -1502,7 +1492,7 @@
             class="rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/70 hover:border-indigoGlow p-4 flex items-center gap-4 transition-all">
             <div
               class="w-12 h-12 rounded-md bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0">
-              <img src="img/pay4.png" alt="Easy Financing with Neev & NuCash"
+              <img loading="lazy" decoding="async" src="img/pay4.png" alt="Easy Financing with Neev & NuCash"
                 class="max-h-full w-auto object-contain" />
             </div>
             <div class="font-display text-sm sm:text-base font-bold text-slate-900">
@@ -1530,8 +1520,8 @@
           <div
             class="w-20 h-20 sm:w-24 sm:h-24 rounded-md overflow-hidden shrink-0 shadow-sm p-4 flex items-center justify-center"
             style="background: linear-gradient(135deg, #FF5E3A 0%, #F59E0B 100%);">
-            <img src="img/download.png"
-              onerror="this.onerror=null;this.src='https://placehold.co/320x420/EEF2FF/4F46E5?text=Placement+Newsletter';"
+            <img loading="lazy" decoding="async" src="img/download.png"
+              data-fallback-src="https://placehold.co/320x420/EEF2FF/4F46E5?text=Placement+Newsletter"
               alt="Moople Placement Newsletter" class="w-full h-full object-contain" />
           </div>
           <div class="space-y-2.5">
@@ -1551,7 +1541,7 @@
         </div>
         <div class="shrink-0 w-full md:w-auto">
           <button type="button"
-            onclick="openDemoModal({ title: 'Download Moople Placement Newsletter', badge: 'PLACEMENT NEWSLETTER' })"
+            data-demo-modal data-demo-title="Download Moople Placement Newsletter" data-demo-badge="PLACEMENT NEWSLETTER"
             class="cta-primary w-full md:w-auto px-7 py-3.5 rounded-md text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
               aria-hidden="true">
@@ -1586,7 +1576,7 @@
       <div class="space-y-3 max-w-4xl mx-auto" id="faqAccordion">
         <div
           class="faq-item open rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" onclick="toggleFaq(this)"
+          <button type="button" data-toggle-faq
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
             <span>1. Can graphic design learning be beneficial for my career?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
@@ -1606,7 +1596,7 @@
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" onclick="toggleFaq(this)"
+          <button type="button" data-toggle-faq
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
             <span>2. What are the eligibility criteria for pursuing a graphic design course?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
@@ -1626,7 +1616,7 @@
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" onclick="toggleFaq(this)"
+          <button type="button" data-toggle-faq
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
             <span>3. List of Cities where Moople branches are located</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
@@ -1645,7 +1635,7 @@
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" onclick="toggleFaq(this)"
+          <button type="button" data-toggle-faq
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
             <span>4. Can Moople Institute give the proper placement in graphic design?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
@@ -1665,7 +1655,7 @@
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" onclick="toggleFaq(this)"
+          <button type="button" data-toggle-faq
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
             <span>5. Is advanced graphic design and AI related?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
@@ -1685,7 +1675,7 @@
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" onclick="toggleFaq(this)"
+          <button type="button" data-toggle-faq
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
             <span>6. If I become a graphic designer, can it help to make my future bright?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
@@ -1727,12 +1717,12 @@
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button type="button"
-              onclick="openDemoModal({ title: 'Get Fees Details & Brochure', badge: 'FEE STRUCTURE & BROCHURE' })"
+              data-demo-modal data-demo-title="Get Fees Details & Brochure" data-demo-badge="FEE STRUCTURE & BROCHURE"
               class="cta-primary w-full sm:w-auto px-8 py-4 rounded-md text-sm sm:text-base cursor-pointer">
               Get Fees Details
             </button>
             <button type="button"
-              onclick="openDemoModal({ title: 'Download 6-Month Brochure & Fee Structure', badge: '2026–27 BROCHURE' })"
+              data-demo-modal data-demo-title="Download 6-Month Brochure & Fee Structure" data-demo-badge="2026–27 BROCHURE"
               class="w-full sm:w-auto px-7 py-4 rounded-md bg-white hover:bg-indigoGlow border border-slate-300 hover:border-indigoGlow text-slate-800 hover:text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
               Download Brochure &amp; Fees
             </button>
@@ -1770,7 +1760,7 @@
       <span>Call Now</span>
     </a>
     <button type="button"
-      onclick="openDemoModal({ title: 'Get Free Demo Class', badge: 'FREE STUDIO DEMO' })"
+      data-demo-modal data-demo-title="Get Free Demo Class" data-demo-badge="FREE STUDIO DEMO"
       class="cta-primary flex-[1.5] py-2.5 px-4 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
       <span>Get Free Demo Class</span>
       <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
@@ -1784,7 +1774,7 @@
        SIDE FLOATING DOWNLOAD BROCHURE CTA (MOBILE & DESKTOP)
   ====================================================================== -->
   <button type="button"
-    onclick="openDemoModal({ title: 'Download Brochure', badge: '2026–27 BROCHURE & SYLLABUS' })"
+    data-demo-modal data-demo-title="Download Brochure" data-demo-badge="2026–27 BROCHURE & SYLLABUS"
     aria-label="Download Brochure"
     class="cta-primary fixed right-0 bottom-20 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-40 rounded-l-lg px-2 py-2.5 sm:px-2.5 sm:py-4 text-[11px] sm:text-xs font-bold tracking-wide flex items-center justify-center shadow-lg cursor-pointer">
     <span class="[writing-mode:vertical-rl] rotate-180">Download Brochure</span>
@@ -1797,7 +1787,7 @@
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
     <div id="demoModalPanel" class="w-full max-w-md p-5 sm:p-6">
       <!-- Close Button -->
-      <button type="button" onclick="closeDemoModal()" aria-label="Close popup form"
+      <button type="button" data-close-demo-modal aria-label="Close popup form"
         class="absolute top-4 right-4 w-8 h-8 rounded-md bg-slate-100 hover:bg-indigoGlow border border-slate-200 hover:border-indigoGlow text-slate-600 hover:text-white flex items-center justify-center transition-colors z-10 cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
           aria-hidden="true">
@@ -1864,33 +1854,7 @@
               class="form-input-studio pl-10 pr-3.5" />
           </div>
 
-          <!-- 4. Select Course -->
-          <div class="form-field-wrap">
-            <svg class="form-field-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-            <select id="modalCourse" name="course" required aria-label="Select Course"
-              class="form-input-studio is-placeholder pl-10">
-              <option value="" disabled selected>Select Course *</option>
-              <option value="Diploma in Graphic Design with AI (7 Months)">Diploma in Graphic Design with AI (7 Months)</option>
-              <option value="Certificate in UI/UX Design with AI (5 Months)">Certificate in UI/UX Design with AI (5 Months)</option>
-              <option value="Advanced Diploma in Graphic Design &amp; Motion Graphics with AI (12 Months)">Advanced Diploma in Graphic Design &amp; Motion Graphics with AI (12 Months)</option>
-              <option value="BSc in Multimedia Design &amp; Web Development (4 Years)">BSc in Multimedia Design &amp; Web Development (4 Years)</option>
-              <option value="Certificate in Graphic Design (6 Months)">Certificate in Graphic Design (6 Months)
-              </option>
-              <option value="Graphic & Web Design (12 Months)">Graphic &amp; Web Design (GWD — 12 Months)</option>
-              <option value="B.Sc. in Graphic & Digital Media (3 Years)">B.Sc. in Graphic &amp; Digital Media (3 Years)
-              </option>
-              <option value="Advanced Digital & AI Graphic Design (4 Months)">Advanced Digital &amp; AI Graphic Design
-                (4 Months)</option>
-              <option value="3D Animation & VFX Specialization">3D Animation &amp; VFX Specialization</option>
-              <option value="UI/UX & Digital Media Design">UI/UX &amp; Digital Media Design</option>
-            </select>
-          </div>
-
-          <!-- 5. Select Qualification -->
+          <!-- 4. Select Qualification -->
           <div class="form-field-wrap">
             <svg class="form-field-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
               aria-hidden="true">
@@ -1900,12 +1864,28 @@
             </svg>
             <select id="modalQual" name="qualification" required aria-label="Select Qualification"
               class="form-input-studio is-placeholder pl-10">
-              <option value="" disabled selected>Select Qualification *</option>
-              <option value="10+2 / Higher Secondary (Appearing / Passed)">10+2 / Higher Secondary (Appearing / Passed)
-              </option>
-              <option value="Undergraduate / Graduate">Undergraduate / Graduate</option>
-              <option value="Post Graduate">Post Graduate</option>
-              <option value="Other">Other</option>
+              <option value="" disabled selected>Qualification</option>
+              <option value="Completed Class 10">Completed Class 10</option>
+              <option value="Completed Higher Secondary (Class 12)">Completed Higher Secondary (Class 12)</option>
+              <option value="Pursuing Graduation / Graduate">Pursuing Graduation / Graduate</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+
+          <!-- 5. Select Course -->
+          <div class="form-field-wrap">
+            <svg class="form-field-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <select id="modalCourse" name="course" required aria-label="Select Course"
+              class="form-input-studio is-placeholder pl-10">
+              <option value="" disabled selected>Select Course</option>
+              <option value="Advanced Diploma in Graphic Design &amp; Motion Graphics with AI">Advanced Diploma in Graphic Design &amp; Motion Graphics with AI</option>
+              <option value="Diploma in Graphic Design with AI">Diploma in Graphic Design with AI</option>
+              <option value="Certificate in UI/UX Design with AI">Certificate in UI/UX Design with AI</option>
+              <option value="BSC in Multimedia, Design and Web Development" data-requires-hs>BSC in Multimedia, Design and Web Development</option>
             </select>
           </div>
 
@@ -1975,7 +1955,7 @@
           will call you shortly.
         </p>
         <div class="pt-1 flex flex-col sm:flex-row gap-2 justify-center">
-          <button type="button" onclick="triggerBrochureDownload()"
+          <button type="button" data-download-brochure
             class="px-4 py-2.5 rounded-md bg-indigoGlow hover:bg-indigo-600 text-white text-xs font-bold transition-colors cursor-pointer">
             Download Brochure
           </button>
@@ -1987,7 +1967,7 @@
           </a>
         </div>
         <div>
-          <button type="button" onclick="closeDemoModal()"
+          <button type="button" data-close-demo-modal
             class="text-[11px] text-slate-500 hover:text-slate-900 underline cursor-pointer">
             Close Window
           </button>
@@ -1999,8 +1979,8 @@
   <!-- =====================================================================
        SPLIDE.JS CDN + CRO ATTRIBUTION, VALIDATION & MODAL LOGIC
   ====================================================================== -->
-  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
-  <script src="./src/main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+  <script defer src="./src/main.js"></script>
 </body>
 
 </html>
