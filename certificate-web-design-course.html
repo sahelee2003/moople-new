@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex">
-  <title>VFX, Motion Graphics &amp; Video Editing Courses | Moople Institute</title>
+  <title>Web Design, Development &amp; Digital Marketing Courses | Moople</title>
   <meta name="description"
-    content="Explore Moople’s VFX, Motion Graphics and Video Editing courses with AI, including diploma programs and a BSc in VFX Film Making." />
+    content="Explore Moople’s Web Design and Development with AI and Digital Marketing courses. Enquire about admissions, course fees, and a free demo class." />
 
   <!-- Google Fonts: Space Grotesk (Display) + Plus Jakarta Sans (Body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,9 +24,13 @@
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
+
         gtag('js', new Date());
 
-        gtag('config', 'AW-965599799');
+        // Delay config by 2 seconds
+        setTimeout(function () {
+            gtag('config', 'AW-965599799');
+        }, 2000);
     </script>
     <!-- Meta Pixel Code -->
     <script>
@@ -123,10 +127,10 @@
   </header>
 
   <!-- =====================================================================
-       2. VFX HERO WITH INLINE DEMO FORM (#heroSection)
+       2. WEB DESIGN HERO WITH INLINE DEMO FORM (#heroSection)
   ====================================================================== -->
   <section id="heroSection"
-    class="animation-hero vfx-hero relative z-10 min-h-[70vh] py-8 sm:py-12 lg:py-16 flex items-center overflow-hidden border-b border-slate-200 bg-linear-to-br from-white via-indigo-50/60 to-orange-50">
+    class="animation-hero web-design-hero relative z-10 min-h-[70vh] py-8 sm:py-12 lg:py-16 flex items-center overflow-hidden border-b border-slate-200 bg-linear-to-br from-white via-indigo-50/60 to-orange-50">
 
     <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -134,38 +138,36 @@
         <div class="animation-hero-copy lg:col-span-7 space-y-6 text-center">
           <h1
             class="mx-auto max-w-2xl text-balance font-display font-bold text-[1.65rem] sm:text-5xl lg:text-[3.25rem] text-slate-900 leading-[1.12] tracking-tight">
-            <span class="section-title-accent">VFX, Motion Graphics &amp; Video Editing</span> with <span
-              class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-pink-600 to-amber-500">AI Tools</span>
+            <span class="section-title-accent">Web Design &amp; Development</span> with AI and Digital Marketing
           </h1>
 
           <p class="body-copy mx-auto text-slate-600 max-w-xl leading-relaxed">
-            Learn to create <strong class="text-slate-900 font-semibold">visual effects, motion graphics, and polished video edits</strong>
-            through Moople’s diploma and degree programs.
+            Design websites that work across screens, build them with AI-assisted tools, and learn how digital marketing helps people find them.
           </p>
 
           <!-- Aligned Hero CTAs -->
           <div class="flex justify-center gap-3.5 pt-2">
-            <button type="button" data-modal-target="modal1" data-demo-title="Get VFX Course Details"
+            <a href="#leadFormCard"
               class="cta-primary px-7 py-4 rounded-md text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer">
-              <span>Get Course Details</span>
+              <span>Explore Course Options</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
                 aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
-            </button>
+            </a>
           </div>
         </div>
 
         <!-- Right 5 Columns: Elevated Glassmorphic Lead Form Card (#leadFormCard) -->
         <div class="lg:col-span-5">
-          <div id="leadFormCard" class="p-6 sm:p-7">
+          <div id="leadFormCard" class="scroll-mt-24 p-6 sm:p-7">
             <div id="heroFormWrapper">
               <div class="mb-4">
                 <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
                   Get Free Demo Class
                 </h2>
                 <p class="text-xs text-slate-500 mt-1">
-                  Request a free studio demo and ask about the VFX course syllabus and fees.
+                  Request a free demo and ask our admissions team about courses, fees and eligibility.
                 </p>
               </div>
 
@@ -179,7 +181,7 @@
                 <input type="hidden" name="utm_content" id="utm_content_id1" value="" />
                 <input type="hidden" name="gclid" value="" />
                 <input type="hidden" name="landing_page_url" value="" />
-                <input type="hidden" name="redirect_from" value="mp_certificate_vfx_course" />
+                <input type="hidden" name="redirect_from" value="mp_certificate_web_design_course" />
 
                 <!-- 1. Full Name -->
                 <div class="form-field-wrap">
@@ -217,10 +219,8 @@
                   <select id="course" name="course" required aria-label="Select Course"
                     class="form-input-studio is-placeholder pl-3.5">
                     <option value="" disabled selected>Select Course</option>
-                    <option value="Diploma in Motion Graphics &amp; Video Editing with AI">Diploma in Motion Graphics &amp; Video Editing with AI</option>
-                    <option value="Diploma in VFX with AI">Diploma in VFX with AI</option>
-                    <option value="Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI">Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI</option>
-                    <option value="BSc in VFX Film Making" data-requires-hs>BSc in VFX Film Making</option>
+                    <option value="Advanced Diploma in Web Design &amp; Development with AI">Advanced Diploma in Web Design &amp; Development with AI</option>
+                    <option value="B.Sc in Multimedia, Design and Web Development" data-requires-hs>B.Sc in Multimedia, Design and Web Development</option>
                   </select>
                 </div>
 
@@ -391,50 +391,40 @@
   </section>
 
   <!-- =====================================================================
-       4. VFX COURSES (#vfx-courses)
+       4. WEB DESIGN & DIGITAL MARKETING COURSES (#web-design-courses)
   ====================================================================== -->
-  <section id="vfx-courses" class="relative z-10 py-16 lg:py-20 bg-white">
+  <section id="web-design-courses" class="relative z-10 py-16 lg:py-20 bg-white">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl text-left mb-7 sm:mb-12">
         <span
           class="inline-block px-3 py-1 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
-          VFX, Motion Graphics &amp; Video Editing
+          Web Development &amp; Marketing
         </span>
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
-          Explore <span class="section-title-accent">VFX, Motion Graphics &amp; Video Editing Courses</span>
+          Explore <span class="section-title-accent">Web Design &amp; Digital Marketing Courses</span>
         </h2>
         <p class="body-copy text-slate-600 mt-3 leading-relaxed">
-          Choose a diploma or degree in visual effects, motion graphics, video editing or film production.
+          Choose a diploma or degree in web design, development or digital marketing.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
-        <!-- Course 1: Diploma in Motion Graphics &amp; Video Editing with AI -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <div
           class="course-card course-card--orange bg-orange-50 border border-orange-200 rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-orange-100/80 hover:border-orange-500 hover:shadow-md transition-all group">
           <div class="block course-art h-60 sm:h-64 overflow-hidden bg-orange-100/50">
-            <img loading="lazy" decoding="async" src="new-assets/course-vfx-motion-editing.webp" alt=""
+            <img loading="lazy" decoding="async" src="new-assets/course-web-design-development.png" alt=""
               class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="course-card-content p-5 flex-1 flex flex-col gap-5 text-left">
             <div class="course-details flex-1">
               <div class="course-meta flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span
-                  class="course-type inline-block px-2 py-0.5 rounded-md bg-white/90 border border-orange-300 text-[10px] font-bold uppercase tracking-wider text-orange-700">Certificate Course</span>
-                <div
-                  class="course-duration inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-orange-300 text-[11px] font-bold text-orange-700 shadow-2xs">
-                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                    aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span><span class="sm:hidden">Duration: </span>8 Months</span>
-                </div>
+                  class="course-type inline-block px-2 py-0.5 rounded-md bg-white/90 border border-orange-300 text-[10px] font-bold uppercase tracking-wider text-orange-700">Diploma Course</span>
               </div>
-              <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Diploma in <span class="course-keyword">Motion Graphics &amp; Video Editing</span> <span class="course-title-phrase">with AI</span></h3>
-              <p class="course-tagline mt-2 text-xs leading-relaxed text-slate-600">Animate titles and graphics, edit footage and use AI tools in post-production.</p>
+              <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Advanced Diploma in <span class="course-keyword">Web Design &amp; Development</span> <span class="course-title-phrase">with AI</span></h3>
+              <p class="course-tagline mt-2 text-xs leading-relaxed text-slate-600">Design responsive websites and turn layouts into working pages with AI-assisted tools.</p>
             </div>
-            <button type="button" data-modal-target="modal1" data-demo-course="Diploma in Motion Graphics &amp; Video Editing with AI"
+            <button type="button" data-modal-target="modal1" data-demo-course="Advanced Diploma in Web Design &amp; Development with AI"
               data-demo-title="Get Fees Details & Brochure"
               class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-orange-500 text-slate-800 hover:text-white text-xs font-semibold border border-orange-200 hover:border-orange-500 transition-all flex items-center justify-center gap-2 cursor-pointer">
               <span>Get Fees Details</span>
@@ -446,116 +436,55 @@
           </div>
         </div>
 
-        <!-- Course 2: Diploma in VFX with AI -->
         <div
           class="course-card course-card--amber bg-amber-50 border border-amber-200 rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-amber-100/80 hover:border-amberAccent hover:shadow-md transition-all group">
           <div class="block course-art h-60 sm:h-64 overflow-hidden bg-amber-100/50">
-            <img loading="lazy" decoding="async" src="new-assets/course-vfx-compositing.webp" alt=""
+            <img loading="lazy" decoding="async" src="new-assets/course-digital-marketing-diploma.png" alt=""
               class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="course-card-content p-5 flex-1 flex flex-col gap-5 text-left">
             <div class="course-details flex-1">
               <div class="course-meta flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span
-                  class="course-type inline-block px-2 py-0.5 rounded-md bg-white/90 border border-amber-300 text-[10px] font-bold uppercase tracking-wider text-amber-800">Certificate Course</span>
-                <div
-                  class="course-duration inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-amber-300 text-[11px] font-bold text-amber-800 shadow-2xs">
-                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                    aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span><span class="sm:hidden">Duration: </span>10 Months</span>
-                </div>
+                  class="course-type inline-block px-2 py-0.5 rounded-md bg-white/90 border border-amber-300 text-[10px] font-bold uppercase tracking-wider text-amber-800">Diploma Course</span>
               </div>
-              <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Diploma in <span class="course-keyword">VFX</span> <span class="course-title-phrase">with AI</span></h3>
-              <p class="course-tagline mt-2 text-xs leading-relaxed text-slate-600">Composite live-action footage and digital elements with AI-assisted tools.</p>
+              <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Diploma in <span class="course-keyword">Digital Marketing</span></h3>
+              <p class="course-tagline mt-2 text-xs leading-relaxed text-slate-600">Plan campaigns for search and social media, create ads, and measure results.</p>
             </div>
-            <button type="button" data-modal-target="modal1" data-demo-course="Diploma in VFX with AI"
-              data-demo-title="Get Fees Details & Brochure"
+            <a href="tel:+919831808080"
               class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-amberAccent text-slate-800 hover:text-white text-xs font-semibold border border-amber-200 hover:border-amberAccent transition-all flex items-center justify-center gap-2 cursor-pointer">
-              <span>Get Fees Details</span>
+              <span>Call for Details</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
                 aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
-            </button>
+            </a>
           </div>
         </div>
 
-        <!-- Course 3: Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI -->
         <div
           class="course-card bg-[#FFF5F2] border border-[#FFD6CC] rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-[#FFEAE4] hover:border-coralCta hover:shadow-md transition-all group">
           <div class="block course-art h-60 sm:h-64 overflow-hidden bg-orange-100/50">
-            <img loading="lazy" decoding="async" src="new-assets/course-vfx-advanced-post-production.webp" alt=""
+            <img loading="lazy" decoding="async" src="new-assets/course-digital-marketing-bba.png" alt=""
               class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500" />
           </div>
           <div class="course-card-content p-5 flex-1 flex flex-col gap-5 text-left">
             <div class="course-details flex-1">
               <div class="course-meta flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span
-                  class="course-type inline-block px-2 py-0.5 rounded-md bg-white/90 border border-[#FFB8A8] text-[10px] font-bold uppercase tracking-wider text-[#D93814]">Certificate Course</span>
-                <div
-                  class="course-duration inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-[#FFB8A8] text-[11px] font-bold text-[#D93814] shadow-2xs">
-                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                    aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span><span class="sm:hidden">Duration: </span>18 Months</span>
-                </div>
+                  class="course-type inline-block px-2 py-0.5 rounded-md bg-white/90 border border-[#FFB8A8] text-[10px] font-bold uppercase tracking-wider text-[#D93814]">Degree Course</span>
               </div>
-              <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">Advanced Diploma in <span class="course-keyword">VFX, Motion Graphics &amp; Video Editing</span> <span class="course-title-phrase">with AI</span></h3>
-              <p class="course-tagline mt-2 text-xs leading-relaxed text-slate-600">Take a project from motion design and editing through to visual effects and final delivery.</p>
+              <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">BBA in <span class="course-keyword">Digital Marketing</span></h3>
+              <p class="course-tagline mt-2 text-xs leading-relaxed text-slate-600">Study business fundamentals alongside brand strategy, digital campaigns, and marketing analytics.</p>
             </div>
-            <button type="button" data-modal-target="modal1"
-              data-demo-course="Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI"
-              data-demo-title="Get Fees Details & Brochure"
+            <a href="tel:+919831808080"
               class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-coralCta text-slate-800 hover:text-white text-xs font-semibold border border-[#FFD6CC] hover:border-coralCta transition-all flex items-center justify-center gap-2 cursor-pointer">
-              <span>Get Fees Details</span>
+              <span>Call for Details</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
                 aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Course 4: BSc in VFX Film Making -->
-        <div
-          class="course-card course-card--amber bg-amber-50 border border-amber-200 rounded-md overflow-hidden flex flex-col shadow-sm hover:bg-amber-100/80 hover:border-amberAccent hover:shadow-md transition-all group">
-          <div class="block course-art h-60 sm:h-64 overflow-hidden bg-amber-100/50">
-            <img loading="lazy" decoding="async" src="new-assets/course-vfx-film-making.webp" alt=""
-              class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500" />
-          </div>
-          <div class="course-card-content p-5 flex-1 flex flex-col gap-5 text-left">
-            <div class="course-details flex-1">
-              <div class="course-meta flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span
-                  class="course-type inline-block px-2 py-0.5 rounded-md bg-white/90 border border-amber-300 text-[10px] font-bold uppercase tracking-wider text-amber-800">Degree Course</span>
-                <div
-                  class="course-duration inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-amber-300 text-[11px] font-bold text-amber-800 shadow-2xs">
-                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                    aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span><span class="sm:hidden">Duration: </span>4 Years</span>
-                </div>
-              </div>
-              <h3 class="font-display font-bold text-2xl text-slate-900 leading-snug min-h-[2.75rem]">BSc in <span class="course-keyword">VFX Film Making</span></h3>
-              <p class="course-award mt-1.5 text-xs font-semibold text-amber-800">Awarded by MAKAUT University</p>
-              <p class="course-tagline mt-2 text-xs leading-relaxed text-slate-600">Study film production and create visual effects for the screen.</p>
-            </div>
-            <button type="button" data-modal-target="modal1" data-demo-course="BSc in VFX Film Making"
-              data-demo-title="Get Fees Details & Brochure"
-              class="course-fees w-full py-2.5 px-4 rounded-md bg-white hover:bg-amberAccent text-slate-800 hover:text-white text-xs font-semibold border border-amber-200 hover:border-amberAccent transition-all flex items-center justify-center gap-2 cursor-pointer">
-              <span>Get Fees Details</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -571,14 +500,14 @@
         <div>
           <span
             class="inline-block px-3 py-1 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
-            VFX &amp; Post-Production Tools
+            Web Design &amp; Digital Tools
           </span>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
             <span class="section-title-accent">Software</span> taught by us
           </h2>
         </div>
         <p class="body-copy text-slate-600">
-          Explore the tools taught for editing, sound, motion graphics, compositing, tracking and 3D production.
+          Explore tools for designing interfaces, building websites, managing online stores and creating digital visuals.
         </p>
       </div>
 
@@ -587,79 +516,86 @@
           <ul class="splide__list">
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/pr.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/figmaq.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Adobe Premiere Pro</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Figma</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/ae.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/html1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Adobe After Effects</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">HTML</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/au.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/css1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Adobe Audition</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">CSS</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/fan.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/js1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Foundry Nuke</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">JavaScript</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/sil.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/jq1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Boris FX Silhouette</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">jQuery</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/m1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/boostra.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Boris FX Mocha</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Bootstrap</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/syn.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/re1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">SynthEyes</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">React</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/m.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/php1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Autodesk Maya</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">PHP</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/3ds.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/w1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Autodesk 3ds Max</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">WordPress</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/arn.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/e1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Arnold Renderer</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Elementor</span>
               </div>
             </li>
             <li class="splide__slide">
               <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/s.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                <img src="new-image/woo1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
                   class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Adobe Substance 3D</span>
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">WooCommerce</span>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
+                <img src="new-image/cp1.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
+                  class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
+                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">cPanel</span>
               </div>
             </li>
             <li class="splide__slide">
@@ -676,13 +612,6 @@
                 <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">Adobe Illustrator</span>
               </div>
             </li>
-            <li class="splide__slide">
-              <div class="flex h-36 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-md border border-slate-200 bg-white p-2 text-center shadow-sm transition-colors hover:border-coralCta hover:bg-orange-50/40 sm:p-4">
-                <img src="new-image/parac.webp" alt="" loading="lazy" decoding="async" width="80" height="80"
-                  class="h-16 w-16 max-w-full rounded-md object-contain sm:h-20 sm:w-20" />
-                <span class="text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs">CorelDRAW</span>
-              </div>
-            </li>
           </ul>
         </div>
       </div>
@@ -692,34 +621,34 @@
   <!-- =====================================================================
        6. STUDENT'S SPEAK & MOOPLE'S PLACEMENT (#placements)
   ====================================================================== -->
-  <section id="placements" aria-labelledby="vfx-student-testimonials-title" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-white">
+  <section id="placements" aria-labelledby="web-student-testimonials-title" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-white">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Student Testimonials Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
           <span
             class="inline-block px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">
-            VFX Student Testimonials
+            Web Design Student Testimonials
           </span>
-          <h2 id="vfx-student-testimonials-title" class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+          <h2 id="web-student-testimonials-title" class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
             Student’s <span class="section-title-accent">Speak</span>
           </h2>
         </div>
         <p class="body-copy text-slate-600 max-w-md">
-          Hear from Moople students about their experiences studying visual effects and 3D animation.
+          Hear Surojit Mukherjee and Indrajit Ghorai talk about studying web design at Moople.
         </p>
       </div>
 
       <!-- Student Video Testimonials Carousel (#testimonialsSplide) -->
-      <div id="testimonialsSplide" class="splide" aria-label="VFX Student Video Testimonials">
+      <div id="testimonialsSplide" class="splide" aria-label="Web Design Student Video Testimonials">
         <div class="splide__track">
           <ul class="splide__list">
             <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Tanisha’s testimonial" data-reel-play
+              <div role="button" tabindex="0" aria-label="Play Surojit Mukherjee’s testimonial" data-reel-play
                 class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
                 <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
-                  preload="none" poster="new-assets/vfx-testimonials/tanisha.webp">
-                  <source src="new-assets/vfx-testimonials/tanisha.mp4" type="video/mp4" />
+                  preload="none" poster="new-assets/surojit.webp">
+                  <source src="new-assets/surojit.mp4" type="video/mp4" />
                 </video>
                 <div aria-hidden="true" class="reel-ui absolute inset-0 z-20 flex items-center justify-center">
                   <div
@@ -730,18 +659,18 @@
                   </div>
                 </div>
                 <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/85 to-transparent px-4 pt-9 pb-4">
-                  <h3 class="font-display text-lg font-bold leading-tight text-white">Tanisha</h3>
-                  <p class="mt-1 text-xs font-semibold text-orange-200">VFX</p>
+                  <h3 class="font-display text-lg font-bold leading-tight text-white">Surojit Mukherjee</h3>
+                  <p class="mt-1 text-xs font-semibold text-orange-200">Web Design</p>
                 </div>
               </div>
             </li>
 
             <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Partha’s testimonial" data-reel-play
+              <div role="button" tabindex="0" aria-label="Play Indrajit Ghorai’s testimonial" data-reel-play
                 class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
                 <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
-                  preload="none" poster="new-assets/vfx-testimonials/partha.webp">
-                  <source src="new-assets/vfx-testimonials/partha.mp4" type="video/mp4" />
+                  preload="none" poster="new-assets/indrajit.webp">
+                  <source src="new-assets/indrajit.mp4" type="video/mp4" />
                 </video>
                 <div aria-hidden="true" class="reel-ui absolute inset-0 z-20 flex items-center justify-center">
                   <div
@@ -752,74 +681,8 @@
                   </div>
                 </div>
                 <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/85 to-transparent px-4 pt-9 pb-4">
-                  <h3 class="font-display text-lg font-bold leading-tight text-white">Partha</h3>
-                  <p class="mt-1 text-xs font-semibold text-orange-200">VFX</p>
-                </div>
-              </div>
-            </li>
-
-            <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Pratyush’s testimonial" data-reel-play
-                class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
-                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
-                  preload="none" poster="new-assets/vfx-testimonials/pratyush.webp">
-                  <source src="new-assets/vfx-testimonials/pratyush.mp4" type="video/mp4" />
-                </video>
-                <div aria-hidden="true" class="reel-ui absolute inset-0 z-20 flex items-center justify-center">
-                  <div
-                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/85 to-transparent px-4 pt-9 pb-4">
-                  <h3 class="font-display text-lg font-bold leading-tight text-white">Pratyush</h3>
-                  <p class="mt-1 text-xs font-semibold text-orange-200">VFX</p>
-                </div>
-              </div>
-            </li>
-
-            <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Sweta Naskar’s testimonial" data-reel-play
-                class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
-                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
-                  preload="none" poster="new-assets/animation-testimonials/sweta.webp">
-                  <source src="new-assets/animation-testimonials/sweta.mp4" type="video/mp4" />
-                </video>
-                <div aria-hidden="true" class="reel-ui absolute inset-0 z-20 flex items-center justify-center">
-                  <div
-                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/85 to-transparent px-4 pt-9 pb-4">
-                  <h3 class="font-display text-lg font-bold leading-tight text-white">Sweta Naskar</h3>
-                  <p class="mt-1 text-xs font-semibold text-orange-200">3D Animation</p>
-                </div>
-              </div>
-            </li>
-
-            <li class="splide__slide">
-              <div role="button" tabindex="0" aria-label="Play Subhajit’s testimonial" data-reel-play
-                class="reel-card group relative aspect-[9/16] w-full rounded-md overflow-hidden bg-slate-900 border border-slate-200 hover:border-indigoGlow/60 shadow-md transition-all cursor-pointer select-none">
-                <video class="reel-video absolute inset-0 w-full h-full object-cover bg-black z-10" playsinline
-                  preload="none" poster="new-assets/vfx-testimonials/subhajit.webp">
-                  <source src="new-assets/vfx-testimonials/subhajit.mp4" type="video/mp4" />
-                </video>
-                <div aria-hidden="true" class="reel-ui absolute inset-0 z-20 flex items-center justify-center">
-                  <div
-                    class="w-14 h-14 rounded-md bg-white/95 group-hover:bg-coralCta border border-slate-200 group-hover:border-coralCta text-slate-900 group-hover:text-white flex items-center justify-center shadow-2xl transition-all duration-200 group-hover:scale-105">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="reel-ui pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-slate-950 via-slate-950/85 to-transparent px-4 pt-9 pb-4">
-                  <h3 class="font-display text-lg font-bold leading-tight text-white">Subhajit</h3>
-                  <p class="mt-1 text-xs font-semibold text-orange-200">VFX</p>
+                  <h3 class="font-display text-lg font-bold leading-tight text-white">Indrajit Ghorai</h3>
+                  <p class="mt-1 text-xs font-semibold text-orange-200">Web Design &amp; AI</p>
                 </div>
               </div>
             </li>
@@ -832,18 +695,18 @@
   <!-- =====================================================================
        12. CAREER OPPORTUNITY (#career-opportunity)
   ====================================================================== -->
-  <section id="career-opportunity" aria-labelledby="vfx-careers-title" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-white">
+  <section id="career-opportunity" aria-labelledby="web-careers-title" class="relative z-10 py-16 lg:py-20 border-t border-slate-200 bg-white">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
         <span
           class="inline-block px-3 py-1 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
-          Industries That Use VFX
+          Web Design &amp; Digital Marketing Careers
         </span>
-        <h2 id="vfx-careers-title" class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
+        <h2 id="web-careers-title" class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
           Career <span class="section-title-accent">Opportunities</span>
         </h2>
         <p class="body-copy text-slate-600 mt-3 leading-relaxed">
-          Explore 12 industries that use VFX and the roles you can pursue in each, from film compositing to sports broadcast graphics.
+          Explore roles in web design, development and digital marketing across 10 industries, from media and advertising to retail and public services.
         </p>
       </div>
 
@@ -853,18 +716,17 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
-                  <img src="new-image/film-vfx.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/media-entertainment.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Film and Television</h3>
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Media and Entertainment</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">VFX Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Compositor</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Matte Painter</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">VFX Supervisor</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Rotoscope Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Matchmove Artist</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Entertainment Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Multimedia Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Interactive Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Content Manager</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Web Animator</li>
                   </ul>
                 </div>
               </article>
@@ -873,89 +735,17 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-amber-200 bg-amber-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-amber-100/50">
-                  <img src="new-image/game-vfx.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/education-web.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Gaming</h3>
+                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Education</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Game VFX Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Technical Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Environment Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">FX Artist</li>
-                  </ul>
-                </div>
-              </article>
-            </li>
-
-            <li class="splide__slide flex">
-              <article class="group flex w-full min-w-0 flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
-                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
-                  <img src="new-image/realestate.webp" alt="" loading="lazy" decoding="async"
-                    class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Architecture and Real Estate</h3>
-                  <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Architectural Visualizer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Environment Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Virtual Tour Developer</li>
-                  </ul>
-                </div>
-              </article>
-            </li>
-
-            <li class="splide__slide flex">
-              <article class="group flex w-full min-w-0 flex-col rounded-xl border border-amber-200 bg-amber-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
-                <div class="h-40 overflow-hidden rounded-lg bg-amber-100/50">
-                  <img src="new-image/healthcare-vfx.webp" alt="" loading="lazy" decoding="async"
-                    class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Healthcare and Medical</h3>
-                  <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Medical Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Biomedical Visualizer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Simulation Specialist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Motion Graphics Artist</li>
-                  </ul>
-                </div>
-              </article>
-            </li>
-
-            <li class="splide__slide flex">
-              <article class="group flex w-full min-w-0 flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
-                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
-                  <img src="new-image/ads-vfx.webp" alt="" loading="lazy" decoding="async"
-                    class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Advertising</h3>
-                  <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Motion Graphics Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">VFX Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Compositor</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Animation Director</li>
-                  </ul>
-                </div>
-              </article>
-            </li>
-
-            <li class="splide__slide flex">
-              <article class="group flex w-full min-w-0 flex-col rounded-xl border border-amber-200 bg-amber-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
-                <div class="h-40 overflow-hidden rounded-lg bg-amber-100/50">
-                  <img src="new-image/education-vfx.webp" alt="" loading="lazy" decoding="async"
-                    class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Education and Training</h3>
-                  <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Educational Animator</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Educational Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">E-learning Designer</li>
                     <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Instructional Designer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Simulation Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Motion Graphics Artist</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Course Interface Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">LMS (Learning Management System) Designer</li>
                   </ul>
                 </div>
               </article>
@@ -964,16 +754,17 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
-                  <img src="new-image/automotive-vfx.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/healthcare-web.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Automotive</h3>
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Healthcare</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Automotive Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Vehicle Modeler</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Technical Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Simulation Animator</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Healthcare Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Patient Portal Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Medical Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Health Information Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Telehealth Web Designer</li>
                   </ul>
                 </div>
               </article>
@@ -982,16 +773,17 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-amber-200 bg-amber-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-amber-100/50">
-                  <img src="new-image/fashion-vfx.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/ads-web.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Fashion</h3>
+                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Advertising and Marketing</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Fashion Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Fashion Designer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Motion Graphics Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Visual Effects Artist</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Digital Marketing Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Landing Page Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Web Content Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Interactive Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Marketing Technologist</li>
                   </ul>
                 </div>
               </article>
@@ -1000,16 +792,17 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
-                  <img src="new-image/music-vfx.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/techindustry-web.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Music Industry</h3>
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Technology and Software</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Music Video VFX Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Concert Visual Designer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Motion Graphics Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Animator</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Tech Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Product Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">SaaS (Software as a Service) Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Web Application Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">UX/UI Designer</li>
                   </ul>
                 </div>
               </article>
@@ -1018,16 +811,17 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-amber-200 bg-amber-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-amber-100/50">
-                  <img src="new-image/ar-vr-vfx.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/finance-web.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Virtual Reality (VR) and Augmented Reality (AR)</h3>
+                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Finance and Banking</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">VR/AR VFX Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Immersive Experience Designer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">3D Modeler</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Technical Director</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Financial Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Fintech Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Online Banking Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Investment Platform Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Customer Experience (CX) Designer</li>
                   </ul>
                 </div>
               </article>
@@ -1036,16 +830,17 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
-                  <img src="new-image/army.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/travel-web.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Military and Defense</h3>
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Travel and Hospitality</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Simulation Animator</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Defense Visualizer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Technical Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Training Content Developer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Travel Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Hospitality Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Booking Platform Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Tourism Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">User Experience Designer</li>
                   </ul>
                 </div>
               </article>
@@ -1054,16 +849,55 @@
             <li class="splide__slide flex">
               <article class="group flex w-full min-w-0 flex-col rounded-xl border border-amber-200 bg-amber-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
                 <div class="h-40 overflow-hidden rounded-lg bg-amber-100/50">
-                  <img src="new-image/sports.webp" alt="" loading="lazy" decoding="async"
+                  <img src="new-image/web-realestate.webp" alt="" loading="lazy" decoding="async"
                     class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="flex-1 space-y-3 p-3 pt-4">
-                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Sports</h3>
+                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Real Estate</h3>
                   <ul class="flex flex-wrap gap-2">
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Broadcast Graphics Designer</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">VFX Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Motion Graphics Artist</li>
-                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Technical Director</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Real Estate Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Property Listing Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Virtual Tour Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Real Estate Marketing Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Lead Generation Designer</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+
+            <li class="splide__slide flex">
+              <article class="group flex w-full min-w-0 flex-col rounded-xl border border-orange-200 bg-orange-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
+                <div class="h-40 overflow-hidden rounded-lg bg-orange-100/50">
+                  <img src="new-image/reatil-web.webp" alt="" loading="lazy" decoding="async"
+                    class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <div class="flex-1 space-y-3 p-3 pt-4">
+                  <h3 class="border-b border-orange-200 pb-2 font-display text-lg font-bold text-slate-900">Retail</h3>
+                  <ul class="flex flex-wrap gap-2">
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Retail Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Product Page Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Brand Website Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Customer Experience Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Front-End Developer</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+
+            <li class="splide__slide flex">
+              <article class="group flex w-full min-w-0 flex-col rounded-xl border border-amber-200 bg-amber-50 p-2.5 shadow-sm transition-colors hover:border-coralCta">
+                <div class="h-40 overflow-hidden rounded-lg bg-amber-100/50">
+                  <img src="new-image/govt-web.webp" alt="" loading="lazy" decoding="async"
+                    class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <div class="flex-1 space-y-3 p-3 pt-4">
+                  <h3 class="border-b border-amber-200 pb-2 font-display text-lg font-bold text-slate-900">Government and Public Services</h3>
+                  <ul class="flex flex-wrap gap-2">
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Government Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Public Service Web Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Civic Engagement Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">E-Government Designer</li>
+                    <li class="inline-flex max-w-full items-center rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-slate-800">Accessibility Designer</li>
                   </ul>
                 </div>
               </article>
@@ -1090,41 +924,13 @@
           </h2>
         </div>
         <p class="body-copy text-slate-600 max-w-md md:text-right leading-relaxed">
-          Studios and companies featured in Moople’s VFX recruitment network.
+          Meet the recruitment partners featured on Moople’s Web Design course page.
         </p>
       </div>
 
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/adnet.webp" alt="Adnet Infosystems" loading="lazy" decoding="async"
-            class="h-16 w-auto max-w-full object-contain sm:h-20" />
-        </div>
-        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/alteus.webp" alt="Alteus" loading="lazy" decoding="async"
-            class="h-16 w-auto max-w-full object-contain sm:h-20" />
-        </div>
-        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/esolz.webp" alt="Esolz" loading="lazy" decoding="async"
-            class="h-16 w-auto max-w-full object-contain sm:h-20" />
-        </div>
-        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/mcc.webp" alt="MCC" loading="lazy" decoding="async"
-            class="h-16 w-auto max-w-full object-contain sm:h-20" />
-        </div>
-        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/clickipedia.webp" alt="Clickipedia" loading="lazy" decoding="async"
-            class="h-16 w-auto max-w-full object-contain sm:h-20" />
-        </div>
-        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/skynet.webp" alt="SkyNet Worldwide Express" loading="lazy" decoding="async"
-            class="h-16 w-auto max-w-full object-contain sm:h-20" />
-        </div>
-        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/astamev.webp" alt="Astamev" loading="lazy" decoding="async"
-            class="h-16 w-auto max-w-full object-contain sm:h-20" />
-        </div>
-        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/netscribes.webp" alt="Netscribes" loading="lazy" decoding="async"
+          <img src="new-image/brands/digital-wolf.webp" alt="Digital Wolf" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
@@ -1132,31 +938,39 @@
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/notional-system.webp" alt="Notional System" loading="lazy" decoding="async"
+          <img src="new-image/brands/astamev.webp" alt="Astamev" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/us.webp" alt="Unigate Systems" loading="lazy" decoding="async"
+          <img src="new-image/brands/patels.webp" alt="Patels" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/oneg.webp" alt="DNEG" loading="lazy" decoding="async"
+          <img src="new-image/brands/clickipedia.webp" alt="Clickipedia" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/after-z.webp" alt="After Z" loading="lazy" decoding="async"
+          <img src="new-image/brands/esolz.webp" alt="Esolz" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/digital-storm.webp" alt="Digital Storm" loading="lazy" decoding="async"
+          <img src="new-image/brands/adnet.webp" alt="Adnet Infosystems" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/prime-focus.webp" alt="Prime Focus" loading="lazy" decoding="async"
+          <img src="new-image/brands/netscribes.webp" alt="Netscribes" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
         <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-          <img src="new-image/brands/technicolor.webp" alt="Technicolor" loading="lazy" decoding="async"
+          <img src="new-image/brands/alteus.webp" alt="Alteus" loading="lazy" decoding="async"
+            class="h-16 w-auto max-w-full object-contain sm:h-20" />
+        </div>
+        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
+          <img src="new-image/brands/thynx-labs.webp" alt="Thynx Labs" loading="lazy" decoding="async"
+            class="h-16 w-auto max-w-full object-contain sm:h-20" />
+        </div>
+        <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
+          <img src="new-image/brands/skynet.webp" alt="SkyNet Worldwide Express" loading="lazy" decoding="async"
             class="h-16 w-auto max-w-full object-contain sm:h-20" />
         </div>
       </div>
@@ -1176,21 +990,24 @@
             About Moople
           </span>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
-            Study <span class="section-title-accent">VFX at Moople</span>
+            Learn <span class="section-title-accent">Web Design &amp; Digital Marketing</span> at Moople
           </h2>
           <p class="body-copy text-slate-600 leading-relaxed">
-            Visual effects help filmmakers create scenes that would be difficult or costly to shoot in camera.
-            At Moople, students learn how to combine live-action footage and digital elements into a finished shot.
+            Learn how to plan a website, prototype its interface and build pages that work across screen sizes. Moople’s Web Design and Development diploma brings together UI/UX design, front-end development and AI-assisted tools.
           </p>
           <p class="body-copy text-slate-600 leading-relaxed">
-            Learn from industry professionals in a fully equipped studio. Moople’s programs cover compositing,
-            motion graphics and video editing, with AI tools integrated into the diploma curriculum.
+            Build interactive pages with HTML, CSS and JavaScript, work with React and PHP, and learn to set up WordPress sites and WooCommerce stores.
           </p>
           <p class="body-copy text-slate-600 leading-relaxed">
-            Apply these skills to film, advertising, video games and other visual media.
+            Explore Digital Marketing diploma and BBA options if you want to focus on campaign planning, brand strategy and performance measurement.
           </p>
+          <div class="flex items-center gap-3 text-sm leading-relaxed text-slate-700">
+            <img src="new-image/wb-logo.webp" alt="" width="56" height="56" loading="lazy" decoding="async"
+              class="h-14 w-14 shrink-0 object-contain" />
+            <p>The Web Design course is affiliated with the West Bengal State Council of Technical and Vocational Education and Skill Development.</p>
+          </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-            <button type="button" data-modal-target="modal1" data-demo-title="Get Fee Structure & Syllabus"
+            <button type="button" data-modal-target="modal1" data-demo-title="Get Web Design Fees &amp; Syllabus"
               class="cta-primary px-6 py-3.5 rounded-md text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
               <span>Get Fee Structure</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
@@ -1198,7 +1015,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </button>
-            <button type="button" data-modal-target="modal2" data-demo-title="Download VFX Course Brochure"
+            <button type="button" data-modal-target="modal2" data-demo-title="Download Web Design Course Brochure"
               class="px-6 py-3.5 rounded-md bg-white hover:bg-indigoGlow border border-slate-200 hover:border-indigoGlow text-slate-800 hover:text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
               Download Brochure
             </button>
@@ -1207,8 +1024,8 @@
 
         <div class="lg:col-span-5 space-y-5">
           <div class="h-72 sm:h-80 rounded-md overflow-hidden border border-slate-200 bg-white shadow-sm">
-            <img loading="lazy" decoding="async" src="new-image/vfx-cert.webp"
-              alt="Robot with glowing eyes against a fiery backdrop" class="w-full h-full object-cover object-center" />
+            <img loading="lazy" decoding="async" src="new-assets/about-web-design.webp"
+              alt="Laptop displaying web development tools and code" class="w-full h-full object-cover object-center" />
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div
@@ -1246,173 +1063,83 @@
           Moople’s <span class="section-title-accent">Placement</span>
         </h2>
         <p class="body-copy max-w-xl leading-relaxed text-slate-600">
-          Meet Moople alumni who took on roles in VFX, compositing, video editing and motion graphics.
+          Meet Moople alumni featured on the Web Design page and see the roles and companies they joined.
         </p>
       </div>
 
-      <div id="placementSplide" class="splide" aria-label="VFX placement stories">
+      <div id="placementSplide" class="splide" aria-label="Web Design placement stories">
         <div class="splide__track">
           <ul class="splide__list">
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/jahangeer.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/ananta.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Jahangeer Ahamad</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Trainee Level – VFX Generalist</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Jingle Kartoonj Studio</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Ananta Sardar</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Junior Web Developer</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">LikeConception Technologies (OPC) Pvt. Ltd</p>
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/mayuri.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/ramkrishna.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Mayuri Dutta</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Roto Artist</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Neweye Studios</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Ramkrishna Das</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Assistant Graphics &amp; Web</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Moople Institute</p>
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/sumit.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/sayan.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Sumit Das</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">ROTO Trainee</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Digital Storm VFX Studio</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Sayan Das</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Web Developer Intern</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Digital Wolf</p>
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/swastika.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/nandi.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Swastika Ghosh</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Roto Intern</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">AfterZ VFX Studio</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Sayan Nandi</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Front End Web Developer (Intern)</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Pink Shadow Media &amp; Entertainment Pvt. Ltd</p>
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/akash.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/annana.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Akash Bej</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Video Editor</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Utsav Studios</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Annana Mal</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Web Developer</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Digital Wolf</p>
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/gurupada.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/debjyoti.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Gurupada Giri</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Comp Trainee</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Digital Storm VFX Studio</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Debjyoti Malakar</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">UIUX Designer Intern</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Aeka Advisors India LLP</p>
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/soumyadip.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/siuli.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Soumyadip Maity</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Junior Video Editor</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Influcon Digitals LLP</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Siuli Das</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Graphic &amp; UX. Designer</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Cordiia Software Technologies Pvt.Ltd</p>
               </div>
             </li>
             <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/susmita.webp" alt=""
+              <img loading="lazy" decoding="async" src="new-image/placement/tanima.webp" alt=""
                 class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
               <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Susmita Mukherjee</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">PaintPrep Artist</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Neweye Studios</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/rupali.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Rupali Kisku</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Junior Motion Graphics Designer</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Brandwind</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/piyali.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Piyali Ghosh</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Graphic &amp; Motion Designer</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">NC Enterprise</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/mousumi.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Mousumi Mondal</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Motion Graphics Designer</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">S &amp; B Digital</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/debojit.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Debojit Das</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Motion &amp; Graphic Designer</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">IIAS Education Group</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/tania.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Tania Mondal</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Motion Graphic Artist</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Angstrom Education Pvt. Ltd</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/sudipta-shaw.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Sudipta Shaw</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Paint Trainee</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Digital Storm Pictures</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/shrestha-basak.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Shrestha Basak</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Video Editor (Social Media)</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Calfnero Pvt. Ltd.</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/payel-atta.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Payel Atta</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Faculty (VFX)</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Mayuri Multimedia</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/ankita-paul.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Ankita Paul</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Roto Trainee</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Just VFX Studios</p>
-              </div>
-            </li>
-            <li class="splide__slide relative isolate flex min-h-64 aspect-[4/5] flex-col justify-end overflow-hidden rounded-md border border-orange-200 bg-slate-950 shadow-sm">
-              <img loading="lazy" decoding="async" src="new-image/placement/anirban-dhara.webp" alt=""
-                class="absolute inset-0 -z-10 h-full w-full object-cover object-top" />
-              <div class="bg-linear-to-t from-slate-950 from-35% via-slate-950/90 to-transparent px-4 pt-14 pb-4 xl:px-5">
-                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Anirban Dhara</h3>
-                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">Motion Graphic Artist</p>
-                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Angstrom Education Private Limited</p>
+                <h3 class="font-display font-bold text-xl leading-tight text-white xl:text-2xl">Tanima Rana</h3>
+                <p class="mt-1 text-sm font-bold leading-snug text-orange-300">UIUX Designer Intern</p>
+                <p class="mt-3 border-t border-white/30 pt-3 text-sm font-semibold leading-snug text-white">Aeka Advisors India LLP</p>
               </div>
             </li>
           </ul>
@@ -1437,7 +1164,7 @@
           </h2>
         </div>
         <p class="body-copy text-slate-600 max-w-md">
-          Meet the faculty teaching motion graphics and VFX at Moople.
+          Meet the Web Design faculty and see how much industry experience each mentor brings to Moople.
         </p>
       </div>
 
@@ -1447,178 +1174,13 @@
             <li class="splide__slide">
               <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
                 <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/koushik.webp" alt=""
+                  <img loading="lazy" decoding="async" src="new-image/faculties/bejetesh-sir.webp" alt=""
                     class="h-full w-full object-cover object-top" />
                 </div>
                 <div class="flex flex-1 flex-col justify-between gap-3 p-4">
                   <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Koushik Pal</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">15 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/moniraj.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Moniraj Karmakar</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">14 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/akash.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Akash Choudhary</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">13 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/dwip.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Dwip Dutta</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">17 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/rupam.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Rupam Bhadra</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">11 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/debraj.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Debraj Biswas</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">5 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/palash.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Palash Saha</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">13 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/rudranil.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Rudranil Pal</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">6 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/samir.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Samir Dey</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">5 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/rajesh.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Rajesh Pal</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">11 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/debayan.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Debayan Kundu</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">14 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/jit.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Jit Mondal</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
+                    <h3 class="font-display text-base font-bold text-slate-900">Bejetesh Kundu</h3>
+                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Web &amp; Design</p>
                   </div>
                   <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">3.5 years of experience</span>
                 </div>
@@ -1627,13 +1189,58 @@
             <li class="splide__slide">
               <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
                 <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/niladri.webp" alt=""
+                  <img loading="lazy" decoding="async" src="new-image/faculties/sovan-sir.webp" alt=""
                     class="h-full w-full object-cover object-top" />
                 </div>
                 <div class="flex flex-1 flex-col justify-between gap-3 p-4">
                   <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Niladri Ghosh</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
+                    <h3 class="font-display text-base font-bold text-slate-900">Sovan Halder</h3>
+                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Web &amp; Design</p>
+                  </div>
+                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">3 years of experience</span>
+                </div>
+              </article>
+            </li>
+            <li class="splide__slide">
+              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
+                <div class="h-56 overflow-hidden bg-slate-100">
+                  <img loading="lazy" decoding="async" src="new-image/faculties/joravar-sir.webp" alt=""
+                    class="h-full w-full object-cover object-top" />
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
+                  <div>
+                    <h3 class="font-display text-base font-bold text-slate-900">Jorabar Singh</h3>
+                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Web &amp; Design</p>
+                  </div>
+                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">9 years of experience</span>
+                </div>
+              </article>
+            </li>
+            <li class="splide__slide">
+              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
+                <div class="h-56 overflow-hidden bg-slate-100">
+                  <img loading="lazy" decoding="async" src="new-image/faculties/subhranil.webp" alt=""
+                    class="h-full w-full object-cover object-top" />
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
+                  <div>
+                    <h3 class="font-display text-base font-bold text-slate-900">Subhranil Mukherjee</h3>
+                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Web &amp; Design</p>
+                  </div>
+                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">14 years of experience</span>
+                </div>
+              </article>
+            </li>
+            <li class="splide__slide">
+              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
+                <div class="h-56 overflow-hidden bg-slate-100">
+                  <img loading="lazy" decoding="async" src="new-image/faculties/dipanwita.webp" alt=""
+                    class="h-full w-full object-cover object-top" />
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
+                  <div>
+                    <h3 class="font-display text-base font-bold text-slate-900">Dipanwita Chowdhury</h3>
+                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Web &amp; Design</p>
                   </div>
                   <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">5 years of experience</span>
                 </div>
@@ -1642,45 +1249,15 @@
             <li class="splide__slide">
               <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
                 <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/arnab.webp" alt=""
+                  <img loading="lazy" decoding="async" src="new-image/faculties/gopal.webp" alt=""
                     class="h-full w-full object-cover object-top" />
                 </div>
                 <div class="flex flex-1 flex-col justify-between gap-3 p-4">
                   <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Arnab Maity</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
+                    <h3 class="font-display text-base font-bold text-slate-900">Gopal Barman</h3>
+                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Web &amp; Design</p>
                   </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">15 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/raja.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Raja Gain</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">11 years of experience</span>
-                </div>
-              </article>
-            </li>
-            <li class="splide__slide">
-              <article class="flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-slate-50 shadow-sm transition-colors hover:border-indigoGlow hover:bg-indigo-100/70">
-                <div class="h-56 overflow-hidden bg-slate-100">
-                  <img loading="lazy" decoding="async" src="new-image/faculties/anirudha.webp" alt=""
-                    class="h-full w-full object-cover object-top" />
-                </div>
-                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-slate-900">Anirudha Paul</h3>
-                    <p class="mt-0.5 text-xs font-semibold text-indigo-600">Motion Graphic &amp; VFX</p>
-                  </div>
-                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">8 years of experience</span>
+                  <span class="w-fit rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">19 years of experience</span>
                 </div>
               </article>
             </li>
@@ -1693,7 +1270,7 @@
   <!-- =====================================================================
        9. PAYMENT OPTIONS (#payment-options)
   ====================================================================== -->
-  <section id="payment-options" aria-labelledby="vfx-payment-title" class="relative z-10 py-16 border-t border-slate-200 bg-slate-50">
+  <section id="payment-options" aria-labelledby="web-payment-title" class="relative z-10 py-16 border-t border-slate-200 bg-slate-50">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-md bg-white border border-slate-200 p-6 sm:p-10 shadow-sm space-y-6">
         <div>
@@ -1701,11 +1278,11 @@
             class="inline-block px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
             Fees &amp; Installments
           </span>
-          <h2 id="vfx-payment-title" class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+          <h2 id="web-payment-title" class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
             Payment <span class="section-title-accent">Options</span>
           </h2>
           <p class="body-copy text-slate-600 mt-2">
-            Choose how to pay for your VFX course. Ask your Moople centre which plans are available for your programme.
+            Compare payment options for Moople’s Web Design courses. Ask your centre which plans are available for your programme.
           </p>
         </div>
 
@@ -1791,7 +1368,7 @@
               Download Moople <span class="section-title-accent">Placement Newsletter</span>
             </h2>
             <p class="body-copy text-slate-600 leading-relaxed">
-              Read Moople’s annual placement updates and student success stories.
+              Download Moople’s annual newsletter for placement updates and alumni stories, including the roles and companies students joined.
             </p>
           </div>
         </div>
@@ -1803,7 +1380,7 @@
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
-            <span>Download Newsletter</span>
+            <span>Download Newsletter (PDF)</span>
           </a>
         </div>
       </div>
@@ -1824,109 +1401,109 @@
           Frequently <span class="section-title-accent">Asked Questions</span> (FAQs)
         </h2>
         <p class="body-copy text-slate-600 mt-2">
-          Answers about 3D Animation training, eligibility, campuses, and careers.
+          Answers about Web Design training, eligibility, campus availability, and career paths.
         </p>
       </div>
 
       <div class="space-y-3 max-w-4xl mx-auto" id="faqAccordion">
         <div
           class="faq-item open rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" data-toggle-faq aria-expanded="true" aria-controls="animation-faq-answer-1"
+          <button type="button" data-toggle-faq aria-expanded="true" aria-controls="web-faq-answer-1"
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
-            <span>1. Can AI help create 3D designs?</span>
+            <span>1. How can I learn website development?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
               stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="animation-faq-answer-1" class="faq-answer">
+          <div id="web-faq-answer-1" class="faq-answer">
             <div class="faq-answer-inner">
-              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Yes. AI tools can help you explore concepts and create starting assets. Modelling, animation, and rendering skills are still needed to refine the results and make them work in a production pipeline.</p>
+              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Moople’s Web Design and Development course has five modules. You’ll practise turning layouts into working websites and learn the tools used to build and publish them.</p>
             </div>
           </div>
         </div>
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="animation-faq-answer-2"
+          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="web-faq-answer-2"
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
-            <span>2. How can I learn 3D animation?</span>
+            <span>2. Can web design benefit my business?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
               stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="animation-faq-answer-2" class="faq-answer">
+          <div id="web-faq-answer-2" class="faq-answer">
             <div class="faq-answer-inner">
-              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Start with a structured course that covers the basics and gives you time to practise. At Moople, training follows the production process from storyboarding and character design through modelling, animation, lighting, and rendering.</p>
+              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">A well-designed website helps customers understand what you offer and gives them a place to contact you, book a service, or shop online.</p>
             </div>
           </div>
         </div>
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="animation-faq-answer-3"
+          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="web-faq-answer-3"
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
-            <span>3. Where does Moople offer 3D Animation courses?</span>
+            <span>3. Where can I study Web Design at Moople?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
               stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="animation-faq-answer-3" class="faq-answer">
+          <div id="web-faq-answer-3" class="faq-answer">
             <div class="faq-answer-inner">
-              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Moople lists Kolkata, Bardhaman, Berhampore, Chandannagar, Guwahati, Mecheda, Midnapore, and Delhi. Contact admissions to confirm whether your chosen campus offers the course and when the next batch starts.</p>
+              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Moople lists Kolkata, Bardhaman, Berhampore, Chandannagar, Guwahati, Mecheda, Midnapore and Delhi. Ask admissions which centres offer the course for your preferred intake.</p>
             </div>
           </div>
         </div>
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="animation-faq-answer-4"
+          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="web-faq-answer-4"
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
-            <span>4. What is the eligibility for the 3D Animation course?</span>
+            <span>4. What support does Moople provide?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
               stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="animation-faq-answer-4" class="faq-answer">
+          <div id="web-faq-answer-4" class="faq-answer">
             <div class="faq-answer-inner">
-              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Moople lists Class 12 with at least 50% marks for its 3D Animation course. The enquiry form accepts 12th and Graduation. Confirm the eligibility for your specific program and campus with admissions.</p>
+              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Moople offers Web Design training, placement support, and fee instalment options. Ask your centre how placement support works and which payment plans apply to your course.</p>
             </div>
           </div>
         </div>
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="animation-faq-answer-5"
+          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="web-faq-answer-5"
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
-            <span>5. How do I start a career as a 3D animator?</span>
+            <span>5. What are the eligibility requirements for the Web Design course?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
               stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="animation-faq-answer-5" class="faq-answer">
+          <div id="web-faq-answer-5" class="faq-answer">
             <div class="faq-answer-inner">
-              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Learn character posing and animation, practise with studio tools, and build a showreel of your strongest projects. Use it when applying for internships or junior animation roles.</p>
+              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Moople lists a minimum of 50% in Class 10 for the Web Design course. Check the entry requirements for your chosen programme with admissions.</p>
             </div>
           </div>
         </div>
 
         <div
           class="faq-item rounded-md bg-slate-50 border border-slate-200 hover:bg-indigo-100/60 hover:border-indigoGlow shadow-sm overflow-hidden transition-colors">
-          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="animation-faq-answer-6"
+          <button type="button" data-toggle-faq aria-expanded="false" aria-controls="web-faq-answer-6"
             class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
-            <span>6. What will I learn in Moople’s 3D Animation course?</span>
+            <span>6. How can I start a career as a web designer?</span>
             <svg class="faq-chevron w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none"
               stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="animation-faq-answer-6" class="faq-answer">
+          <div id="web-faq-answer-6" class="faq-answer">
             <div class="faq-answer-inner">
-              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">The program combines practical studio training with industry tools and AI-assisted workflows. You’ll work across the production pipeline, including 3D modelling, rigging, animation, lighting, and rendering.</p>
+              <p class="body-copy px-5 pb-4 text-slate-600 leading-relaxed">Practise designing and building responsive sites, then put your best projects in a portfolio to share when you apply for internships or junior roles.</p>
             </div>
           </div>
         </div>
@@ -1947,17 +1524,17 @@
             ● 2026–27 Batch Admissions Open • Limited Seats
           </span>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
-            Start Your Career in <span class="section-title-accent">VFX, Motion Graphics &amp; Video Editing</span>
+            Start Your Career in <span class="section-title-accent">Web Design &amp; Digital Marketing</span>
           </h2>
           <p class="body-copy text-slate-600">
-            Book a free demo class to explore the VFX, motion graphics and video editing courses at your nearest Moople centre.
+            Book a free Web Design demo or request the brochure to explore the curriculum and ask about fees and admissions.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <button type="button" data-modal-target="modal1" data-demo-title="Book a Free VFX Demo"
+            <button type="button" data-modal-target="modal1" data-demo-title="Book a Free Web Design Demo"
               class="cta-primary w-full sm:w-auto px-8 py-4 rounded-md text-sm sm:text-base cursor-pointer">
-              Book a Free VFX Demo
+              Book a Free Web Design Demo
             </button>
-            <button type="button" data-modal-target="modal2" data-demo-title="Download VFX Course Brochure"
+            <button type="button" data-modal-target="modal2" data-demo-title="Download Web Design Course Brochure"
               class="w-full sm:w-auto px-7 py-4 rounded-md bg-white hover:bg-indigoGlow border border-slate-300 hover:border-indigoGlow text-slate-800 hover:text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
               Download Brochure
             </button>
@@ -2031,7 +1608,7 @@
           <input type="hidden" name="utm_content" id="utm_content_id2" value="" />
           <input type="hidden" name="gclid" value="" />
           <input type="hidden" name="landing_page_url" value="" />
-          <input type="hidden" name="redirect_from" value="mp_popup_certificate_vfx_course" />
+          <input type="hidden" name="redirect_from" value="mp_popup_certificate_web_design_course" />
 
           <!-- 1. Full Name -->
           <div class="form-field-wrap">
@@ -2095,10 +1672,8 @@
             <select id="course2" name="course" required aria-label="Select Course"
               class="form-input-studio is-placeholder pl-10">
               <option value="" disabled selected>Select Course</option>
-              <option value="Diploma in Motion Graphics &amp; Video Editing with AI">Diploma in Motion Graphics &amp; Video Editing with AI</option>
-              <option value="Diploma in VFX with AI">Diploma in VFX with AI</option>
-              <option value="Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI">Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI</option>
-              <option value="BSc in VFX Film Making" data-requires-hs>BSc in VFX Film Making</option>
+              <option value="Advanced Diploma in Web Design &amp; Development with AI">Advanced Diploma in Web Design &amp; Development with AI</option>
+              <option value="B.Sc in Multimedia, Design and Web Development" data-requires-hs>B.Sc in Multimedia, Design and Web Development</option>
             </select>
           </div>
 
@@ -2172,7 +1747,7 @@
           <input type="hidden" name="utm_content" id="utm_content_id3" value="" />
           <input type="hidden" name="gclid" value="" />
           <input type="hidden" name="landing_page_url" value="" />
-          <input type="hidden" name="redirect_from" value="mp_popup_download_certificate_vfx_course" />
+          <input type="hidden" name="redirect_from" value="mp_popup_download_certificate_web_design_course" />
 
           <!-- 1. Full Name -->
           <div class="form-field-wrap">
@@ -2236,10 +1811,8 @@
             <select id="course3" name="course" required aria-label="Select Course"
               class="form-input-studio is-placeholder pl-10">
               <option value="" disabled selected>Select Course</option>
-              <option value="Diploma in Motion Graphics &amp; Video Editing with AI">Diploma in Motion Graphics &amp; Video Editing with AI</option>
-              <option value="Diploma in VFX with AI">Diploma in VFX with AI</option>
-              <option value="Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI">Advanced Diploma in VFX, Motion Graphics &amp; Video Editing with AI</option>
-              <option value="BSc in VFX Film Making" data-requires-hs>BSc in VFX Film Making</option>
+              <option value="Advanced Diploma in Web Design &amp; Development with AI">Advanced Diploma in Web Design &amp; Development with AI</option>
+              <option value="B.Sc in Multimedia, Design and Web Development" data-requires-hs>B.Sc in Multimedia, Design and Web Development</option>
             </select>
           </div>
 

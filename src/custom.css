@@ -1030,6 +1030,33 @@ body.graphic-modal-open {
   --course-hero-art: url("../new-assets/vfx-hero-background.webp");
 }
 
+.web-design-hero {
+  --course-hero-art: url("../new-assets/web-design-hero-background.webp");
+}
+
+@media (width < 40rem) {
+  .web-design-hero .animation-hero-copy {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(10rem, 43vw, 17rem);
+  }
+
+  .web-design-hero::before {
+    content: none;
+  }
+
+  .web-design-hero .animation-hero-copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    aspect-ratio: 3 / 2;
+    pointer-events: none;
+    background: var(--course-hero-art) center / contain no-repeat;
+    mask-image: linear-gradient(to bottom, transparent, black 42%, black 85%, transparent);
+  }
+}
+
 @media (width >= 64rem) {
   .animation-hero::before {
     top: auto;
@@ -1046,5 +1073,14 @@ body.graphic-modal-open {
 
   .animation-hero-copy {
     padding-bottom: clamp(12rem, 17vw, 17rem);
+  }
+}
+
+@media (width >= 64rem) {
+  .web-design-hero::before {
+    width: min(64vw, 66rem);
+    mask-image:
+      linear-gradient(to right, black 81%, transparent),
+      linear-gradient(to bottom, transparent, black 23%, black 94%, transparent);
   }
 }
