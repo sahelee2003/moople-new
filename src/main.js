@@ -3,11 +3,13 @@
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   const autoplay = !document.body.hasAttribute('data-manual-carousels');
-  const splideEl = document.getElementById('softwareSplide');
-  if (splideEl && typeof Splide !== 'undefined') {
-    new Splide('#softwareSplide', {
+  [['softwareSplide', 6], ['recruitersSplide', 5]].forEach(([id, perPage]) => {
+    const carousel = document.getElementById(id);
+    if (!carousel || typeof Splide === 'undefined') return;
+
+    new Splide(carousel, {
       type: 'loop',
-      perPage: 6,
+      perPage,
       perMove: 1,
       gap: '1rem',
       autoplay,
@@ -21,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         480: { perPage: 2, padding: { right: '18%' }, pagination: true },
       },
     }).mount();
-  }
+  });
 
   if (typeof Splide !== 'undefined') {
     ['testimonialsSplide', 'placementSplide'].forEach((id) => {
@@ -258,7 +260,7 @@ function bindStudioFormHelpers(formEl) {
 
 function validateLeadFields({ nameEl, emailEl, phoneEl, courseEl, qualEl, centerEl, errBox, allInputs, formEl, formSource }) {
   const name = nameEl.value.trim();
-  const email = emailEl.value.trim();
+  const email = emailEl?.value.trim() ?? '';
   const phone = phoneEl.value.replace(/\D/g, '').trim();
   const course = courseEl.value;
   const qual = qualEl.value;
@@ -273,14 +275,14 @@ function validateLeadFields({ nameEl, emailEl, phoneEl, courseEl, qualEl, center
     nameEl.focus();
     return null;
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if ((emailEl?.required || email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     emailEl.classList.add('input-invalid');
-    errBox.textContent = 'Please enter a valid email address.';
+    errBox.textContent = email ? 'Please enter a valid email address.' : 'Please enter your email address.';
     errBox.classList.remove('hidden');
     emailEl.focus();
     return null;
   }
-  if (!/^[6-9]\d{9}$/.test(phone)) {
+  if (phoneEl.pattern ? !phoneEl.validity.valid : !/^[6-9]\d{9}$/.test(phone)) {
     phoneEl.classList.add('input-invalid');
     errBox.textContent = 'Please enter a valid 10-digit Indian mobile number.';
     errBox.classList.remove('hidden');
@@ -337,8 +339,21 @@ function setSubmitLabel(button, label, loading = false) {
 
 bindStudioFormHelpers(heroFormEl);
 
+document.querySelectorAll('[data-hero-course]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const course = heroFormEl?.elements.namedItem('course');
+    if (!course) return;
+
+    course.dataset.preferredCourse = link.dataset.heroCourse;
+    course.value = '';
+    syncQualificationCourses(heroFormEl);
+  });
+});
+
+
 if (heroFormEl) {
   heroFormEl.addEventListener('submit', (e) => {
+    syncQualificationCourses(heroFormEl);
     const payload = validateLeadFields({
       ...leadFields(heroFormEl),
       errBox: document.getElementById('heroFormError'),
@@ -426,6 +441,7 @@ document.querySelectorAll('[data-modal-lead]').forEach((form) => {
   bindStudioFormHelpers(form);
   populateAttributionInputs(form, adAttribution);
   form.addEventListener('submit', (event) => {
+    syncQualificationCourses(form);
     const payload = validateLeadFields({
       ...leadFields(form),
       errBox: form.querySelector('[data-modal-error]'),

@@ -397,21 +397,21 @@ body.graphic-modal-open {
   transform: none !important;
 }
 
-#softwareSplide,
+:is(#softwareSplide, #recruitersSplide),
 #testimonialsSplide,
 #careerSplide,
 #facultiesSplide {
   padding-inline: 0;
 }
 
-#softwareSplide .splide__arrow--prev,
+:is(#softwareSplide, #recruitersSplide) .splide__arrow--prev,
 :is(#testimonialsSplide, #placementSplide) .splide__arrow--prev,
 #careerSplide .splide__arrow--prev,
 #facultiesSplide .splide__arrow--prev {
   left: 0.45rem !important;
 }
 
-#softwareSplide .splide__arrow--next,
+:is(#softwareSplide, #recruitersSplide) .splide__arrow--next,
 :is(#testimonialsSplide, #placementSplide) .splide__arrow--next,
 #careerSplide .splide__arrow--next,
 #facultiesSplide .splide__arrow--next {
@@ -419,21 +419,21 @@ body.graphic-modal-open {
 }
 
 @media (min-width: 768px) {
-  #softwareSplide,
+  :is(#softwareSplide, #recruitersSplide),
   #testimonialsSplide,
   #careerSplide,
   #facultiesSplide {
     padding-inline: 2.4rem;
   }
 
-  #softwareSplide .splide__arrow--prev,
+  :is(#softwareSplide, #recruitersSplide) .splide__arrow--prev,
   :is(#testimonialsSplide, #placementSplide) .splide__arrow--prev,
   #careerSplide .splide__arrow--prev,
   #facultiesSplide .splide__arrow--prev {
     left: 0 !important;
   }
 
-  #softwareSplide .splide__arrow--next,
+  :is(#softwareSplide, #recruitersSplide) .splide__arrow--next,
   :is(#testimonialsSplide, #placementSplide) .splide__arrow--next,
   #careerSplide .splide__arrow--next,
   #facultiesSplide .splide__arrow--next {
@@ -442,21 +442,21 @@ body.graphic-modal-open {
 }
 
 @media (min-width: 1380px) {
-  #softwareSplide,
+  :is(#softwareSplide, #recruitersSplide),
   #testimonialsSplide,
   #careerSplide,
   #facultiesSplide {
     padding-inline: 0;
   }
 
-  #softwareSplide .splide__arrow--prev,
+  :is(#softwareSplide, #recruitersSplide) .splide__arrow--prev,
   :is(#testimonialsSplide, #placementSplide) .splide__arrow--prev,
   #careerSplide .splide__arrow--prev,
   #facultiesSplide .splide__arrow--prev {
     left: -2.5rem !important;
   }
 
-  #softwareSplide .splide__arrow--next,
+  :is(#softwareSplide, #recruitersSplide) .splide__arrow--next,
   :is(#testimonialsSplide, #placementSplide) .splide__arrow--next,
   #careerSplide .splide__arrow--next,
   #facultiesSplide .splide__arrow--next {
@@ -1034,18 +1034,22 @@ body.graphic-modal-open {
   --course-hero-art: url("../new-assets/web-design-hero-background.webp");
 }
 
+.all-courses-hero {
+  --course-hero-art: url("../new-assets/all-courses-hero-background.webp");
+}
+
 @media (width < 40rem) {
-  .web-design-hero .animation-hero-copy {
+  :is(.web-design-hero, .all-courses-hero) .animation-hero-copy {
     position: relative;
     isolation: isolate;
     padding-bottom: clamp(10rem, 43vw, 17rem);
   }
 
-  .web-design-hero::before {
+  :is(.web-design-hero, .all-courses-hero)::before {
     content: none;
   }
 
-  .web-design-hero .animation-hero-copy::before {
+  :is(.web-design-hero, .all-courses-hero) .animation-hero-copy::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -1077,10 +1081,279 @@ body.graphic-modal-open {
 }
 
 @media (width >= 64rem) {
-  .web-design-hero::before {
+  :is(.web-design-hero, .all-courses-hero)::before {
     width: min(64vw, 66rem);
     mask-image:
       linear-gradient(to right, black 81%, transparent),
       linear-gradient(to bottom, transparent, black 23%, black 94%, transparent);
+  }
+}
+
+@media (width < 40rem) {
+  #graphic-courses:has(.mobile-feature-course) {
+    background: #fff7ed;
+  }
+
+  .course-card.mobile-feature-course {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-width: 0;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    border-color: var(--mobile-course-border, #34213f);
+    background: radial-gradient(ellipse at 85% 20%, var(--mobile-course-glow, #593748), transparent 65%), var(--mobile-course-surface, #151120);
+  }
+
+  .mobile-feature-course--lion .mobile-feature-apply {
+    border-color: #b77aa6;
+    background: #572748;
+    color: #fff4fb;
+  }
+
+  .mobile-feature-course--lion .mobile-feature-details {
+    border-color: #ffbe55;
+    background: #ffbe55;
+    color: #291909;
+  }
+
+  .mobile-feature-course--uiux {
+    --mobile-course-surface: #092b2a;
+    --mobile-course-border: #416c5e;
+    --mobile-course-glow: #24826b;
+    --mobile-course-accent: #ffd168;
+    --mobile-course-apply-bg: #16544a;
+    --mobile-course-apply-border: #79d9bc;
+  }
+
+  .mobile-feature-course--motion {
+    --mobile-course-surface: #260a24;
+    --mobile-course-border: #713758;
+    --mobile-course-glow: #7b2656;
+    --mobile-course-accent: #ffb996;
+    --mobile-course-apply-bg: #76254e;
+    --mobile-course-apply-border: #ef9ab8;
+  }
+
+  .mobile-feature-course--multimedia {
+    --mobile-course-surface: #091630;
+    --mobile-course-border: #405a8f;
+    --mobile-course-glow: #284f97;
+    --mobile-course-accent: #ffe58a;
+    --mobile-course-apply-bg: #243f7b;
+    --mobile-course-apply-border: #9db7f3;
+  }
+
+  .mobile-feature-course--blue {
+    --mobile-course-surface: #081933;
+    --mobile-course-border: #1e4975;
+    --mobile-course-glow: #145d85;
+    --mobile-course-accent: #67e8f9;
+  }
+
+  .mobile-feature-course--green {
+    --mobile-course-surface: #102d20;
+    --mobile-course-border: #2c5b43;
+    --mobile-course-glow: #387158;
+    --mobile-course-accent: #ffd2ab;
+  }
+
+  .mobile-feature-course--copper {
+    --mobile-course-surface: #211914;
+    --mobile-course-border: #6b4635;
+    --mobile-course-glow: #6a3e2d;
+    --mobile-course-accent: #a7f3d0;
+  }
+
+  .mobile-feature-course--arcade {
+    --mobile-course-surface: #290b24;
+    --mobile-course-border: #6b285c;
+    --mobile-course-glow: #671b50;
+    --mobile-course-accent: #d9f977;
+  }
+
+  .mobile-feature-course--slate {
+    --mobile-course-surface: #202838;
+    --mobile-course-border: #4d5971;
+    --mobile-course-glow: #53536a;
+    --mobile-course-accent: #fecdd3;
+  }
+
+  .mobile-feature-course--petrol {
+    --mobile-course-surface: #08272e;
+    --mobile-course-border: #2d5760;
+    --mobile-course-glow: #21636a;
+    --mobile-course-accent: #fdba74;
+  }
+
+  .mobile-feature-course--indigo {
+    --mobile-course-surface: #161537;
+    --mobile-course-border: #514787;
+    --mobile-course-glow: #433879;
+    --mobile-course-accent: #fda4af;
+  }
+
+  .mobile-feature-course--ultraviolet {
+    --mobile-course-surface: #100a1d;
+    --mobile-course-border: #463566;
+    --mobile-course-glow: #423078;
+    --mobile-course-accent: #ddd6fe;
+  }
+
+  .mobile-feature-course--burgundy {
+    --mobile-course-surface: #2c0b11;
+    --mobile-course-border: #73303b;
+    --mobile-course-glow: #792f31;
+    --mobile-course-accent: #ffe1b3;
+  }
+
+  .mobile-feature-course--ice {
+    --mobile-course-surface: #12232d;
+    --mobile-course-border: #3c616f;
+    --mobile-course-glow: #345d70;
+    --mobile-course-accent: #d4f4fc;
+  }
+
+  .mobile-feature-course--emerald {
+    --mobile-course-surface: #0b201a;
+    --mobile-course-border: #396455;
+    --mobile-course-glow: #225144;
+    --mobile-course-accent: #d4f6df;
+  }
+
+  .mobile-feature-course--cobalt {
+    --mobile-course-surface: #111540;
+    --mobile-course-border: #434f9a;
+    --mobile-course-glow: #2c3b8b;
+    --mobile-course-accent: #ffbe88;
+  }
+
+  .mobile-feature-course--aubergine {
+    --mobile-course-surface: #2c1929;
+    --mobile-course-border: #69485e;
+    --mobile-course-glow: #614050;
+    --mobile-course-accent: #e1e8ca;
+  }
+
+  .mobile-feature-course .course-tagline {
+    color: #e2e8f0;
+  }
+
+  .mobile-feature-course .course-art {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 auto;
+    width: 100%;
+    height: clamp(12rem, 53vw, 15rem);
+    aspect-ratio: auto;
+    pointer-events: none;
+  }
+
+  .mobile-feature-course .course-art img {
+    object-fit: cover;
+    object-position: right 32%;
+    transform: none;
+  }
+
+  .mobile-feature-course::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 25%, var(--mobile-course-surface, #151120) 68%);
+  }
+
+  .mobile-feature-course .course-card-content {
+    padding: 8.5rem 0.875rem 0.875rem;
+    gap: 0.75rem;
+    justify-items: stretch;
+  }
+
+  .mobile-feature-course .course-type {
+    position: absolute;
+    inset: 0.875rem auto auto 0.875rem;
+    border-color: #fdba74;
+    background: #c2410c;
+    padding: 0.3rem 0.6rem;
+    color: white;
+  }
+
+  .mobile-feature-course h3 {
+    margin: 0;
+    color: white;
+    font-size: clamp(1.15rem, 5vw, 1.65rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+
+  .mobile-feature-course .course-keyword {
+    color: var(--mobile-course-accent, #fcd34d);
+    text-decoration: none;
+  }
+
+  .mobile-feature-course .course-award {
+    color: #fde68a;
+  }
+
+  .mobile-feature-course .course-duration {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 0.8125rem;
+  }
+
+  .mobile-feature-actions {
+    order: 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 0.5rem;
+  }
+
+  .mobile-feature-actions :is(a, button) {
+    display: flex;
+    min-height: calc(2.75rem - 2px);
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border: 1px solid #f8fafc;
+    border-radius: var(--radius-md);
+    padding: calc(0.35rem - 1px) 0.35rem;
+    color: #fff;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  :is(.mobile-feature-course--uiux, .mobile-feature-course--motion, .mobile-feature-course--multimedia) .mobile-feature-apply {
+    border-color: var(--mobile-course-apply-border);
+    background: var(--mobile-course-apply-bg);
+  }
+
+  .mobile-feature-actions .mobile-feature-details {
+    border-color: var(--mobile-course-accent, #fcd34d);
+    background: var(--mobile-course-accent, #fcd34d);
+    color: #291909;
+  }
+
+  .mobile-feature-course .mobile-feature-desktop-cta {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .mobile-feature-course > .course-art {
+    display: block;
+    height: auto;
+    padding: 0;
+  }
+
+  .mobile-feature-course > .course-art img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
