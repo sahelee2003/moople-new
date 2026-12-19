@@ -1032,9 +1032,18 @@ body.graphic-modal-open {
 
 /* IMS AI degree hero */
 .ims-ai-hero {
+  --ims-hero-art: url("../ims-assets/ai-machine-learning-students.png");
   isolation: isolate;
   background: radial-gradient(ellipse at 40% 92%, #e0e7ff 0, transparent 45%), linear-gradient(135deg, #fff 0%, #f8fafc 50%, #fff7ed 100%);
   border-bottom: 1px solid #e2e8f0;
+}
+
+.ims-data-hero {
+  --ims-hero-art: url("../ims-assets/data-science-cyber-security-students.png");
+}
+
+.ims-data-hero .ims-ai-hero-accent {
+  text-wrap: balance;
 }
 
 .ims-ai-hero-eyebrow {
@@ -1086,8 +1095,12 @@ body.graphic-modal-open {
   pointer-events: none;
   inset: auto -1rem -2.5rem -2rem;
   height: clamp(20rem, 27vw, 25rem);
-  background: url("../ims-assets/ai-machine-learning-students.png") right bottom -5.75rem / auto 100% no-repeat;
+  background: var(--ims-hero-art) right bottom -5.75rem / auto 100% no-repeat;
   mask-image: linear-gradient(to bottom, transparent, black 25%);
+}
+
+.ims-data-hero .ims-ai-hero-copy::before {
+  background-position: right bottom -6.25rem;
 }
 
 @media (width < 40rem) {
@@ -1106,6 +1119,10 @@ body.graphic-modal-open {
     background-size: contain;
     background-position: center bottom -2.25rem;
     mask-image: linear-gradient(to bottom, transparent, black 25%);
+  }
+
+  .ims-data-hero .ims-ai-hero-copy::before {
+    background-position: center bottom -4rem;
   }
 }
 
