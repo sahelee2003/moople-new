@@ -221,7 +221,7 @@ function syncQualificationCourses(formEl) {
   if (!course?.querySelector('[data-requires-hs]')) return;
 
   const qualification = qualificationField(formEl).value;
-  const preferred = course.value || course.dataset.preferredCourse;
+  const preferred = course.value || course.dataset.preferredCourse || formEl.dataset.defaultCourse;
   course.disabled = !qualification;
   for (const option of course.querySelectorAll('[data-requires-hs]')) {
     option.disabled = qualification === 'Completed Class 10';
@@ -397,7 +397,7 @@ function resetHeroForm() {
   const submitBtn = document.getElementById('heroSubmitBtn');
   if (submitBtn) {
     submitBtn.disabled = false;
-    setSubmitLabel(submitBtn, 'Get Free Demo Class');
+    setSubmitLabel(submitBtn, submitBtn.dataset.submitLabel || 'Get Free Demo Class');
   }
   document.getElementById('heroSuccessWrapper').classList.add('hidden');
   document.getElementById('heroFormWrapper').classList.remove('hidden');
@@ -426,7 +426,7 @@ function showGraphicModal(dialog, trigger) {
     courseEl.classList.toggle('is-placeholder', !courseEl.value);
   }
   populateAttributionInputs(form, captureAdAttribution());
-  dialog.querySelector('h2').textContent = trigger?.dataset.demoTitle || 'Get Free Demo Class';
+  dialog.querySelector('h2').textContent = trigger?.dataset.demoTitle || dialog.dataset.demoTitle || 'Get Free Demo Class';
   dialog.showModal();
   dialog.scrollTop = 0;
   document.body.classList.add('graphic-modal-open');

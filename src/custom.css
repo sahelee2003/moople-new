@@ -1030,6 +1030,97 @@ body.graphic-modal-open {
   --course-hero-art: url("../new-assets/vfx-hero-background.webp");
 }
 
+/* IMS AI degree hero */
+.ims-ai-hero {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 40% 92%, #e0e7ff 0, transparent 45%), linear-gradient(135deg, #fff 0%, #f8fafc 50%, #fff7ed 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ims-ai-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #4338ca;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.35rem;
+}
+
+.ims-ai-hero-accent {
+  color: #4338ca;
+}
+
+.ims-ai-hero-highlights {
+  border-block: 1px solid #c7d2fe;
+  padding-block: 1rem;
+  background: rgb(255 255 255 / 0.86);
+}
+
+.ims-ai-hero-highlights li {
+  padding-inline: clamp(0.5rem, 2vw, 1.15rem);
+}
+
+.ims-ai-hero-highlights li:first-child {
+  padding-left: 0;
+}
+
+.ims-ai-hero-highlights li + li {
+  border-left: 1px solid #c7d2fe;
+}
+
+.ims-ai-hero-copy {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(8rem, 10vw, 10rem);
+}
+
+.ims-ai-hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto -1rem -2.5rem -2rem;
+  height: clamp(20rem, 27vw, 25rem);
+  background: url("../ims-assets/ai-machine-learning-students.png") right bottom -5.75rem / auto 100% no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, black 25%);
+}
+
+@media (width < 40rem) {
+  .ims-ai-hero-action .cta-primary {
+    padding-inline: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  .ims-ai-hero-copy {
+    padding-bottom: 10rem;
+  }
+
+  .ims-ai-hero-copy::before {
+    inset: auto -1rem 0;
+    height: 15rem;
+    background-size: contain;
+    background-position: center bottom -2.25rem;
+    mask-image: linear-gradient(to bottom, transparent, black 25%);
+  }
+}
+
+.ims-ai-hero #leadFormCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgb(67 56 202 / 0.12);
+}
+
+.ims-ai-hero #leadFormCard::before {
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #a78bfa, #ff5e3a);
+}
+
 .web-design-hero {
   --course-hero-art: url("../new-assets/web-design-hero-background.webp");
 }
